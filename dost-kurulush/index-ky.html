@@ -123,6 +123,7 @@ p,li,dd,figcaption,.lead,.note,.small{text-wrap:pretty}
     </div>
     <button type="button" class="tskip" id="tskip" hidden>Видеону өткөрүү</button>
     <button type="button" class="tfly" id="tfly"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>Дрондон видео</button>
+    <a class="tmkb" id="tmkb" href="maket/index.html?l=ky" title="Үйдүн макети: 360° айлантууга болот"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Макет 360°</a>
   </div>
   <p class="tcap">«Аполлон» ТЖК, Манас пр., 47а. Визуализация</p>
   <div class="thint glass" id="thint">Батирди тандоо үчүн терезени басыңыз</div>
@@ -1112,6 +1113,13 @@ form.sending{opacity:.7}
 #modal button.ghost.x{position:static;width:100%;height:auto;min-height:48px;font-size:16px;color:var(--ink);border:1px solid var(--ctl);border-radius:var(--r)}
 
 /* 2026-12-07 (7): drone video on request, side dots hidden on the first screen, company + houses in one block */
+.tmkb{position:absolute;z-index:3;right:16px;bottom:68px;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--over);color:var(--ink);font-size:13px;line-height:1;text-decoration:none}
+.tmkb::after{content:"";position:absolute;inset:-6px}
+.tmkb:hover{background:var(--bg)}
+.tmkb:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
+.tmkb svg{width:14px;height:14px;flex:none}
+.top.vplay .tmkb{display:none}
+@media (max-width:1000px){.tmkb{right:12px;bottom:72px}}
 .tfly{position:absolute;z-index:3;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r);border:1px solid var(--line);background:var(--over);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .tfly:hover{background:var(--bg)}
 .tfly svg{width:14px;height:14px;flex:none}
@@ -2026,11 +2034,13 @@ tfly.addEventListener('click', () => {
   whenVidReady(() => { tfly.classList.remove('wait'); tfly.disabled = false; startVid(true); }, 6000);
 });
 
-// ---- opening animation: only on the first visit, about a second long; any key or press skips it; never with reduced motion ----
+// ---- opening animation: every time the site is opened by its link (also on reload), about a second long; any key or press skips it;
+// not shown when the visitor comes back from another page of this same site (3D tour, model, privacy, another language); never with reduced motion ----
 (function(){
   const el = $('intro'); if (!el) { dropVid(); afterIntro(); return; }
-  let seen = null; try { seen = localStorage.getItem('introSeen'); localStorage.setItem('introSeen', '1'); } catch (_) {}
-  if (RM || seen || /[?&]nointro\b/.test(location.search)) { el.remove(); dropVid(); afterIntro(); return; }
+  try { localStorage.removeItem('introSeen'); } catch (_) {}   // the old «seen once» mark is no longer kept
+  let inner = false; try { const r = document.referrer ? new URL(document.referrer) : null; inner = !!r && r.origin === location.origin && r.pathname.startsWith(location.pathname.replace(/[^/]*$/, '')); } catch (_) {}
+  if (RM || inner || /[?&]nointro\b/.test(location.search)) { el.remove(); dropVid(); afterIntro(); return; }
   el.querySelectorAll('svg path').forEach((p, i) => {
     if (i < 3) { p.classList.add('t'); p.style.animationDelay = (i * 0.05) + 's'; }
     else { p.classList.add('w'); p.style.animationDelay = (0.2 + (i - 3) * 0.015) + 's'; } });
