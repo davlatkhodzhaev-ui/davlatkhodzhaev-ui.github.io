@@ -396,6 +396,37 @@ h3.t3{font-family:var(--disp);font-weight:300;font-size:22px;line-height:1.25;ma
 .steps i{display:block;font-style:normal;font-size:14px;color:var(--mut)}
 .steps b{display:block;font-weight:400;font-size:18px;line-height:1.35;margin-top:8px}
 .steps em{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:8px}
+.bphotos{margin-top:72px}
+.brow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:24px}
+.brow figure{margin:0}
+.brow img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.brow figcaption{margin-top:12px;font-size:14px;line-height:1.4;color:var(--mut)}
+.brow figcaption b{display:block;font-weight:500;font-size:16px;color:var(--ink)}
+.bphotos .small{margin-top:20px}
+@media (max-width:1000px){.brow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}.brow figure{scroll-snap-align:start}}
+.fplan{margin:4px 0 0}
+.fplan figcaption{display:block;margin-bottom:8px}
+.fplan img{display:block;width:100%;height:auto;border-radius:var(--r)}
+.fplan .small{margin-top:8px}
+.bsteps{display:flex;gap:6px}
+#modal .x ~ .bsteps{margin-right:36px}
+.bsteps i{flex:1;height:3px;border-radius:2px;background:var(--t18)}
+.bsteps i.on{background:var(--brass)}
+#modal .bpay{border:0;padding:0;margin:0;min-width:0;display:flex;flex-direction:column;gap:8px}
+#modal .bpay legend{padding:0;margin-bottom:8px;font-size:14px;color:var(--on-glass)}
+#modal .bpay label{flex-direction:row;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--ctl);border-radius:var(--r);cursor:pointer;font-size:16px;color:var(--ink)}
+#modal .bpay label:has(input:checked){border-color:var(--ink);background:var(--t04)}
+#modal .bpay input{width:22px;height:22px;min-height:0;padding:0;margin:1px 0 0;flex:none;accent-color:var(--brass)}
+#modal .bpay b{font-weight:500}
+#modal .bpay small{display:block;margin-top:4px;font-size:14px;color:var(--on-glass)}
+.mybook{font-size:14px;line-height:1.45;padding:10px 12px;border-radius:var(--r);border:1px solid var(--brass)}
+.mybook button{background:none;border:0;padding:0;margin-left:4px;min-height:24px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.xshare{width:100%;margin-top:4px}
+.xsim{margin-top:8px;border-top:1px solid var(--hair);padding-top:12px}
+.xs{display:grid;grid-template-columns:auto auto auto 1fr;gap:12px;align-items:baseline;width:100%;min-height:44px;padding:8px 0;background:none;border:0;border-bottom:1px solid var(--hair);color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.xs b{text-align:right;font-weight:500}
+.xs:hover b{text-decoration:underline;text-underline-offset:4px}
+.xs:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .docs{margin-top:96px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
 .docs ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .docs li{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--hair);font-size:16px}
@@ -813,7 +844,7 @@ body:has(#modal.open) #fab,body:has(#sheet.open) #fab{display:none}
     <figure><picture><source type="image/webp" srcset="img/kv_tepadan-640.webp 640w, img/kv_tepadan-960.webp 960w, img/kv_tepadan-1400.webp 1400w" sizes="(max-width:760px) 84vw, min(780px, 78vw)"><img src="img/kv_tepadan.jpg" width="1400" height="791" alt="Батир жогорудан: бөлмөлөрдүн жайгашуусу" loading="lazy"></picture><figcaption>Жогорудан көрүнүшү</figcaption></figure>
   </div>
   <div class="wrap">
-    <div class="acts"><a class="cta" href="tur/index-ky.html">Батирди 3D форматта кыдыруу</a><a class="ghost" href="#choose">Үйдүн сүрөтүнөн батир тандоо</a></div>
+    <div class="acts"><a class="cta" href="tur/index-ky.html">Батирди 3D форматта кыдыруу</a><a class="ghost" href="#choose">Үйдүн сүрөтүнөн батир тандоо</a><a class="ghost" href="docs/apollon_2k_planirovka_qr.pdf" download>Планировканы жүктөө, PDF</a></div>
     <p class="small">Визуализация. Сатуудагы батирлердин оңдоосу <span class="tbd">такталууда</span></p>
   </div>
   </div>
@@ -830,6 +861,7 @@ body:has(#modal.open) #fab,body:has(#sheet.open) #fab{display:none}
       <div><div class="cap">Кабат</div><div class="row" id="lFloors"></div></div>
       <div class="lopts">
         <label class="chk"><input type="checkbox" id="lFree" checked> Бошторун гана</label>
+        <label class="sel"><span class="cap">Баасы (чейин)</span><select id="lPrice"><option value="0">Баары</option></select></label>
         <label class="sel"><span class="cap">Иреттөө</span><select id="lSort"><option value="price">Арзаны биринчи</option><option value="area">Кичинеси биринчи</option><option value="floor">Кабат боюнча</option><option value="fav">Тандалгандар биринчи</option></select></label>
       </div>
     </div>
@@ -879,7 +911,17 @@ body:has(#modal.open) #fab,body:has(#sheet.open) #fab{display:none}
       <li><i class="num">04</i><b>Фасад, терезелер, инженердик тармактар</b></li>
       <li><i class="num">05</i><b>Үйдү тапшыруу</b><em>2026-ж. IV чейрек, пландагыдай <span class="tbd">такталууда</span></em></li>
     </ol>
-    <p class="small">Учурдагы этап жана даталуу сүрөттөр <span class="tbd">такталууда</span></p>
+    <div class="bphotos">
+      <h3 class="t3">Курулуштан сүрөттөр</h3>
+      <div class="brow" tabindex="0" role="group" aria-label="Курулуштан даталуу сүрөттөр">
+        <figure><img loading="lazy" decoding="async" src="img/stroy_1.webp" width="720" height="900" alt="Курулуш аянты: төмөнкү кабаттардын жабуусун арматуралоо"><figcaption><b class="num">2025-жыл</b>Каркастын башталышы</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="img/stroy_2.webp" width="720" height="900" alt="Кыш дубалдуу үйдүн каркасы, дрондон көрүнүш"><figcaption><b class="num">2026-жылдын 2-январы</b>Каркас жана кыш дубалдар</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="img/stroy_3.webp" width="720" height="900" alt="Үстүнкү жабууну бетондоо"><figcaption><b class="num">2026-жылдын 8-январы</b>Жабууну бетондоо</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="img/stroy_4.webp" width="720" height="900" alt="Үйдүн кыш фасады, көчөдөн көрүнүш"><figcaption><b class="num">2026-жылдын 11-июлу</b>Үйдүн көчөдөн көрүнүшү</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="img/stroy_5.webp" width="720" height="900" alt="Кыш фасад жана мансарда кабаты"><figcaption><b class="num">2026-жылдын 11-июлу</b>Фасад жана мансарда кабаты</figcaption></figure>
+      </div>
+      <p class="small">Кадрлар куруучунун Instagramдагы @dostkurulush видеолорунан алынган. Учурдагы этап <span class="tbd">такталууда</span></p>
+    </div>
     <div class="docs">
       <div><h3 class="t3">Документтер</h3><p class="lead" style="margin-top:14px;font-size:16px">Үйдүн документтерин сатуу бөлүмүндө көрсөтөбүз же сурам боюнча жөнөтөбүз.</p>
         <div class="acts" style="margin-top:22px"><button class="ghost" data-open="lead" data-what="«Аполлон» ТЖК боюнча документтерди суроо">Документтерди суроо</button></div></div>
@@ -1526,6 +1568,69 @@ function renderFloor(){
     g.addEventListener('click', go); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
 }
+// ---- one flat as a drawing with room areas: a sample layout until the developer's plans arrive ----
+// the flat is drawn PL.R metres deep, as on the floor plan, and as wide as its area needs; 2-room flats show the top view of the 3D flat instead
+const FX = { h: 'Батирдин планировкасы · үлгү', note: 'Бөлмөлөр жана алардын аянты үлгү катары көрсөтүлгөн. Так планировканы куруучу берет.', balc: 'Балкон', store: 'Гардероб', aria: (fl) => `Планировканын үлгүсү: ${fl.rooms} бөлмөлүү батир, ${String(fl.area).replace('.', ',')} м²`, h2: '2 бөлмөлүү батирдин планировкасы · үлгү, 64,2 м², үстүнөн көрүнүш', alt2: '2 бөлмөлүү батирдин планировкасынын үлгүсү, үстүнөн көрүнүш' };
+const FSETS = { 1: { ext: ROOMSETS[1].ext, inn: [[0, 0.30, ROOMSETS[1].inn[0][2]], [0.30, 0.72, ROOMSETS[1].inn[1][2]], [0.72, 1, FX.store]] }, 3: ROOMSETS[3] };
+function flatSVG(fl, avail){
+  const set = FSETS[fl.rooms]; if (!set) return '';
+  const R = PL.R, E = PL.E, w = fl.area / R, BAL = 1.1, m = 10;
+  const s = Math.max(24, Math.min(46, ((avail || 600) - 2 * m) / w)), W = Math.round(w * s + 2 * m), H = Math.round((R + BAL) * s + 2 * m);
+  const X = (u) => m + u * w * s, Y = (v) => m + (BAL + v) * s, f1 = (n) => Math.round(n * 10) / 10;
+  const ln = (x0, y0, x1, y1, cls, sw) => `<line class="${cls}" x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke-width="${sw}"/>`;
+  const gap = (x, y, ww, hh) => `<rect class="gap" x="${f1(x)}" y="${f1(y)}" width="${f1(ww)}" height="${f1(hh)}"/>`;
+  // a door: a gap in the wall, the leaf and its swing; (x, y) is the hinge, d = where the gap runs along the wall, o = the side it opens to
+  const door = (axis, x, y, wd, d, o) => { const L = wd * s, pts = [];
+    for (let k = 0; k <= 8; k++) { const a = Math.PI / 2 * k / 8; pts.push(axis === 'h' ? [x + d * L * Math.cos(a), y + o * L * Math.sin(a)] : [x + o * L * Math.sin(a), y + d * L * Math.cos(a)]); }
+    return (axis === 'h' ? gap(Math.min(x, x + d * L), y - 5, L, 10) + ln(x, y, x, y + o * L, 'dl', 1.5) : gap(x - 5, Math.min(y, y + d * L), 10, L) + ln(x, y, x + o * L, y, 'dl', 1.5))
+      + `<polyline class="da" points="${pts.map((p) => p.map(f1).join(',')).join(' ')}"/>`; };
+  const hall = set.inn[1], lr = set.ext[1];
+  // rooms with their share of the flat's area; the largest one takes the rounding remainder
+  const rooms = [...set.ext.map((r) => ({ r, v0: 0, v1: E })), ...set.inn.map((r) => ({ r, v0: E, v1: R }))];
+  rooms.forEach((o) => { o.a = Math.round((o.r[1] - o.r[0]) * (o.v1 - o.v0) / R * fl.area * 10) / 10; });
+  const top = rooms.reduce((a, b) => (b.a > a.a ? b : a)); top.a = Math.round((top.a + fl.area - rooms.reduce((t, o) => t + o.a, 0)) * 10) / 10;
+  let parts = ln(X(0), Y(E), X(1), Y(E), 'pw', 4), open = '', labels = '';
+  set.ext.slice(1).forEach((r) => { parts += ln(X(r[0]), Y(0), X(r[0]), Y(E), 'pw', 4); });
+  set.inn.slice(1).forEach((r) => { parts += ln(X(r[0]), Y(E), X(r[0]), Y(R), 'pw', 4); });
+  set.ext.forEach((r) => { const c = (X(r[0]) + X(r[1])) / 2, len = Math.min(1.6 * s, (X(r[1]) - X(r[0])) * 0.5);   // a window in every window room
+    open += gap(c - len / 2, Y(0) - 5, len, 10) + ln(c - len / 2, Y(0) - 1.5, c + len / 2, Y(0) - 1.5, 'wl', 1) + ln(c - len / 2, Y(0) + 1.5, c + len / 2, Y(0) + 1.5, 'wl', 1); });
+  open += door('h', X(hall[0]) + 0.5 * s, Y(R), 0.9, 1, -1);                                                         // entrance from the corridor
+  set.inn.forEach((r) => { if (r === hall) return; const left = r[1] <= hall[0]; open += door('v', X(left ? r[1] : r[0]), Y(E) + 0.6 * s, 0.7, 1, left ? -1 : 1); });
+  set.ext.forEach((r) => { const lo = Math.max(X(r[0]), X(hall[0])) + 0.25 * s, hi = Math.min(X(r[1]), X(hall[1])) - 0.25 * s;
+    if (hi - lo >= 0.8 * s) { open += door('h', (lo + hi) / 2 - 0.4 * s, Y(E), 0.8, 1, -1); return; }
+    const first = r[0] === 0; open += door('v', X(first ? r[1] : r[0]), Y(E) - 1.5 * s, 0.8, 1, first ? -1 : 1); });  // no wall shared with the hall: through the next room
+  const b0 = X(lr[0]) + 0.3 * s, b1 = X(lr[1]) - 0.3 * s, bt = Y(-BAL) + 4;
+  const balc = `<polyline class="bal" points="${f1(b0)},${f1(Y(0))} ${f1(b0)},${f1(bt)} ${f1(b1)},${f1(bt)} ${f1(b1)},${f1(Y(0))}"/><text class="rn" x="${f1((b0 + b1) / 2)}" y="${f1((bt + Y(0)) / 2 + 2)}" text-anchor="middle">${FX.balc}</text>`;
+  rooms.forEach((o) => { const cx = (X(o.r[0]) + X(o.r[1])) / 2, cy = (Y(o.v0) + Y(o.v1)) / 2, rw = X(o.r[1]) - X(o.r[0]);
+    let nm = o.r[2]; if (nm.length * 7.4 > rw - 8) nm = SHORT[nm] || nm;
+    labels += `<text class="rn" x="${f1(cx)}" y="${f1(cy - 3)}" text-anchor="middle">${nm}</text><text class="ps num" x="${f1(cx)}" y="${f1(cy + 14)}" text-anchor="middle">${String(o.a).replace('.', ',')} м²</text>`; });
+  return `<svg class="dwg full" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${FX.aria(fl)}"><rect class="paper" x="0" y="0" width="${W}" height="${H}" rx="4"/>${balc}
+    <rect class="af" x="${f1(X(0))}" y="${f1(Y(0))}" width="${f1(w * s)}" height="${f1(R * s)}"/>${parts}<rect class="ow" fill="none" stroke-width="8" x="${f1(X(0))}" y="${f1(Y(0))}" width="${f1(w * s)}" height="${f1(R * s)}"/>${open}${labels}</svg>`;
+}
+const flatPlan = (fl, avail) => fl.rooms === 2
+  ? `<figure class="fplan"><figcaption class="cap">${FX.h2}</figcaption><img loading="lazy" decoding="async" src="img/kv_tepadan-960.webp" width="960" height="542" alt="${FX.alt2}"></figure>`
+  : `<figure class="fplan"><figcaption class="cap">${FX.h}</figcaption>${flatSVG(fl, avail)}<p class="small">${FX.note}</p></figure>`;
+// ---- online booking: my requests are marked in this browser only; the status on the site changes after the manager confirms ----
+const BK = { loc: 'ru-RU', close: 'Жабуу', h: 'Батирди брондоо', step1: '1-кадам (2ден) · Батир жана төлөм', step2: '2-кадам (2ден) · Байланыш маалыматыңыз', pay_h: 'Кантип төлөйсүз', pay_i: 'Ашыкча төлөмсүз бөлүп төлөө', pay_i_d: (a, b) => `Биринчи төлөм ${a}, андан кийин айына ${b}`, pay_f: 'Толук сумманы дароо', terms: 'Брондун мөөнөтү жана шарттары куруучудан такталат.', next: 'Улантуу', back: 'Артка', send: 'Брондоо өтүнмөсүн жөнөтүү', ok_h: 'Брондоо өтүнмөсү жөнөтүлдү', ok_t: 'Менеджер кайра чалып, бронду ырастайт. Ырасталгандан кийин батир сайтта «Брондолгон» статусун алат.', demo_h: 'Брондоо өтүнмөсү даяр', demo_t: 'Сайттан өтүнмө кабыл алуу али туташтырылууда. Өтүнмөнү WhatsApp аркылуу жөнөтүңүз — тексти даяр. Менеджер бронду ырастайт, батир сайтта «Брондолгон» статусун алат.', what: 'Онлайн брондоо', payw: 'Төлөм', mine: (d) => `Бул батирди брондоого ${d} өтүнмө калтырдыңыз. Менеджер аны телефон аркылуу ырастайт.`, cancel: 'Белгини алып салуу' };
+let BOOK = {}; try { BOOK = JSON.parse(localStorage.getItem('book') || '{}') || {}; } catch (_) {}
+const saveBook = () => { try { localStorage.setItem('book', JSON.stringify(BOOK)); } catch (_) {} };
+// ---- flat card extras: a link to share and similar free flats (same rooms, nearest area) ----
+const XL = { share: 'Шилтеме менен бөлүшүү', copied: 'Шилтеме көчүрүлдү', similar: 'Окшош бош батирлер', fl: 'кабат' };
+function cardExtra(c, fl){
+  const link = pageLink(`#plan-${fl.floor}-${fl.id}`);
+  const sim = FLATS.filter((x) => x.id !== fl.id && x.rooms === fl.rooms && x.status === 'available')
+    .sort((p, q) => Math.abs(p.area - fl.area) - Math.abs(q.area - fl.area) || Math.abs(p.floor - fl.floor) - Math.abs(q.floor - fl.floor)).slice(0, 3);
+  const b2 = c.querySelector('.btn2');
+  if (b2 && BOOK[fl.id]) b2.insertAdjacentHTML('beforebegin', `<div class="mybook" role="status">${BK.mine(new Date(BOOK[fl.id]).toLocaleDateString(BK.loc))} <button type="button" data-unbook="${fl.id}">${BK.cancel}</button></div>`);
+  const full = c.id === 'shCard';   // the panel on the photo stays short: the layout and similar flats are in the floor-plan window
+  c.insertAdjacentHTML('beforeend', (full ? flatPlan(fl, c.clientWidth) : '') + (link ? `<button type="button" class="ghost xshare" data-share="${fl.id}">${XL.share}</button>` : '') +
+    (full && sim.length ? `<div class="xsim"><div class="cap">${XL.similar}</div>${sim.map((x) => `<button type="button" class="xs" data-plan="${x.id}"><span class="num">№ ${x.id}</span><span>${x.floor} ${XL.fl}</span><span class="num">${String(x.area).replace('.', ',')} м²</span><b class="num">${money(x.area * x.ppsm)}</b></button>`).join('')}</div>` : ''));
+}
+document.addEventListener('click', (e) => { const u = e.target.closest('[data-unbook]'); if (!u) return; delete BOOK[+u.dataset.unbook]; saveBook(); renderCard(); if (sheet.classList.contains('open')) drawSheet(); });
+document.addEventListener('click', async (e) => { const b = e.target.closest('[data-share]'); if (!b) return;
+  const fl = flatById(+b.dataset.share), url = pageLink(`#plan-${fl.floor}-${fl.id}`);
+  try { if (navigator.share) { await navigator.share({ title: document.title, text: flatText(fl), url }); return; }
+    await navigator.clipboard.writeText(url); b.textContent = XL.copied; setTimeout(() => { b.textContent = XL.share; }, 2000); } catch (_) {} });
 function renderCard(){
   const c = $('card');
   if (!flatSel) { c.innerHTML = ''; c.className = ''; return; }
@@ -1539,6 +1644,7 @@ function renderCard(){
     ${leadBtns(fl)}
     ${waBtn(waFlat(fl))}
     ${fl.rooms === 2 ? `<a class="tlink" href="${TOUR}">Батирди 3D форматта көрүү</a>` : `<div class="soon">${fl.rooms} бөлмөлүү батирлердин 3D-туру даярдалууда. Азырынча 2 бөлмөлүүсүн көрсөңүз болот.</div>`}`;
+  cardExtra(c, fl);
   rememberFlat(fl);
 }
 // the flat as a WhatsApp message: number, floor, area, price, payments and a link back to it
@@ -1546,7 +1652,7 @@ const waFlat = (fl) => { const total = fl.area * fl.ppsm, first = total * FIRST 
   return `«Аполлон» ТЖК, № ${fl.id} батир: ${fl.floor}-кабат, ${fl.rooms} бөлмө, ${String(fl.area).replace('.', ',')} м². Баасы ${money(total)}. Бөлүп төлөө: алгачкы төлөм ${FIRST} % — ${money(first)}, андан кийин ${TERM} айга чейин айына ${money(month)} (мөөнөтү такталууда). Баалар — мисал, куруучудан такталат.${link ? '\n' + link : ''}`; };
 // booking and instalments are two different requests, so they get two buttons
 const flatText = (fl) => `№ ${fl.id} батир, ${fl.floor}-кабат, ${fl.rooms} бөлмө, ${String(fl.area).replace('.', ',')} м²`;
-function leadBtns(fl){ return `<div class="btn2"><button class="cta" data-open="lead" data-what="Брондоо: ${flatText(fl)}">Брондоо</button><button class="ghost" data-open="lead" data-what="Бөлүп төлөө: ${flatText(fl)}">Бөлүп төлөө тууралуу билүү</button></div>`; }
+function leadBtns(fl){ return `<div class="btn2">${fl.status === 'available' ? `<button class="cta" data-open="book" data-id="${fl.id}">Брондоо</button>` : `<button class="cta" data-open="lead" data-what="Брондоо: ${flatText(fl)}">Брондоо</button>`}<button class="ghost" data-open="lead" data-what="Бөлүп төлөө: ${flatText(fl)}">Бөлүп төлөө тууралуу билүү</button></div>`; }
 function selectFloor(f){ floorSel = f; flatSel = null; $('hint').style.opacity = 0; render(); }
 function paintFlow(){ const st = flatSel || chSel !== null ? 2 : floorSel === null ? 0 : 1;
   $('flow').querySelectorAll('li').forEach((li, k) => { li.className = k < st ? 'done' : k === st ? 'on' : ''; li.setAttribute('aria-current', k === st ? 'step' : 'false'); }); }
@@ -1677,6 +1783,7 @@ function drawSheet(){
   $('shFloors').querySelectorAll('.chip').forEach((c) => { const on = +c.dataset.f === shFloor; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
   $('shPlan').innerHTML = planSVG(shFloor, shSel, false, { w: $('shPlan').clientWidth, detail: true });
   $('shCard').innerHTML = shSel ? cardHTML(shSel) : '';
+  if (shSel) cardExtra($('shCard'), shSel);
   if (shSel) rememberFlat(shSel);
 }
 let shPushed = false, shOpener = null;
@@ -1721,9 +1828,43 @@ function leadErrs(name, phone, agree){
   return [name ? '' : 'Атыңызды жазыңыз', (phone.replace(/\D/g, '').replace(/^996/, '').replace(/^0/, '').length < 9 || phone.replace(/\D/g, '').length > 15) ? 'Номерди толук жазыңыз: +996 жана 9 сан' : '', agree ? '' : LT.errA];
 }
 let leadOpener = null;
+// ---- booking in two steps: the flat and the way of paying, then the contacts; the request goes the same way as any other ----
+let bookFl = null, bookPay = 'i';
+const bsteps = (n) => `<div class="bsteps" aria-hidden="true"><i class="on"></i><i${n > 1 ? ' class="on"' : ''}></i></div>`;
+function openBook(fl, pay){
+  const f = modal.querySelector('form'), total = fl.area * fl.ppsm, first = total * FIRST / 100, month = (total - first) / TERM;
+  bookFl = fl; bookPay = pay || 'i';
+  f.innerHTML = `<button type="button" class="x" aria-label="${BK.close}">×</button>${bsteps(1)}<div class="cap">${BK.step1}</div>
+    <h3 id="mTitle">${BK.h} <span class="num">№ ${fl.id}</span></h3>
+    <div class="pay">${flatText(fl)} · <b class="num">${money(total)}</b></div>
+    <fieldset class="bpay"><legend>${BK.pay_h}</legend>
+      <label><input type="radio" name="bpay" value="i"${bookPay === 'i' ? ' checked' : ''}><span><b>${BK.pay_i}</b><small class="num">${BK.pay_i_d(money(first), money(month))}</small></span></label>
+      <label><input type="radio" name="bpay" value="f"${bookPay === 'f' ? ' checked' : ''}><span><b>${BK.pay_f}</b><small class="num">${money(total)}</small></span></label>
+    </fieldset>
+    <div class="soon">${BK.terms}</div>
+    <button type="button" class="cta" id="bNext">${BK.next}</button>`;
+  if (!modal.classList.contains('open')) leadOpener = document.activeElement;
+  modal.classList.add('open'); setTimeout(() => { const r = f.querySelector('input:checked'); if (r) r.focus(); }, 50);
+}
+function bookStep2(){
+  const f = modal.querySelector('form'), fl = bookFl; if (!fl) return;
+  bookPay = (f.querySelector('input[name=bpay]:checked') || {}).value || 'i';
+  const payT = bookPay === 'i' ? BK.pay_i : BK.pay_f;
+  f.innerHTML = form0; leadWhat = `${BK.what}: ${flatText(fl)}. ${BK.payw}: ${payT}`;
+  $('mTitle').innerHTML = `${BK.h} <span class="num">№ ${fl.id}</span>`; $('mWhat').textContent = `${flatText(fl)} · ${payT}`;
+  $('mTitle').insertAdjacentHTML('beforebegin', `${bsteps(2)}<div class="cap">${BK.step2}</div>`);
+  const sb = f.querySelector('button[type=submit]'); sb.textContent = BK.send;
+  sb.insertAdjacentHTML('afterend', `<button type="button" class="ghost" id="bBack">${BK.back}</button>`);
+  setTimeout(() => $('mName').focus(), 50);
+}
+function bookDone(st, d){
+  return st === 'ok' ? `${bsteps(2)}<h3 id="mTitle">${BK.ok_h}</h3><div class="pay">${BK.ok_t}</div>`
+    : `${bsteps(2)}<h3 id="mTitle">${BK.demo_h}</h3><div class="pay">${BK.demo_t}</div><a class="wa" href="${waLead(d)}" target="_blank" rel="noopener">${WA_SVG}${LT.wa_btn}</a>`;
+}
+modal.addEventListener('click', (e) => { if (e.target.closest('#bNext')) bookStep2(); else if (e.target.closest('#bBack') && bookFl) openBook(bookFl, bookPay); });
 let leadWhat = '';
 function openLead(what){
-  const f = modal.querySelector('form'); if (!f.querySelector('#mName')) f.innerHTML = form0;
+  const f = modal.querySelector('form'); if (bookFl || !f.querySelector('#mName')) f.innerHTML = form0; bookFl = null;
   leadWhat = what || '';
   $('mWhat').textContent = what || 'Атыңызды жана телефонуңузду калтырыңыз — 10 секунд кетет. Менеджер кайра чалат.'; $('mErrN').textContent = ''; $('mErrP').textContent = ''; $('mErrA').textContent = '';
   if (!modal.classList.contains('open')) leadOpener = document.activeElement;
@@ -1785,6 +1926,8 @@ const leadData = (name, phone, what, website) => ({ name: name.trim(), phone: ph
 document.addEventListener('click', (e) => {
   const o = e.target.closest('[data-open="lead"]');
   if (o) { e.preventDefault(); openLead(o.dataset.what); }
+  const bk = e.target.closest('[data-open="book"]');
+  if (bk) { e.preventDefault(); const fl = flatById(+bk.dataset.id); if (fl) openBook(fl); }
   if (e.target === modal || e.target.closest('#modal .x')) closeLead();
 });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (modal.classList.contains('open')) closeLead(); else if (!prefsMenu.hidden) { prefsClose(); prefsBtn.focus(); } else if (sheet.classList.contains('open')) closeSheet(false); else { hidePop(); hideCPop(); } hdr.classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false'); if (!fabMenu.hidden && fabMenu.contains(document.activeElement)) fabBtn.focus(); fabClose(); } });
@@ -1802,6 +1945,9 @@ modal.addEventListener('submit', async (e) => {
   if (!markLead($('mName'), $('mPhone'), $('mErrN'), $('mErrP'), $('mAgree'), $('mErrA'))) return;
   const d = leadData($('mName').value, $('mPhone').value, leadWhat, f.querySelector('.hp').value);
   const st = await sendLead(d, f);
+  if (bookFl && st !== 'fail') { const fl = bookFl; bookFl = null; BOOK[fl.id] = Date.now(); saveBook();
+    f.innerHTML = bookDone(st, d) + `<button type="button" class="ghost x" style="position:static">${BK.close}</button>`; f.querySelector('.x').focus();
+    renderCard(); if (sheet.classList.contains('open')) drawSheet(); return; }
   f.innerHTML = leadDone(st, d, 'id="mTitle"') + '<button type="button" class="ghost x" style="position:static">Жабуу</button>';
   e.target.querySelector('.x').focus();
 });
@@ -1935,11 +2081,15 @@ chipGroup('lRooms', (v) => { lRooms = v; lShow = LSTEP(); renderList(); });
 chipGroup('lFloors', (v) => { lFloor = v; lShow = LSTEP(); renderList(); });
 $('lFree').addEventListener('change', () => { lShow = LSTEP(); renderList(); });
 $('lSort').addEventListener('change', renderList);
+// price ceiling: steps of one million som between the cheapest and the dearest flat
+function fillPrice(){ const el = $('lPrice'), cur = +el.value, ps = FLATS.map((x) => x.area * x.ppsm), lo = Math.min(...ps), hi = Math.max(...ps), st = 1e6;
+  el.length = 1; for (let v = Math.ceil(lo / st) * st; v < hi; v += st) el.insertAdjacentHTML('beforeend', `<option value="${v}">${money(v)}</option>`); el.value = [...el.options].some((o) => +o.value === cur) ? cur : 0; }
+fillPrice(); $('lPrice').addEventListener('change', () => { lShow = LSTEP(); renderList(); });
 $('lMore').addEventListener('click', () => { lShow += LSTEP(); renderList(); });
 $('nearMore').addEventListener('click', () => { document.querySelector('.near').classList.add('all'); });
 function renderList(){
   const price = (x) => x.area * x.ppsm, k = $('lSort').value;
-  const l = FLATS.filter((x) => (!lRooms || x.rooms === lRooms) && (!lFloor || x.floor === lFloor) && (!$('lFree').checked || x.status === 'available'))
+  const l = FLATS.filter((x) => (!lRooms || x.rooms === lRooms) && (!lFloor || x.floor === lFloor) && (!$('lFree').checked || x.status === 'available') && (!+$('lPrice').value || price(x) <= +$('lPrice').value))
     .sort((a, b) => k === 'area' ? a.area - b.area : k === 'floor' ? a.floor - b.floor || a.id - b.id : k === 'fav' ? (FAV.has(b.id) - FAV.has(a.id)) || price(a) - price(b) : price(a) - price(b));
   $('lBody').innerHTML = l.slice(0, lShow).map((x) => `<div class="lrow ${x.status}" role="row">
     <span class="c-id num" role="cell">№ ${x.id}</span><span class="c-fl num" role="cell">${x.floor}-кабат</span><span class="c-rm" role="cell">${x.rooms} бөлмө</span>
@@ -1971,7 +2121,7 @@ async function loadSheet(){
       const pp = parseInt((r[col('цена_м2')] || '').replace(/\D/g, ''), 10); if (pp >= 10000 && pp <= 1000000) fl.ppsm = pp;   // whole som; '70,000' and '70 000' are both 70000
       const rm = parseInt(r[col('комнат')], 10); if (rm >= 1 && rm <= 3) fl.rooms = rm; });
     document.querySelectorAll('#tsvg .win, #scene .win').forEach((p) => { const fl = flatById(+p.dataset.id); p.classList.remove('free', 'booked', 'sold'); p.classList.add(STC[fl.status]); });
-    render(); renderTypes(); renderList(); paintFavbar();
+    fillPrice(); render(); renderTypes(); renderList(); paintFavbar();
   } catch (_) { /* keep the built-in list */ }
 }
 
