@@ -115,6 +115,7 @@ p,li,dd,figcaption,.lead,.note,.small{text-wrap:pretty}
   <button class="call" data-open="lead" aria-label="Заказать звонок"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Заказать звонок</span></button>
 </header>
 <main id="main" tabindex="-1">
+<section class="s" id="kv" hidden><div class="wrap"><a class="tlink" id="kvBack" href="#list">← Все квартиры</a><h1 class="h2" id="kvH"></h1><p class="lead" id="kvS"></p><div class="kvg" id="kvG"><div class="kvL"><div id="kvPlan"></div><h3 class="t3">Квартира на этаже</h3><div class="plan" id="kvFloor"></div></div><div class="kvR" id="kvCard"></div></div></div></section>
 <section class="top" id="top" aria-label="Dost Курулуш">
   <div class="tphoto" id="tphoto">
     <div class="topstage" id="topstage">
@@ -422,6 +423,45 @@ h3.t3{font-family:var(--disp);font-weight:300;font-size:22px;line-height:1.25;ma
 #modal .bpay small{display:block;margin-top:4px;font-size:14px;color:var(--on-glass)}
 .mybook{font-size:14px;line-height:1.45;padding:10px 12px;border-radius:var(--r);border:1px solid var(--brass)}
 .mybook button{background:none;border:0;padding:0;margin-left:4px;min-height:24px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.facts.f2{margin-top:-2px}
+.facts.f2 b .tbd{margin-left:0;display:block;white-space:normal}
+.bfil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+.bfil .bsep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.brow figure[hidden]{display:none}
+#modal .vopt{border:0;padding:0;margin:0;min-width:0;display:flex;flex-wrap:wrap;gap:8px}
+#modal .vopt legend{padding:0;margin-bottom:8px;font-size:14px;color:var(--on-glass)}
+#modal .vopt label{position:relative;flex-direction:row;font-size:16px;color:var(--ink);cursor:pointer}
+#modal .vopt input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
+#modal .vopt span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--ctl);border-radius:var(--r)}
+#modal .vopt input:checked + span{border-color:var(--ink);background:var(--t08)}
+#modal .vopt input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+.pschemes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:56px}
+.pscheme .pcap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:12px}
+.pscheme .pbox{overflow-x:auto}
+.pscheme .dwg{min-width:520px}
+.pscheme .small{margin-top:12px}
+.dwg .unit{cursor:pointer}
+.dwg .unit:focus{outline:none}
+.dwg .unit:hover .af,.dwg .unit:focus-visible .af{fill:rgba(200,169,126,.55)}
+.dwg .unit:focus-visible .af{stroke:#15171b;stroke-width:3;stroke-dasharray:6 3}
+.dwg .svc{fill:#E2DDD3}
+.dwg .drv{stroke:#8a8d93;stroke-width:1;stroke-dasharray:8 6;fill:none}
+@media (max-width:1000px){.pschemes{grid-template-columns:1fr;margin-top:40px}}
+#kv[hidden]{display:none}
+.kvg[hidden]{display:none}
+body.kvpage main > *:not(#kv),body.kvpage #dots{display:none !important}
+body.kvpage #kv{display:block;min-height:0;padding:112px 0 72px;scroll-snap-align:none}
+.kvg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:8px}
+.kvL .lead{margin-top:12px}
+#kvPlan{margin-top:28px}
+#kv .t3{margin-top:40px}
+#kvFloor{margin-top:16px}
+#kvFloor .apt{cursor:pointer}
+.kvR{display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.kvR .wa{width:100%}
+a.xs{text-decoration:none;box-sizing:border-box}
+@media (max-width:1000px){.kvg{grid-template-columns:1fr;gap:32px}body.kvpage #kv{padding:96px 0 48px}}
+@media print{header,footer,#fab,#bnav,#dots,#modal,#sheet,#kvBack,.xshare,.kvprint,.btn2,.wa,.tlink,.soon,.xsim,.fav{display:none !important}body.kvpage #kv{padding:0}.kvg{grid-template-columns:1fr 1fr;gap:24px}}
 .xshare{width:100%;margin-top:4px}
 .xsim{margin-top:8px;border-top:1px solid var(--hair);padding-top:12px}
 .xs{display:grid;grid-template-columns:auto auto auto 1fr;gap:12px;align-items:baseline;width:100%;min-height:44px;padding:8px 0;background:none;border:0;border-bottom:1px solid var(--hair);color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
@@ -769,6 +809,18 @@ body:has(#modal.open) #fab,body:has(#sheet.open) #fab{display:none}
   #views{right:56px}
 }
 @media (min-width:1001px) and (min-height:600px) and (pointer:fine) and (prefers-reduced-motion:no-preference){html{scroll-snap-type:y proximity}}
+#bnav{display:none}
+@media (max-width:760px){
+  #bnav{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  #bnav a,#bnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:6px 2px;background:none;border:0;color:var(--ink);font:inherit;font-size:12px;line-height:1.2;text-decoration:none}
+  #bnav svg{width:22px;height:22px}
+  #bnav b{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--brass);color:#fff;font-size:12px;font-weight:500;line-height:18px;text-align:center}
+  #fabBtn{display:none}
+  #fab{bottom:calc(64px + env(safe-area-inset-bottom))}
+  body.athero #fab{opacity:1;visibility:visible}
+  body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+  body:has(#modal.open) #bnav,body:has(#sheet.open) #bnav{display:none}
+}
 </style>
 
 
@@ -777,7 +829,7 @@ body:has(#modal.open) #fab,body:has(#sheet.open) #fab{display:none}
   <div class="scr"><div class="wrap">
     <div class="head">
       <div><h2 class="h2">Девять этажей на проспекте Манаса</h2></div>
-      <p class="lead">Внизу — торговая галерея DOST PLAZA, на её крыше — двор с детской площадкой, под домом — подземный паркинг.</p>
+      <p class="lead">Внизу — торговая галерея DOST PLAZA, на её крыше — двор с детской площадкой, под домом — подземный паркинг. <a class="tlink" href="docs/apollon_buklet.pdf" download>Скачать буклет, PDF</a></p>
     </div>
     <div class="stats num">
       <div><b>9</b><span>этажей, из них 2 — DOST PLAZA</span></div>
@@ -863,6 +915,7 @@ body:has(#modal.open) #fab,body:has(#sheet.open) #fab{display:none}
       <div class="lopts">
         <label class="chk"><input type="checkbox" id="lFree" checked> Только свободные</label>
         <label class="sel"><span class="cap">Цена до</span><select id="lPrice"><option value="0">Любая</option></select></label>
+        <label class="sel"><span class="cap">Площадь</span><select id="lArea"><option value="0">Любая</option><option value="1">до 50 м²</option><option value="2">50–70 м²</option><option value="3">от 70 м²</option></select></label>
         <label class="sel"><span class="cap">Сортировка</span><select id="lSort"><option value="price">Сначала дешевле</option><option value="area">Сначала меньшая площадь</option><option value="floor">По этажу</option><option value="fav">Сначала избранные</option></select></label>
       </div>
     </div>
@@ -896,6 +949,10 @@ body:has(#modal.open) #fab,body:has(#sheet.open) #fab{display:none}
         </div>
       </div>
     </div>
+    <div class="pschemes">
+      <div class="pscheme"><div class="pcap"><span class="cap">Схема помещений · пример</span><div class="row" id="plzFl"><button type="button" class="chip on" data-f="1" aria-pressed="true">1 этаж</button><button type="button" class="chip" data-f="2" aria-pressed="false">2 этаж</button></div></div><div class="pbox" id="plzBox" tabindex="0"></div><p class="small" id="plzNote"></p></div>
+      <div class="pscheme"><div class="pcap"><span class="cap">Схема паркинга · пример</span></div><div class="pbox" id="pkBox" tabindex="0"></div><p class="small" id="pkNote"></p></div>
+    </div>
   </div>
 </section>
 
@@ -914,12 +971,13 @@ body:has(#modal.open) #fab,body:has(#sheet.open) #fab{display:none}
     </ol>
     <div class="bphotos">
       <h3 class="t3">Фото со стройки</h3>
+      <div class="bfil" id="bFil"></div>
       <div class="brow" tabindex="0" role="group" aria-label="Фото со стройки по датам">
-        <figure><img loading="lazy" decoding="async" src="img/stroy_1.webp" width="720" height="900" alt="Стройплощадка: армирование перекрытия нижних этажей"><figcaption><b class="num">2025 год</b>Начало каркаса</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="img/stroy_2.webp" width="720" height="900" alt="Каркас дома с кирпичными стенами, вид с дрона"><figcaption><b class="num">2 января 2026</b>Каркас и кирпичные стены</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="img/stroy_3.webp" width="720" height="900" alt="Бетонирование верхнего перекрытия"><figcaption><b class="num">8 января 2026</b>Бетонирование перекрытия</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="img/stroy_4.webp" width="720" height="900" alt="Кирпичный фасад дома, вид с улицы"><figcaption><b class="num">11 июля 2026</b>Дом с улицы</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="img/stroy_5.webp" width="720" height="900" alt="Кирпичный фасад и мансардный этаж"><figcaption><b class="num">11 июля 2026</b>Фасад и мансардный этаж</figcaption></figure>
+        <figure data-y="2026" data-m="7"><img loading="lazy" decoding="async" src="img/stroy_5.webp" width="720" height="900" alt="Кирпичный фасад и мансардный этаж"><figcaption><b class="num">11 июля 2026</b>Фасад и мансардный этаж</figcaption></figure>
+        <figure data-y="2026" data-m="7"><img loading="lazy" decoding="async" src="img/stroy_4.webp" width="720" height="900" alt="Кирпичный фасад дома, вид с улицы"><figcaption><b class="num">11 июля 2026</b>Дом с улицы</figcaption></figure>
+        <figure data-y="2026" data-m="1"><img loading="lazy" decoding="async" src="img/stroy_3.webp" width="720" height="900" alt="Бетонирование верхнего перекрытия"><figcaption><b class="num">8 января 2026</b>Бетонирование перекрытия</figcaption></figure>
+        <figure data-y="2026" data-m="1"><img loading="lazy" decoding="async" src="img/stroy_2.webp" width="720" height="900" alt="Каркас дома с кирпичными стенами, вид с дрона"><figcaption><b class="num">2 января 2026</b>Каркас и кирпичные стены</figcaption></figure>
+        <figure data-y="2025" data-m="0"><img loading="lazy" decoding="async" src="img/stroy_1.webp" width="720" height="900" alt="Стройплощадка: армирование перекрытия нижних этажей"><figcaption><b class="num">2025 год</b>Начало каркаса</figcaption></figure>
       </div>
       <p class="small">Кадры из видео застройщика в Instagram @dostkurulush. Текущий этап <span class="tbd">уточняется</span></p>
     </div>
@@ -976,7 +1034,7 @@ body:has(#modal.open) #fab,body:has(#sheet.open) #fab{display:none}
       <li><i class="num">03</i><b>Подпишите договор</b><em>С ОсОО «Дост-Курулуш» напрямую, в отделе продаж.</em></li>
       <li><i class="num">04</i><b>Оплатите</b><em>Сразу или в рассрочку: первый взнос от 30&nbsp;%.</em></li>
     </ol>
-    <div class="acts"><a class="cta" href="#choose">Выбрать квартиру</a><a class="ghost" href="#pay">Рассчитать рассрочку</a></div>
+    <div class="acts"><a class="cta" href="#choose">Выбрать квартиру</a><a class="ghost" href="#pay">Рассчитать рассрочку</a><button type="button" class="ghost" data-open="visit">Записаться на просмотр</button></div>
   </div>
 </section>
 
@@ -1183,6 +1241,7 @@ body.athero #dots{opacity:0;visibility:hidden}
 @media (max-width:420px){.res{grid-template-columns:1fr}}
 </style>
 <nav id="dots" aria-label="Разделы сайта"><a href="#apollon" data-s="apollon"><span>ЖК «Аполлон»</span></a><a href="#company" data-s="company"><span>О компании</span></a><a href="#pay" data-s="pay"><span>Рассрочка</span></a><a href="#contacts" data-s="contacts"><span>Контакты</span></a></nav>
+<nav id="bnav" aria-label="Быстрое меню"><a href="#list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20V6l8-3 8 3v14M9 20v-4h6v4M8 9h2M14 9h2M8 12.5h2M14 12.5h2"/></svg><span>Квартиры</span></a><button type="button" id="bnFav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.600 12 20 12 20Z"/></svg><span>Избранное</span><b id="bnCnt" class="num" hidden></b></button><a href="#pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.500" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg><span>Рассрочка</span></a><button type="button" id="bnCall" aria-expanded="false" aria-controls="fabMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>Связаться</span></button></nav>
 <div id="fab">
   <div class="fab-menu glass" id="fabMenu" hidden>
     <a href="https://wa.me/996772023333" target="_blank" rel="noopener" data-ch="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.2l-.4-.3Z"/></svg>WhatsApp</a>
@@ -1224,6 +1283,15 @@ const FIRST = 30, TERM = 36;   // instalment terms for the whole page: first pay
 const WA = '996772023333', WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.2l-.4-.3Z"/></svg>';
 const waShare = (text) => `https://wa.me/?text=${encodeURIComponent(text)}`;   // the visitor picks whom to send it to
 const pageLink = (hash) => /^https?:$/.test(location.protocol) ? location.origin + location.pathname + hash : '';
+const KV = +(new URLSearchParams(location.search).get('kv')) || 0;
+// ---- more of the site: strings for the flat page, the viewing request, the drawings of the premises and the parking ----
+const NX = { due: 'Сдача', dueV: 'IV кв. 2026', ceil: 'Потолки', ceilV: '3 м', fin: 'Отделка', tbd: 'уточняется',
+  yAll: 'Все', mon: ['', 'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+  vH: 'Запись на просмотр', vNote: 'Выберите место и день. Менеджер перезвонит и подтвердит время.', vWhere: 'Где встретимся', vOffice: 'В офисе продаж', vSite: 'На объекте, пр. Манаса, 47а', vDay: 'День', vTime: 'Удобное время', vT: ['Утро', 'День', 'Вечер'], vSend: 'Записаться', vWhat: 'Просмотр',
+  pkN: 'Число и расположение мест показаны для примера, уточняются у застройщика. Нажмите на место, чтобы спросить о нём.', pkIn: 'Въезд', pkSp: 'Место', pkWhat: 'Паркинг: место №', pkAria: 'Пример схемы подземного паркинга', drive: 'Проезд',
+  plN: 'Помещения и площади показаны для примера, уточняются у застройщика. Нажмите на помещение, чтобы спросить о нём.', plU: 'Помещение', plArch: ['Арка,', 'въезд в паркинг'], plLobby: ['Вход', 'в жилую часть'], plStair: ['Лестница', 'и лифт'], plStreet: 'Улица', plYard: 'Двор', plGal: 'Галерея', plWhat: 'DOST PLAZA: помещение №', plAria: (f) => `Пример схемы помещений DOST PLAZA, ${f} этаж`, fl: 'этаж',
+  kvH: (fl) => `${fl.rooms}-комнатная квартира, ${String(fl.area).replace('.', ',')} м²`, kvS: (fl) => `ЖК «Аполлон», пр. Манаса, 47а · ${fl.floor} этаж · № ${fl.id}`, kvTitle: (fl) => `Квартира № ${fl.id}, ${fl.rooms}-комн., ${String(fl.area).replace('.', ',')} м² — ЖК «Аполлон»`, kvNo: 'Такой квартиры нет', kvOpen: 'Открыть страницу квартиры', kvPrint: 'Распечатать' };
+const flatLink = (fl) => { const b = pageLink(''); return b ? `${b}?kv=${fl.id}` : ''; };   // every flat has its own address: index.html?kv=12
 const waBtn = (text) => `<a class="wa" href="${waShare(text)}" target="_blank" rel="noopener">${WA_SVG}Отправить в WhatsApp</a>`;
 let FAV = new Set(); try { FAV = new Set(JSON.parse(localStorage.getItem('fav') || '[]')); } catch (_) {}   // favourite flats, kept in this browser only
 const TOUR = 'tur/index.html';
@@ -1618,18 +1686,20 @@ const saveBook = () => { try { localStorage.setItem('book', JSON.stringify(BOOK)
 // ---- flat card extras: a link to share and similar free flats (same rooms, nearest area) ----
 const XL = { share: 'Поделиться ссылкой', copied: 'Ссылка скопирована', similar: 'Похожие свободные квартиры', fl: 'этаж' };
 function cardExtra(c, fl){
-  const link = pageLink(`#plan-${fl.floor}-${fl.id}`);
+  const link = flatLink(fl);
   const sim = FLATS.filter((x) => x.id !== fl.id && x.rooms === fl.rooms && x.status === 'available')
     .sort((p, q) => Math.abs(p.area - fl.area) - Math.abs(q.area - fl.area) || Math.abs(p.floor - fl.floor) - Math.abs(q.floor - fl.floor)).slice(0, 3);
   const b2 = c.querySelector('.btn2');
   if (b2 && BOOK[fl.id]) b2.insertAdjacentHTML('beforebegin', `<div class="mybook" role="status">${BK.mine(new Date(BOOK[fl.id]).toLocaleDateString(BK.loc))} <button type="button" data-unbook="${fl.id}">${BK.cancel}</button></div>`);
-  const full = c.id === 'shCard';   // the panel on the photo stays short: the layout and similar flats are in the floor-plan window
-  c.insertAdjacentHTML('beforeend', (full ? flatPlan(fl, c.clientWidth) : '') + (link ? `<button type="button" class="ghost xshare" data-share="${fl.id}">${XL.share}</button>` : '') +
-    (full && sim.length ? `<div class="xsim"><div class="cap">${XL.similar}</div>${sim.map((x) => `<button type="button" class="xs" data-plan="${x.id}"><span class="num">№ ${x.id}</span><span>${x.floor} ${XL.fl}</span><span class="num">${String(x.area).replace('.', ',')} м²</span><b class="num">${money(x.area * x.ppsm)}</b></button>`).join('')}</div>` : ''));
+  const full = c.id !== 'card';   // the panel on the photo stays short: the layout and similar flats are in the floor-plan window
+  const fa = full && c.querySelector('.facts');
+  if (fa) fa.insertAdjacentHTML('afterend', `<div class="facts f2"><div>${NX.due}<b>${NX.dueV}<span class="tbd">${NX.tbd}</span></b></div><div>${NX.ceil}<b class="num">${NX.ceilV}</b></div><div>${NX.fin}<b><span class="tbd">${NX.tbd}</span></b></div></div>`);
+  c.insertAdjacentHTML('beforeend', (full ? flatPlan(fl, c.clientWidth) : '') + (full && !KV && link ? `<a class="tlink" href="?kv=${fl.id}">${NX.kvOpen}</a>` : '') + (KV ? `<button type="button" class="ghost kvprint">${NX.kvPrint}</button>` : '') + (link ? `<button type="button" class="ghost xshare" data-share="${fl.id}">${XL.share}</button>` : '') +
+    (full && sim.length ? `<div class="xsim"><div class="cap">${XL.similar}</div>${sim.map((x) => KV ? `<a class="xs" href="?kv=${x.id}"><span class="num">№ ${x.id}</span><span>${x.floor} ${XL.fl}</span><span class="num">${String(x.area).replace('.', ',')} м²</span><b class="num">${money(x.area * x.ppsm)}</b></a>` : `<button type="button" class="xs" data-plan="${x.id}"><span class="num">№ ${x.id}</span><span>${x.floor} ${XL.fl}</span><span class="num">${String(x.area).replace('.', ',')} м²</span><b class="num">${money(x.area * x.ppsm)}</b></button>`).join('')}</div>` : ''));
 }
 document.addEventListener('click', (e) => { const u = e.target.closest('[data-unbook]'); if (!u) return; delete BOOK[+u.dataset.unbook]; saveBook(); renderCard(); if (sheet.classList.contains('open')) drawSheet(); });
 document.addEventListener('click', async (e) => { const b = e.target.closest('[data-share]'); if (!b) return;
-  const fl = flatById(+b.dataset.share), url = pageLink(`#plan-${fl.floor}-${fl.id}`);
+  const fl = flatById(+b.dataset.share), url = flatLink(fl);
   try { if (navigator.share) { await navigator.share({ title: document.title, text: flatText(fl), url }); return; }
     await navigator.clipboard.writeText(url); b.textContent = XL.copied; setTimeout(() => { b.textContent = XL.share; }, 2000); } catch (_) {} });
 function renderCard(){
@@ -1649,7 +1719,7 @@ function renderCard(){
   rememberFlat(fl);
 }
 // the flat as a WhatsApp message: number, floor, area, price, payments and a link back to it
-const waFlat = (fl) => { const total = fl.area * fl.ppsm, first = total * FIRST / 100, month = (total - first) / TERM, link = pageLink(`#plan-${fl.floor}-${fl.id}`);
+const waFlat = (fl) => { const total = fl.area * fl.ppsm, first = total * FIRST / 100, month = (total - first) / TERM, link = flatLink(fl);
   return `ЖК «Аполлон», квартира № ${fl.id}: ${fl.floor} этаж, ${fl.rooms}-комн., ${String(fl.area).replace('.', ',')} м². Цена ${money(total)}. Рассрочка: первый взнос ${FIRST} % — ${money(first)}, далее ${money(month)} в месяц, до ${TERM} мес. (срок уточняется). Цены — пример, уточняются у застройщика.${link ? '\n' + link : ''}`; };
 // booking and instalments are two different requests, so they get two buttons
 const flatText = (fl) => `Квартира № ${fl.id}, ${fl.floor} этаж, ${fl.rooms}-комн., ${String(fl.area).replace('.', ',')} м²`;
@@ -1834,7 +1904,7 @@ let bookFl = null, bookPay = 'i';
 const bsteps = (n) => `<div class="bsteps" aria-hidden="true"><i class="on"></i><i${n > 1 ? ' class="on"' : ''}></i></div>`;
 function openBook(fl, pay){
   const f = modal.querySelector('form'), total = fl.area * fl.ppsm, first = total * FIRST / 100, month = (total - first) / TERM;
-  bookFl = fl; bookPay = pay || 'i';
+  bookFl = fl; bookPay = pay || 'i'; visitOn = false;
   f.innerHTML = `<button type="button" class="x" aria-label="${BK.close}">×</button>${bsteps(1)}<div class="cap">${BK.step1}</div>
     <h3 id="mTitle">${BK.h} <span class="num">№ ${fl.id}</span></h3>
     <div class="pay">${flatText(fl)} · <b class="num">${money(total)}</b></div>
@@ -1863,9 +1933,24 @@ function bookDone(st, d){
     : `${bsteps(2)}<h3 id="mTitle">${BK.demo_h}</h3><div class="pay">${BK.demo_t}</div><a class="wa" href="${waLead(d)}" target="_blank" rel="noopener">${WA_SVG}${LT.wa_btn}</a>`;
 }
 modal.addEventListener('click', (e) => { if (e.target.closest('#bNext')) bookStep2(); else if (e.target.closest('#bBack') && bookFl) openBook(bookFl, bookPay); });
+// ---- booking a viewing: where, the day and the part of the day; it is sent as an ordinary request ----
+let visitOn = false;
+function openVisit(){
+  const f = modal.querySelector('form'); f.innerHTML = form0; bookFl = null; visitOn = true; leadWhat = NX.vWhat;
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  $('mTitle').textContent = NX.vH; $('mWhat').textContent = NX.vNote;
+  $('mWhat').insertAdjacentHTML('afterend', `<fieldset class="vopt"><legend>${NX.vWhere}</legend><label><input type="radio" name="vWhere" value="0" checked><span>${NX.vOffice}</span></label><label><input type="radio" name="vWhere" value="1"><span>${NX.vSite}</span></label></fieldset>
+    <label>${NX.vDay}<input type="date" id="vDay" value="${iso(new Date(Date.now() + 864e5))}" min="${iso(new Date())}" max="${iso(new Date(Date.now() + 60 * 864e5))}"></label>
+    <fieldset class="vopt"><legend>${NX.vTime}</legend>${NX.vT.map((t, k) => `<label><input type="radio" name="vTime" value="${k}"${k === 1 ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>`);
+  f.querySelector('button[type=submit]').textContent = NX.vSend;
+  if (!modal.classList.contains('open')) leadOpener = document.activeElement;
+  modal.classList.add('open'); setTimeout(() => f.querySelector('input[name=vWhere]').focus(), 50);
+}
+const visitText = (f) => { const w = +(f.querySelector('input[name=vWhere]:checked') || { value: 0 }).value ? NX.vSite : NX.vOffice, t = NX.vT[+(f.querySelector('input[name=vTime]:checked') || { value: 1 }).value], d = ($('vDay') || {}).value || '';
+  return `${NX.vWhat}: ${w}; ${d.split('-').reverse().join('.')}, ${t.toLowerCase()}`; };
 let leadWhat = '';
 function openLead(what){
-  const f = modal.querySelector('form'); if (bookFl || !f.querySelector('#mName')) f.innerHTML = form0; bookFl = null;
+  const f = modal.querySelector('form'); if (bookFl || visitOn || !f.querySelector('#mName')) f.innerHTML = form0; bookFl = null; visitOn = false;
   leadWhat = what || '';
   $('mWhat').textContent = what || 'Оставьте имя и телефон — это займёт 10 секунд. Менеджер перезвонит.'; $('mErrN').textContent = ''; $('mErrP').textContent = ''; $('mErrA').textContent = '';
   if (!modal.classList.contains('open')) leadOpener = document.activeElement;
@@ -1927,6 +2012,7 @@ const leadData = (name, phone, what, website) => ({ name: name.trim(), phone: ph
 document.addEventListener('click', (e) => {
   const o = e.target.closest('[data-open="lead"]');
   if (o) { e.preventDefault(); openLead(o.dataset.what); }
+  if (e.target.closest('[data-open="visit"]')) { e.preventDefault(); openVisit(); }
   const bk = e.target.closest('[data-open="book"]');
   if (bk) { e.preventDefault(); const fl = flatById(+bk.dataset.id); if (fl) openBook(fl); }
   if (e.target === modal || e.target.closest('#modal .x')) closeLead();
@@ -1944,6 +2030,7 @@ modal.addEventListener('input', (e) => { const er = e.target.id === 'mName' ? $(
 modal.addEventListener('submit', async (e) => {
   e.preventDefault(); const f = e.target;
   if (!markLead($('mName'), $('mPhone'), $('mErrN'), $('mErrP'), $('mAgree'), $('mErrA'))) return;
+  if (visitOn) leadWhat = visitText(f);
   const d = leadData($('mName').value, $('mPhone').value, leadWhat, f.querySelector('.hp').value);
   const st = await sendLead(d, f);
   if (bookFl && st !== 'fail') { const fl = bookFl; bookFl = null; BOOK[fl.id] = Date.now(); saveBook();
@@ -1955,7 +2042,7 @@ modal.addEventListener('submit', async (e) => {
 
 // ---- header: solid after the hero starts to scroll, menu on narrow screens ----
 const hdr = document.querySelector('header');
-const onScroll = () => hdr.classList.toggle('solid', scrollY > 40);
+const onScroll = () => hdr.classList.toggle('solid', scrollY > 40 || !!KV);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 $('menuBtn').addEventListener('click', () => { const o = hdr.classList.toggle('open'); $('menuBtn').setAttribute('aria-expanded', o); });
 $('nav').addEventListener('click', (e) => { if (e.target.closest('a')) { hdr.classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false'); } });
@@ -1963,7 +2050,7 @@ const prefsBtn = $('prefsBtn'), prefsMenu = $('prefsMenu');
 function prefsClose(){ prefsMenu.hidden = true; prefsBtn.setAttribute('aria-expanded', 'false'); }
 prefsBtn.addEventListener('click', () => { const open = prefsMenu.hidden; prefsMenu.hidden = !open; prefsBtn.setAttribute('aria-expanded', String(open)); if (open) prefsMenu.querySelector('a,button').focus(); });
 document.addEventListener('pointerdown', (e) => { if (!prefsMenu.hidden && !e.target.closest('.prefs')) prefsClose(); });
-document.querySelectorAll('.lang a').forEach((a) => a.addEventListener('click', () => {   // the other language opens at the same section
+document.querySelectorAll('.lang a').forEach((a) => a.addEventListener('click', () => { if (KV) return;   // the other language opens at the same section
   const on = document.querySelector('#nav a.on');
   a.href = a.getAttribute('href').split('#')[0] + (on ? on.getAttribute('href') : '');
 }));
@@ -2047,7 +2134,7 @@ function paintStatic(){
 const fabBtn = $('fabBtn'), fabMenu = $('fabMenu');
 function fabClose(){ fabMenu.hidden = true; fabBtn.setAttribute('aria-expanded', 'false'); }
 fabBtn.addEventListener('click', () => { const open = fabMenu.hidden; fabMenu.hidden = !open; fabBtn.setAttribute('aria-expanded', String(open)); if (open) fabMenu.querySelector('a').focus(); });
-document.addEventListener('pointerdown', (e) => { if (!fabMenu.hidden && !e.target.closest('#fab')) fabClose(); });
+document.addEventListener('pointerdown', (e) => { if (!fabMenu.hidden && !e.target.closest('#fab,#bnCall')) { fabClose(); $('bnCall').setAttribute('aria-expanded', 'false'); } });
 
 // ---- favourites: a heart on every flat; all of them go in one request ----
 const heart = (on) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
@@ -2086,11 +2173,13 @@ $('lSort').addEventListener('change', renderList);
 function fillPrice(){ const el = $('lPrice'), cur = +el.value, ps = FLATS.map((x) => x.area * x.ppsm), lo = Math.min(...ps), hi = Math.max(...ps), st = 1e6;
   el.length = 1; for (let v = Math.ceil(lo / st) * st; v < hi; v += st) el.insertAdjacentHTML('beforeend', `<option value="${v}">${money(v)}</option>`); el.value = [...el.options].some((o) => +o.value === cur) ? cur : 0; }
 fillPrice(); $('lPrice').addEventListener('change', () => { lShow = LSTEP(); renderList(); });
+function aOk(x){ const v = $('lArea').value; return v === '0' || (v === '1' ? x.area < 50 : v === '2' ? x.area >= 50 && x.area < 70 : x.area >= 70); }
+$('lArea').addEventListener('change', () => { lShow = LSTEP(); renderList(); });
 $('lMore').addEventListener('click', () => { lShow += LSTEP(); renderList(); });
 $('nearMore').addEventListener('click', () => { document.querySelector('.near').classList.add('all'); });
 function renderList(){
   const price = (x) => x.area * x.ppsm, k = $('lSort').value;
-  const l = FLATS.filter((x) => (!lRooms || x.rooms === lRooms) && (!lFloor || x.floor === lFloor) && (!$('lFree').checked || x.status === 'available') && (!+$('lPrice').value || price(x) <= +$('lPrice').value))
+  const l = FLATS.filter((x) => (!lRooms || x.rooms === lRooms) && (!lFloor || x.floor === lFloor) && (!$('lFree').checked || x.status === 'available') && (!+$('lPrice').value || price(x) <= +$('lPrice').value) && aOk(x))
     .sort((a, b) => k === 'area' ? a.area - b.area : k === 'floor' ? a.floor - b.floor || a.id - b.id : k === 'fav' ? (FAV.has(b.id) - FAV.has(a.id)) || price(a) - price(b) : price(a) - price(b));
   $('lBody').innerHTML = l.slice(0, lShow).map((x) => `<div class="lrow ${x.status}" role="row">
     <span class="c-id num" role="cell">№ ${x.id}</span><span class="c-fl num" role="cell">${x.floor} этаж</span><span class="c-rm" role="cell">${x.rooms}-комн.</span>
@@ -2122,11 +2211,85 @@ async function loadSheet(){
       const pp = parseInt((r[col('цена_м2')] || '').replace(/\D/g, ''), 10); if (pp >= 10000 && pp <= 1000000) fl.ppsm = pp;   // whole som; '70,000' and '70 000' are both 70000
       const rm = parseInt(r[col('комнат')], 10); if (rm >= 1 && rm <= 3) fl.rooms = rm; });
     document.querySelectorAll('#tsvg .win, #scene .win').forEach((p) => { const fl = flatById(+p.dataset.id); p.classList.remove('free', 'booked', 'sold'); p.classList.add(STC[fl.status]); });
-    fillPrice(); render(); renderTypes(); renderList(); paintFavbar();
+    fillPrice(); render(); renderTypes(); renderList(); paintFavbar(); renderKv();
   } catch (_) { /* keep the built-in list */ }
 }
 
 renderList(); paintFavbar(); paintStatic(); loadSheet();
+// ---- DOST PLAZA premises and the parking as drawings: samples until the developer's plans arrive ----
+function plazaSVG(floor){
+  const s = 14, mx = 8, my = 26, D = PL.D, R = PL.R, C = PL.C, W = 38 * s + 2 * mx, H = Math.round(D * s + 2 * my);
+  const X = (x) => mx + x * s, Y = (y) => my + y * s, f1 = (n) => Math.round(n * 10) / 10;
+  const ln = (x0, y0, x1, y1, cls, sw) => `<line class="${cls}" x1="${f1(X(x0))}" y1="${f1(Y(y0))}" x2="${f1(X(x1))}" y2="${f1(Y(y1))}" stroke-width="${sw}"/>`;
+  const two = (cx, cy, a, cls) => `<text class="${cls}" x="${f1(cx)}" y="${f1(cy - 3)}" text-anchor="middle">${a[0]}</text><text class="${cls}" x="${f1(cx)}" y="${f1(cy + 12)}" text-anchor="middle">${a[1]}</text>`;
+  const rows = [{ y0: 0, y1: R, win: 0, door: R, us: [[0, 7.6], [7.6, 15.2], [15.2, 22.8, floor === 1 ? 'arch' : ''], [22.8, 30.4], [30.4, 38]] },
+                { y0: R + C, y1: D, win: D, door: R + C, us: [[0, 9.5], [9.5, 19], [19, 28.5, 'lobby'], [28.5, 38]] }];
+  let n = 0, units = '', parts = '', open = '';
+  rows.forEach((r) => r.us.forEach(([x0, x1, kind]) => {
+    const cx = (X(x0) + X(x1)) / 2, cy = (Y(r.y0) + Y(r.y1)) / 2, box = `x="${f1(X(x0))}" y="${f1(Y(r.y0))}" width="${f1((x1 - x0) * s)}" height="${f1((r.y1 - r.y0) * s)}"`;
+    if (x0 > 0) parts += ln(x0, r.y0, x0, r.y1, 'iw', 3);
+    if (kind) { units += `<rect class="svc" ${box}/>` + two(cx, cy, kind === 'arch' ? NX.plArch : floor === 1 ? NX.plLobby : NX.plStair, 'rn'); return; }
+    const no = `${floor}-${String(++n).padStart(2, '0')}`, a = String(Math.round((x1 - x0) * R * 10) / 10).replace('.', ',');
+    units += `<g class="unit" role="button" tabindex="0" data-open="lead" data-what="${NX.plWhat} ${no}, ${a} м², ${floor} ${NX.fl}" aria-label="${NX.plU} ${no}, ${a} м²"><rect class="af" ${box}/><text class="pn num" x="${f1(cx)}" y="${f1(cy - 3)}" text-anchor="middle">№ ${no}</text><text class="ps num" x="${f1(cx)}" y="${f1(cy + 13)}" text-anchor="middle">${a} м²</text></g>`;
+    const wl = (x1 - x0) * 0.55 * s, wy = Y(r.win);                                           // a shop window to the street or the courtyard
+    open += `<rect class="gap" x="${f1(cx - wl / 2)}" y="${f1(wy - 4)}" width="${f1(wl)}" height="8"/><line class="wl" x1="${f1(cx - wl / 2)}" y1="${f1(wy)}" x2="${f1(cx + wl / 2)}" y2="${f1(wy)}" stroke-width="1.5"/>`;
+    open += `<rect class="gap" x="${f1(cx - 9)}" y="${f1(Y(r.door) - 3)}" width="18" height="6"/>`;   // the door to the gallery
+  }));
+  return `<svg class="dwg full" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${NX.plAria(floor)}"><rect class="paper" x="0" y="0" width="${W}" height="${H}" rx="4"/>
+    ${units}${parts}${ln(0, R, 38, R, 'iw', 3)}${ln(0, R + C, 38, R + C, 'iw', 3)}<rect class="ow" fill="none" stroke-width="6" x="${X(0)}" y="${Y(0)}" width="${38 * s}" height="${f1(D * s)}"/>${open}
+    <text class="rn" x="${f1(X(19))}" y="${f1(Y(R + C / 2) + 4)}" text-anchor="middle">${NX.plGal}</text><text class="rn" x="${f1(X(19))}" y="${my - 9}" text-anchor="middle">${NX.plStreet}</text><text class="rn" x="${f1(X(19))}" y="${H - 8}" text-anchor="middle">${NX.plYard}</text></svg>`;
+}
+function parkSVG(){
+  const s = 14, mx = 8, my = 26, D = PL.D, sw = 2.5, sd = 5.3, W = 38 * s + 2 * mx, H = Math.round(D * s + 2 * my);
+  const X = (x) => mx + x * s, Y = (y) => my + y * s, f1 = (n) => Math.round(n * 10) / 10;
+  let n = 0, sp = '';
+  const row = (cnt, y0) => { for (let k = 0; k < cnt; k++) { const x0 = 0.5 + k * sw, no = ++n;
+    sp += `<g class="unit" role="button" tabindex="0" data-open="lead" data-what="${NX.pkWhat} ${no}" aria-label="${NX.pkSp} ${no}"><rect class="af" x="${f1(X(x0) + 1)}" y="${f1(Y(y0) + 1)}" width="${f1(sw * s - 2)}" height="${f1(sd * s - 2)}"/><text class="ps num" x="${f1(X(x0 + sw / 2))}" y="${f1(Y(y0 + sd / 2) + 4)}" text-anchor="middle">${no}</text></g>`; } };
+  row(12, 0.3); row(14, D - sd - 0.3);
+  const rx = 31.2, ry = 0.3;                                                                    // the ramp from the arch in the gallery
+  return `<svg class="dwg full" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${NX.pkAria}"><rect class="paper" x="0" y="0" width="${W}" height="${H}" rx="4"/>
+    <rect class="svc" x="${f1(X(rx))}" y="${f1(Y(ry))}" width="${f1((38 - rx - 0.3) * s)}" height="${f1(sd * s)}"/><text class="rn" x="${f1(X((rx + 37.7) / 2))}" y="${f1(Y(ry + sd / 2) + 4)}" text-anchor="middle">${NX.pkIn} ↓</text>
+    ${sp}<line class="drv" x1="${f1(X(1))}" y1="${f1(Y(D / 2))}" x2="${f1(X(37))}" y2="${f1(Y(D / 2))}"/><text class="rn" x="${f1(X(19))}" y="${f1(Y(D / 2) - 8)}" text-anchor="middle">${NX.drive}</text>
+    <rect class="ow" fill="none" stroke-width="6" x="${X(0)}" y="${Y(0)}" width="${38 * s}" height="${f1(D * s)}"/></svg>`;
+}
+(() => { const bx = $('plzBox'), fl = $('plzFl'); if (!bx) return;
+  const draw = (f) => { bx.innerHTML = plazaSVG(f); fl.querySelectorAll('.chip').forEach((c) => { const on = +c.dataset.f === f; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); }); };
+  fl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) draw(+b.dataset.f); });
+  draw(1); $('pkBox').innerHTML = parkSVG(); })();
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.unit')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+// ---- construction photos by year and month ----
+(() => { const row = document.querySelector('.brow'), fil = $('bFil'); if (!row || !fil) return;
+  const figs = [...row.querySelectorAll('figure')]; let y = 0, m = 0;
+  const years = [...new Set(figs.map((f) => +f.dataset.y))].sort((a, b) => b - a);
+  const chip = (k, v, t, on) => `<button type="button" class="chip${on ? ' on' : ''}" data-${k}="${v}" aria-pressed="${on}">${t}</button>`;
+  function paint(){ const ms = y ? [...new Set(figs.filter((f) => +f.dataset.y === y && +f.dataset.m).map((f) => +f.dataset.m))].sort((a, b) => b - a) : [];
+    fil.innerHTML = chip('y', 0, NX.yAll, !y) + years.map((v) => chip('y', v, v, y === v)).join('') + (ms.length > 1 ? '<i class="bsep"></i>' + ms.map((v) => chip('m', v, NX.mon[v], m === v)).join('') : '');
+    figs.forEach((f) => { f.hidden = !!((y && +f.dataset.y !== y) || (m && +f.dataset.m !== m)); }); row.scrollLeft = 0; }
+  fil.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.y !== undefined ? 'y' : 'm', v = +b.dataset[k];
+    if (k === 'y') { y = v; m = 0; } else m = m === v ? 0 : v; paint(); const nb = fil.querySelector(`[data-${k}="${v}"]`); if (nb) nb.focus(); });
+  paint(); })();
+// ---- phones: a bar at the bottom of the screen with the four things people come for ----
+const bnPaint = () => { const c = $('bnCnt'); if (c) { c.hidden = !FAV.size; c.textContent = FAV.size; } };
+$('bnCall').addEventListener('click', () => { const open = fabMenu.hidden; fabMenu.hidden = !open; $('bnCall').setAttribute('aria-expanded', String(open)); if (open) fabMenu.querySelector('a').focus(); });
+$('bnFav').addEventListener('click', () => { if (KV) { location.href = location.pathname + '#list'; return; } $('favShow').click(); });
+document.addEventListener('click', () => setTimeout(bnPaint, 0)); bnPaint();
+// ---- a flat on its own page: index.html?kv=12 shows only that flat, with its own address to send, keep or print ----
+function renderKv(){
+  if (!KV) return; const fl = flatById(KV);
+  document.body.classList.add('kvpage'); $('kv').hidden = false;
+  $('kvBack').href = location.pathname + '#list';
+  document.querySelectorAll('.lang a').forEach((a) => { a.href = a.getAttribute('href').split(/[?#]/)[0] + '?kv=' + KV; });
+  if (!fl) { $('kvH').textContent = NX.kvNo; $('kvS').textContent = ''; $('kvG').hidden = true; }
+  else { document.title = NX.kvTitle(fl); $('kvH').textContent = NX.kvH(fl); $('kvS').textContent = NX.kvS(fl);
+    const c = $('kvCard'); c.innerHTML = cardHTML(fl); cardExtra(c, fl);
+    const fp = c.querySelector('.fplan'); if (fp) fp.remove(); $('kvPlan').innerHTML = flatPlan(fl, $('kvPlan').clientWidth);
+    $('kvFloor').innerHTML = planSVG(fl.floor, fl, false, { w: $('kvFloor').clientWidth, detail: true }); }
+  document.querySelectorAll('header a[href^="#"],footer a[href^="#"],#bnav a[href^="#"],#kv a[href^="#"]').forEach((a) => { a.href = location.pathname + a.getAttribute('href'); });
+}
+$('kvFloor').addEventListener('click', (e) => { const g = e.target.closest('.apt[data-id]'); if (g && +g.dataset.id !== KV) location.search = '?kv=' + g.dataset.id; });
+document.addEventListener('click', (e) => { if (e.target.closest('.kvprint')) print(); });
+renderKv();
+$('plzNote').textContent = NX.plN; $('pkNote').textContent = NX.pkN;
 // a shared link to a floor plan (#plan-5-20) opens it
 (() => { const m = location.hash.match(/^#plan-(\d+)(?:-(\d+))?$/), fl = m && m[2] ? flatById(+m[2]) : null; if (m && FLOORS.includes(+m[1])) openSheet(+m[1], fl && fl.floor === +m[1] ? fl : null, false); })();
 
@@ -2191,7 +2354,7 @@ tfly.addEventListener('click', () => {
   const el = $('intro'); if (!el) { dropVid(); afterIntro(); return; }
   try { localStorage.removeItem('introSeen'); } catch (_) {}   // the old «seen once» mark is no longer kept
   let inner = false; try { const r = document.referrer ? new URL(document.referrer) : null; inner = !!r && r.origin === location.origin && r.pathname.startsWith(location.pathname.replace(/[^/]*$/, '')); } catch (_) {}
-  if (RM || inner || /[?&]nointro\b/.test(location.search)) { el.remove(); dropVid(); afterIntro(); return; }
+  if (RM || inner || /[?&](nointro\b|kv=)/.test(location.search)) { el.remove(); dropVid(); afterIntro(); return; }
   el.querySelectorAll('svg path').forEach((p, i) => {
     if (i < 3) { p.classList.add('t'); p.style.animationDelay = (i * 0.05) + 's'; }
     else { p.classList.add('w'); p.style.animationDelay = (0.2 + (i - 3) * 0.015) + 's'; } });
