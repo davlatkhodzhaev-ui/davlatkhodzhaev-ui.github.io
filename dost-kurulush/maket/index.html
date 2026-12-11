@@ -9061,7 +9061,7 @@ void main() {
 <style id="mk-css">
 /* maket page: only the rotating house, nothing else of the old demo page */
 html,body{margin:0;height:100%;overflow:hidden;background:#1B2636}
-body>*:not(#page-pick):not(#mkbar):not(#mknote):not(script):not(style){display:none!important}
+body>*:not(#page-pick):not(#mkbar):not(#mknote):not(#mkfl):not(script):not(style){display:none!important}
 #page-pick{display:block!important}
 #page-pick>*:not(main){display:none!important}
 main.shell{position:fixed;inset:0;margin:0!important;padding:0!important;max-width:none!important;width:auto!important;display:block!important}
@@ -9079,31 +9079,46 @@ main.shell>*:not(#stage){display:none!important}
 #mkbar a:focus-visible,#stage #auto:focus-visible{outline:2px solid #1B2230;outline-offset:2px}
 #mkbar small{display:block;font:400 13px/1.3 system-ui,sans-serif;color:rgba(27,34,48,.8)}
 #mknote{position:fixed;z-index:20;right:16px;top:16px;max-width:260px;padding:8px 12px;border-radius:4px;background:rgba(246,245,241,.92);border:1px solid rgba(27,34,48,.22);color:#1B2230;font:13px/1.4 system-ui,sans-serif;text-align:right}
+#mkfl{position:fixed;z-index:20;left:16px;top:78px;display:none;gap:8px;flex-wrap:wrap}
+#mkfl button,#mkfl a{height:44px;padding:0 14px;display:inline-flex;align-items:center;border-radius:4px;border:1px solid rgba(27,34,48,.22);background:rgba(246,245,241,.92);color:#1B2230;font:500 14px/1 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+#mkfl a{background:#8A6A2F;border-color:#8A6A2F;color:#fff}
+#mkfl button:focus-visible,#mkfl a:focus-visible{outline:2px solid #1B2230;outline-offset:2px}
+body>#mkfl{display:none}
 @media (max-width:700px){#mknote{left:16px;right:16px;top:auto;bottom:76px;max-width:none;text-align:center}#stage .hint{font-size:13px!important}}
 </style>
 <div id="mkbar"><a id="mkback" href="../index.html" aria-label="Назад на сайт" title="Назад на сайт"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><div><span id="mkt">Макет дома</span><small id="mks">ЖК «Аполлон», пр. Манаса, 47а</small></div></div>
 <p id="mknote">Макет. Соседние дома и машины показаны условно.</p>
 <script id="mk-js">
 (function(){
-  var T={ru:{t:'Макет дома',s:'ЖК «Аполлон», пр. Манаса, 47а',b:'Назад на сайт',h:'Потяните, чтобы повернуть дом',n:'Макет. Соседние дома и машины показаны условно.',a:'Вращать дом автоматически',home:'../index.html',title:'Макет дома — ЖК «Аполлон», Dost Курулуш'},
-         ky:{t:'Үйдүн макети',s:'«Аполлон» ТК, Манас пр., 47а',b:'Сайтка кайтуу',h:'Үйдү айлантуу үчүн сүйрөңүз',n:'Макет. Кошуна үйлөр жана унаалар шарттуу көрсөтүлгөн.',a:'Үйдү автоматтык түрдө айлантуу',home:'../index-ky.html',title:'Үйдүн макети — «Аполлон» ТК, Dost Курулуш'},
-         en:{t:'House model',s:'Apollon residential complex, 47a Manas Ave',b:'Back to the site',h:'Drag to rotate the house',n:'Scale model. Neighbouring houses and cars are shown for illustration.',a:'Rotate the house automatically',home:'../index-en.html',title:'House model — Apollon, Dost Kurulush'}};
+  var T={ru:{t:'Макет дома',s:'ЖК «Аполлон», пр. Манаса, 47а',b:'Назад на сайт',h:'Потяните, чтобы повернуть дом. Нажмите на этаж дважды — он откроется',p:'{n} этаж. Нажмите ещё раз, чтобы открыть его',h2:'Потяните, чтобы повернуть этаж',fl:'{n} этаж',b1:'Весь дом',b2:'План этажа с квартирами',n2:'Макет этажа. Планировка показана условно, точная — на плане этажа.',n:'Макет. Соседние дома и машины показаны условно.',a:'Вращать дом автоматически',home:'../index.html',title:'Макет дома — ЖК «Аполлон», Dost Курулуш'},
+         ky:{t:'Үйдүн макети',s:'«Аполлон» ТК, Манас пр., 47а',b:'Сайтка кайтуу',h:'Үйдү айлантуу үчүн сүйрөңүз. Кабатты эки жолу бассаңыз, ал ачылат',p:'{n}-кабат. Ачуу үчүн дагы бир жолу басыңыз',h2:'Кабатты айлантуу үчүн сүйрөңүз',fl:'{n}-кабат',b1:'Бүт үй',b2:'Кабаттын планы, батирлер менен',n2:'Кабаттын макети. Планировка шарттуу көрсөтүлгөн, тагы — кабаттын планында.',n:'Макет. Кошуна үйлөр жана унаалар шарттуу көрсөтүлгөн.',a:'Үйдү автоматтык түрдө айлантуу',home:'../index-ky.html',title:'Үйдүн макети — «Аполлон» ТК, Dost Курулуш'},
+         en:{t:'House model',s:'Apollon residential complex, 47a Manas Ave',b:'Back to the site',h:'Drag to rotate the house. Tap a floor twice to open it',p:'Floor {n}. Tap again to open it',h2:'Drag to rotate the floor',fl:'Floor {n}',b1:'Whole house',b2:'Floor plan with flats',n2:'Floor model. The layout is illustrative; the exact one is on the floor plan.',n:'Scale model. Neighbouring houses and cars are shown for illustration.',a:'Rotate the house automatically',home:'../index-en.html',title:'House model — Apollon, Dost Kurulush'}};
   var l=(location.search.match(/[?&]l=(ky|en)/)||[])[1]||'ru', t=T[l];
   document.documentElement.lang=l; document.title=t.title;
   var $=function(i){return document.getElementById(i)};
   $('mkt').textContent=t.t; $('mks').textContent=t.s; $('mknote').textContent=t.n;
   var bk=$('mkback'); bk.href=t.home; bk.setAttribute('aria-label',t.b); bk.title=t.b;
-  function keepText(){var h=document.querySelector('#stage .stage-foot .hint'); if(h&&h.textContent!==t.h)h.textContent=t.h; var a=$('auto'); if(a)a.setAttribute('aria-label',t.a);}
+  var sel={f:0,t:0}, open=0, flat=null;
+  // two taps on the same floor open it as a 3D model that can be turned; the first tap only names the floor
+  function pick(kind,v){var d=window.__demo; if(!d||d.state.step!=='house')return; var f=kind==='flat'?(v&&v.floor):(kind==='floor'?v:0); if(!f||f<1||f>7)return; var now=Date.now(); if(sel.f===f&&now-sel.t<4000){sel={f:0,t:0}; open=f; d.setFloor(f); d.go('floor'); return;} sel={f:f,t:now};}
+  var box=document.createElement('div'); box.id='mkfl'; box.innerHTML='<button type="button" id="mkhouse"></button><a id="mkplan"></a>'; document.body.appendChild(box);
+  $('mkhouse').textContent='\u2190 '+t.b1; $('mkplan').textContent=t.b2+' \u2192';
+  $('mkhouse').addEventListener('click',function(){var d=window.__demo; open=0; if(d)d.go('house');});
+  function keepText(){var d=window.__demo, fl=!!(d&&d.state.step!=='house'&&open); var h=document.querySelector('#stage .stage-foot .hint'); var m=fl?t.h2:((sel.f&&Date.now()-sel.t<4000)?t.p.replace('{n}',sel.f+2):t.h); if(h&&h.textContent!==m)h.textContent=m;
+    var ti=fl?t.fl.replace('{n}',open+2):t.t; if($('mkt').textContent!==ti)$('mkt').textContent=ti; var no=fl?t.n2:t.n; if($('mknote').textContent!==no)$('mknote').textContent=no;
+    box.style.display=fl?'flex':'none'; if(fl){var hr=t.home+'#plan-'+(open+2); if($('mkplan').getAttribute('href')!==hr)$('mkplan').setAttribute('href',hr);}
+    var a=$('auto'); if(a)a.setAttribute('aria-label',t.a);}
   var started=false;
   function tick(){
     var d=window.__demo, w=d&&d.world;
     if(d&&!started){var b=document.querySelector('[data-view="model"]'); if(b){b.click(); started=true; setTimeout(function(){var a=$('auto'); if(a&&a.getAttribute('aria-pressed')!=='true')a.click();},900);}}
-    if(w){ // view only: no flat picking, no floor highlights from the old demo data
-      w.onPick=function(){}; w.onHover=function(){};
+    if(w){ // no flat picking and no floor highlights from the old demo data; two taps on a floor open its plan
+      w.onPick=pick; w.onHover=function(){};
       if(w.zones&&w.zones.visible){w.zones.visible=false; w.dirty=true;}
       // the real house has 7 floors of flats above the two shop floors: the old model had 9, so the top two are taken off and the roof is lowered
       if(w.floors&&w.floors.length===9&&w.roof){for(var k=7;k<9;k++)if(w.floors[k].visible){w.floors[k].visible=false;w.dirty=true;} if(w.roof.position.y!==-6){w.roof.position.y=-6;w.dirty=true;}}
       if(w.stage)w.stage.style.cursor='grab';
+      if(w.step==='floor'&&w.unitMeshes&&w.unitMeshes.length){ if(!flat){flat=w.unitMeshes[0].material.clone(); flat.color.set(0xE3DCCB); if('opacity' in flat){flat.opacity=1;flat.transparent=false;}} for(var q=0;q<w.unitMeshes.length;q++)if(w.unitMeshes[q].material!==flat){w.unitMeshes[q].material=flat; w.dirty=true;} }
     }
     keepText(); requestAnimationFrame(tick);
   }
