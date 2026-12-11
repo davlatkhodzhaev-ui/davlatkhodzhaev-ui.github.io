@@ -9081,7 +9081,6 @@ main.shell>*:not(#stage){display:none!important}
 #mknote{position:fixed;z-index:20;right:16px;top:16px;max-width:260px;padding:8px 12px;border-radius:4px;background:rgba(246,245,241,.92);border:1px solid rgba(27,34,48,.22);color:#1B2230;font:13px/1.4 system-ui,sans-serif;text-align:right}
 #mkfl{position:fixed;z-index:20;left:16px;top:78px;display:none;gap:8px;flex-wrap:wrap}
 #mkfl button,#mkfl a{height:44px;padding:0 14px;display:inline-flex;align-items:center;border-radius:4px;border:1px solid rgba(27,34,48,.22);background:rgba(246,245,241,.92);color:#1B2230;font:500 14px/1 system-ui,sans-serif;text-decoration:none;cursor:pointer}
-#mkfl a{background:#8A6A2F;border-color:#8A6A2F;color:#fff}
 #mkfl button:focus-visible,#mkfl a:focus-visible{outline:2px solid #1B2230;outline-offset:2px}
 body>#mkfl{display:none}
 @media (max-width:700px){#mknote{left:16px;right:16px;top:auto;bottom:76px;max-width:none;text-align:center}#stage .hint{font-size:13px!important}}
@@ -9090,9 +9089,9 @@ body>#mkfl{display:none}
 <p id="mknote">Макет. Соседние дома и машины показаны условно.</p>
 <script id="mk-js">
 (function(){
-  var T={ru:{t:'Макет дома',s:'ЖК «Аполлон», пр. Манаса, 47а',b:'Назад на сайт',h:'Потяните, чтобы повернуть дом. Нажмите на этаж дважды — он откроется',p:'{n} этаж. Нажмите ещё раз, чтобы открыть его',h2:'Потяните, чтобы повернуть этаж',fl:'{n} этаж',b1:'Весь дом',b2:'План этажа с квартирами',n2:'Макет этажа. Планировка показана условно, точная — на плане этажа.',n:'Макет. Соседние дома и машины показаны условно.',a:'Вращать дом автоматически',home:'../index.html',title:'Макет дома — ЖК «Аполлон», Dost Курулуш'},
-         ky:{t:'Үйдүн макети',s:'«Аполлон» ТК, Манас пр., 47а',b:'Сайтка кайтуу',h:'Үйдү айлантуу үчүн сүйрөңүз. Кабатты эки жолу бассаңыз, ал ачылат',p:'{n}-кабат. Ачуу үчүн дагы бир жолу басыңыз',h2:'Кабатты айлантуу үчүн сүйрөңүз',fl:'{n}-кабат',b1:'Бүт үй',b2:'Кабаттын планы, батирлер менен',n2:'Кабаттын макети. Планировка шарттуу көрсөтүлгөн, тагы — кабаттын планында.',n:'Макет. Кошуна үйлөр жана унаалар шарттуу көрсөтүлгөн.',a:'Үйдү автоматтык түрдө айлантуу',home:'../index-ky.html',title:'Үйдүн макети — «Аполлон» ТК, Dost Курулуш'},
-         en:{t:'House model',s:'Apollon residential complex, 47a Manas Ave',b:'Back to the site',h:'Drag to rotate the house. Tap a floor twice to open it',p:'Floor {n}. Tap again to open it',h2:'Drag to rotate the floor',fl:'Floor {n}',b1:'Whole house',b2:'Floor plan with flats',n2:'Floor model. The layout is illustrative; the exact one is on the floor plan.',n:'Scale model. Neighbouring houses and cars are shown for illustration.',a:'Rotate the house automatically',home:'../index-en.html',title:'House model — Apollon, Dost Kurulush'}};
+  var T={ru:{t:'Макет дома',s:'ЖК «Аполлон», пр. Манаса, 47а',b:'Назад на сайт',h:'Потяните, чтобы повернуть дом. Нажмите на этаж дважды — он откроется',p:'{n} этаж. Нажмите ещё раз, чтобы открыть его',h2:'Потяните, чтобы повернуть этаж',fl:'{n} этаж',b1:'Весь дом',n2:'Макет этажа. Планировка показана условно.',n:'Макет. Соседние дома и машины показаны условно.',a:'Вращать дом автоматически',home:'../index.html',title:'Макет дома — ЖК «Аполлон», Dost Курулуш'},
+         ky:{t:'Үйдүн макети',s:'«Аполлон» ТК, Манас пр., 47а',b:'Сайтка кайтуу',h:'Үйдү айлантуу үчүн сүйрөңүз. Кабатты эки жолу бассаңыз, ал ачылат',p:'{n}-кабат. Ачуу үчүн дагы бир жолу басыңыз',h2:'Кабатты айлантуу үчүн сүйрөңүз',fl:'{n}-кабат',b1:'Бүт үй',n2:'Кабаттын макети. Планировка шарттуу көрсөтүлгөн.',n:'Макет. Кошуна үйлөр жана унаалар шарттуу көрсөтүлгөн.',a:'Үйдү автоматтык түрдө айлантуу',home:'../index-ky.html',title:'Үйдүн макети — «Аполлон» ТК, Dost Курулуш'},
+         en:{t:'House model',s:'Apollon residential complex, 47a Manas Ave',b:'Back to the site',h:'Drag to rotate the house. Tap a floor twice to open it',p:'Floor {n}. Tap again to open it',h2:'Drag to rotate the floor',fl:'Floor {n}',b1:'Whole house',n2:'Floor model. The layout is illustrative.',n:'Scale model. Neighbouring houses and cars are shown for illustration.',a:'Rotate the house automatically',home:'../index-en.html',title:'House model — Apollon, Dost Kurulush'}};
   var l=(location.search.match(/[?&]l=(ky|en)/)||[])[1]||'ru', t=T[l];
   document.documentElement.lang=l; document.title=t.title;
   var $=function(i){return document.getElementById(i)};
@@ -9101,12 +9100,12 @@ body>#mkfl{display:none}
   var sel={f:0,t:0}, open=0, flat=null;
   // two taps on the same floor open it as a 3D model that can be turned; the first tap only names the floor
   function pick(kind,v){var d=window.__demo; if(!d||d.state.step!=='house')return; var f=kind==='flat'?(v&&v.floor):(kind==='floor'?v:0); if(!f||f<1||f>7)return; var now=Date.now(); if(sel.f===f&&now-sel.t<4000){sel={f:0,t:0}; open=f; d.setFloor(f); d.go('floor'); return;} sel={f:f,t:now};}
-  var box=document.createElement('div'); box.id='mkfl'; box.innerHTML='<button type="button" id="mkhouse"></button><a id="mkplan"></a>'; document.body.appendChild(box);
-  $('mkhouse').textContent='\u2190 '+t.b1; $('mkplan').textContent=t.b2+' \u2192';
+  var box=document.createElement('div'); box.id='mkfl'; box.innerHTML='<button type="button" id="mkhouse"></button>'; document.body.appendChild(box);
+  $('mkhouse').textContent='\u2190 '+t.b1;
   $('mkhouse').addEventListener('click',function(){var d=window.__demo; open=0; if(d)d.go('house');});
   function keepText(){var d=window.__demo, fl=!!(d&&d.state.step!=='house'&&open); var h=document.querySelector('#stage .stage-foot .hint'); var m=fl?t.h2:((sel.f&&Date.now()-sel.t<4000)?t.p.replace('{n}',sel.f+2):t.h); if(h&&h.textContent!==m)h.textContent=m;
     var ti=fl?t.fl.replace('{n}',open+2):t.t; if($('mkt').textContent!==ti)$('mkt').textContent=ti; var no=fl?t.n2:t.n; if($('mknote').textContent!==no)$('mknote').textContent=no;
-    box.style.display=fl?'flex':'none'; if(fl){var hr=t.home+'#plan-'+(open+2); if($('mkplan').getAttribute('href')!==hr)$('mkplan').setAttribute('href',hr);}
+    box.style.display=fl?'flex':'none';
     var a=$('auto'); if(a)a.setAttribute('aria-label',t.a);}
   var started=false;
   function tick(){
