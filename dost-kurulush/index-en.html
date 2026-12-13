@@ -149,7 +149,7 @@ p,li,dd,figcaption,.lead,.note,.small{text-wrap:pretty}
   <div class="wrap">
     <div class="head">
       <div><div class="eyebrow">Apollon, 47a Manas Ave.</div><h2 class="h2">Choose an apartment on the photo</h2></div>
-      <p class="lead">Select a window on the photo to see the apartment price and a button for the floor plan. Pick the floor and the number of rooms in the panel.</p>
+      <p class="lead" id="chooseLead">Select a window on the photo to see the apartment price and a button for the floor plan; select it again to open the floor plan. Pick the floor and the number of rooms in the panel.</p>
     </div>
   </div>
 <div class="viewer" id="choose" aria-label="Choosing an apartment on the photo">
@@ -812,7 +812,8 @@ body:has(#modal.open) #fab,body:has(#sheet.open) #fab{display:none}
 #bnav{display:none}
 @media (max-width:760px){
   #bnav{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-  #bnav a,#bnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:6px 2px;background:none;border:0;color:var(--ink);font:inherit;font-size:12px;line-height:1.2;text-decoration:none}
+  #bnav a,#bnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:6px 2px;background:none;border:0;color:var(--ink);font:inherit;font-size:14px;line-height:1.2;text-decoration:none}
+@media (max-width:374px){#bnav a,#bnav button{font-size:13px}}
   #bnav svg{width:22px;height:22px}
   #bnav b{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--brass);color:#fff;font-size:12px;font-weight:500;line-height:18px;text-align:center}
   #fabBtn{display:none}
@@ -1214,7 +1215,7 @@ form.sending{opacity:.7}
 #modal button.ghost.x{position:static;width:100%;height:auto;min-height:48px;font-size:16px;color:var(--ink);border:1px solid var(--ctl);border-radius:var(--r)}
 
 /* 2026-12-07 (7): drone video on request, side dots hidden on the first screen, company + houses in one block */
-.tmkb{position:absolute;z-index:3;right:16px;bottom:68px;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--over);color:var(--ink);font-size:13px;line-height:1;text-decoration:none}
+.tmkb{position:absolute;z-index:3;right:16px;bottom:68px;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--over);color:var(--ink);font-size:13px;line-height:1;text-decoration:none;font-size:14px}
 .tmkb::after{content:"";position:absolute;inset:-6px}
 .tmkb:hover{background:var(--bg)}
 .tmkb:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
@@ -1402,6 +1403,8 @@ function layoutTop(){
 addEventListener('resize', layoutTop); layoutTop();
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (smallTap()) $('thint').textContent = 'Tap a floor to open its plan';
+// phones: a press on the big photo opens the floor plan (smallTap), so its texts say so
+if (smallTap()) { $('chooseLead').textContent = 'Tap a floor on the photo to open its plan. You can also pick the floor and the number of rooms in the panel.'; $('hint').textContent = 'Tap a floor to open its plan. Swipe the photo sideways for other views.'; }
 const SMOOTH = RM ? 'auto' : 'smooth';
 // the photo follows the cursor a little (a few pixels), so the house feels three-dimensional
 if (!touch && !RM) {
@@ -1433,7 +1436,10 @@ scene.addEventListener('pointerleave', () => { hotWin = null; tip.style.opacity 
 scene.addEventListener('click', (e) => { if (justDragged) return;
   const p = e.target.closest && e.target.closest('.win'); if (!p) return;
   if (smallTap()) { const fl = flatById(+p.dataset.id); selectFloor(fl.floor); setTimeout(() => $('floorSec').scrollIntoView({ behavior: SMOOTH, block: 'start' }), 60); return; }
-  const fl = flatById(+p.dataset.id); chSel = fl.id; hotWin = null; tip.style.opacity = 0; $('hint').style.opacity = 0; paintFloors();
+  const fl = flatById(+p.dataset.id);
+  // big screens: a second click on the same window opens its floor plan with this flat marked (1 click — the flat, 2 clicks — the plan)
+  if (chSel === fl.id && !cpop.hidden) { hideCPop(); openSheet(fl.floor, fl); return; }
+  chSel = fl.id; hotWin = null; tip.style.opacity = 0; $('hint').style.opacity = 0; paintFloors();
   showPop(fl, e.clientX, e.clientY, cpop); });
 function hideCPop(){ if (cpop.hidden && chSel === null) return; cpop.hidden = true; chSel = null; paintFloors(); }
 cpop.addEventListener('click', (e) => {
@@ -1859,8 +1865,9 @@ function drawSheet(){
 }
 let shPushed = false, shOpener = null;
 const shHash = () => `#plan-${shFloor}${shSel ? '-' + shSel.id : ''}`;
+let shTap = null;   // the flat clicked once in the plan: a second click on it opens the 3D tour
 function openSheet(f, fl, push = true){
-  shFloor = f; shSel = fl || null; apop.hidden = true; drawSheet();
+  shFloor = f; shSel = fl || null; shTap = null; apop.hidden = true; drawSheet();
   if (!sheet.classList.contains('open')) shOpener = document.activeElement;
   sheet.inert = false; sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false');
   if (innerWidth <= 1000) document.querySelectorAll('body > :not(#sheet):not(#modal):not(script):not(style)').forEach((e) => { e.inert = true; e.dataset.shInert = '1'; });   // full-screen plan on phones acts as a dialog
@@ -1883,13 +1890,15 @@ $('shClose').addEventListener('click', () => closeSheet(false));
 let plRaf = 0;
 addEventListener('resize', () => { cancelAnimationFrame(plRaf); plRaf = requestAnimationFrame(() => {
   if (sheet.classList.contains('open')) drawSheet(); if (floorSel !== null && $('floorSec').querySelector('.dwg')) renderFloor(); }); });
-$('shFloors').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; shFloor = +b.dataset.f; shSel = null; drawSheet(); history.replaceState({ sheet: 1 }, '', shHash()); });
+$('shFloors').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; shFloor = +b.dataset.f; shSel = null; shTap = null; drawSheet(); history.replaceState({ sheet: 1 }, '', shHash()); });
 $('shPlan').addEventListener('keydown', (e) => { const g = e.target.closest('.apt'); if (!g || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault();
   const fl = flatById(+g.dataset.id);
   shSel = fl; drawSheet(); history.replaceState({ sheet: 1 }, '', shHash()); const ng = $('shPlan').querySelector(`.apt[data-id="${fl.id}"]`); if (ng) ng.focus(); });
 $('shPlan').addEventListener('click', (e) => {
   const g = e.target.closest('.apt'); if (!g) return;
   const fl = flatById(+g.dataset.id);
+  // big screens: two clicks on the same flat in the plan open the 3D tour (phones keep one tap = choose)
+  if (!smallTap()) { if (shTap === fl.id) { location.href = TOUR; return; } shTap = fl.id; }
   shSel = fl; drawSheet(); history.replaceState({ sheet: 1 }, '', shHash());
 });
 

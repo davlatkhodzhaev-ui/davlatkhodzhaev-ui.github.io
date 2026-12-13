@@ -844,6 +844,22 @@ body.site[data-theme="v2"] .p360btn{width:100%;margin-top:10px}
 body.site[data-theme="v2"] .panel .cta{background:linear-gradient(180deg,#d8b562,#C9A24D);color:#1B1507;border:0}
 body.site[data-theme="v2"] .rooms::after{content:"Нажмите на комнату — окажетесь внутри и сможете ходить";display:block;margin-top:10px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px;color:var(--ink)}
 </style>
+<style id="mk-early">
+/* the same full-screen rules as #mk-css below, here in <head> so the first paint already has them and the page does not jump */
+html,body{margin:0;height:100%;overflow:hidden;background:#1B2636}
+body>*:not(#page-pick):not(#mkbar):not(#mknote):not(#mkfl):not(script):not(style){display:none!important}
+#page-pick{display:block!important}
+#page-pick>*:not(main){display:none!important}
+main.shell{position:fixed;inset:0;margin:0!important;padding:0!important;max-width:none!important;width:auto!important;display:block!important}
+main.shell>*:not(#stage){display:none!important}
+#stage{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;border-radius:0!important;margin:0!important;aspect-ratio:auto!important}
+#stage canvas{width:100%!important;height:100%!important;display:block}
+#stage #photo,#stage .labels,#stage .stage-top,#stage #rail,#stage #legend,#stage #back{display:none!important}
+#stage .stage-foot{left:16px!important;right:16px!important;bottom:16px!important;align-items:center!important}
+#stage .hint{padding:10px 14px!important;border-radius:4px!important;background:rgba(246,245,241,.9)!important;color:#1B2230!important;font:14px/1.4 system-ui,sans-serif!important;border:1px solid rgba(27,34,48,.22)}
+#stage #auto{pointer-events:auto;min-width:64px;height:44px!important;border-radius:4px!important;background:rgba(246,245,241,.9)!important;color:#1B2230!important;border:1px solid rgba(27,34,48,.22)!important;font:500 14px/1 system-ui,sans-serif!important;box-shadow:none!important}
+#stage #auto[aria-pressed="true"]{background:#8A6A2F!important;color:#fff!important;border-color:#8A6A2F!important}
+</style>
 </head>
 <body class="site" data-theme="v2" data-at="home">
 <header class="s-top">
@@ -9077,13 +9093,13 @@ main.shell>*:not(#stage){display:none!important}
 #mkbar a{width:44px;height:44px;display:grid;place-items:center;border-radius:4px;color:#1B2230;background:rgba(27,34,48,.07)}
 #mkbar a:hover{background:rgba(27,34,48,.14)}
 #mkbar a:focus-visible,#stage #auto:focus-visible{outline:2px solid #1B2230;outline-offset:2px}
-#mkbar small{display:block;font:400 13px/1.3 system-ui,sans-serif;color:rgba(27,34,48,.8)}
-#mknote{position:fixed;z-index:20;right:16px;top:16px;max-width:260px;padding:8px 12px;border-radius:4px;background:rgba(246,245,241,.92);border:1px solid rgba(27,34,48,.22);color:#1B2230;font:13px/1.4 system-ui,sans-serif;text-align:right}
+#mkbar small{display:block;font:400 14px/1.3 system-ui,sans-serif;color:rgba(27,34,48,.8)}
+#mknote{position:fixed;z-index:20;right:16px;top:16px;max-width:260px;padding:8px 12px;border-radius:4px;background:rgba(246,245,241,.92);border:1px solid rgba(27,34,48,.22);color:#1B2230;font:14px/1.4 system-ui,sans-serif;text-align:right}
 #mkfl{position:fixed;z-index:20;left:16px;top:78px;display:none;gap:8px;flex-wrap:wrap}
 #mkfl button,#mkfl a{height:44px;padding:0 14px;display:inline-flex;align-items:center;border-radius:4px;border:1px solid rgba(27,34,48,.22);background:rgba(246,245,241,.92);color:#1B2230;font:500 14px/1 system-ui,sans-serif;text-decoration:none;cursor:pointer}
 #mkfl button:focus-visible,#mkfl a:focus-visible{outline:2px solid #1B2230;outline-offset:2px}
 body>#mkfl{display:none}
-@media (max-width:700px){#mknote{left:16px;right:16px;top:auto;bottom:76px;max-width:none;text-align:center}#stage .hint{font-size:13px!important}}
+@media (max-width:700px){#mknote{left:16px;right:16px;top:auto;bottom:112px;max-width:none;text-align:center}#stage .hint{font-size:14px!important}}
 </style>
 <div id="mkbar"><a id="mkback" href="../index.html" aria-label="Назад на сайт" title="Назад на сайт"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><div><span id="mkt">Макет дома</span><small id="mks">ЖК «Аполлон», пр. Манаса, 47а</small></div></div>
 <p id="mknote">Макет. Соседние дома и машины показаны условно.</p>

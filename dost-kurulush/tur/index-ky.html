@@ -38,7 +38,7 @@
   #back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   #back svg{width:18px;height:18px}
   #title b,#title h1{display:block;font-size:15px;font-weight:650;letter-spacing:.1px;margin:0;line-height:inherit}
-  #title span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  #title span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 
   #mode{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));
     display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:4px;font-size:14px;font-weight:600}
@@ -48,12 +48,14 @@
   #rooms{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));
     display:flex;gap:6px;padding:6px;border-radius:4px;max-width:calc(100vw - 28px);overflow-x:auto;scrollbar-width:none}
   #rooms::-webkit-scrollbar{display:none}
-  #rooms button{flex:none;border:0;background:transparent;min-height:44px;padding:0 13px;border-radius:4px;font-size:13.5px;color:var(--muted);white-space:nowrap}
+  #rooms button{flex:none;border:0;background:transparent;min-height:44px;padding:0 13px;border-radius:4px;font-size:14px;color:var(--muted);white-space:nowrap}
   #rooms button:hover{color:var(--text);background:rgba(255,255,255,.07)}
   #rooms button.on{background:rgba(255,255,255,.14);color:var(--text)}
 
-  .label{position:fixed;left:0;top:0;transform:translate(-50%,-50%);padding:7px 12px;border-radius:4px;font-size:13px;font-weight:600;
+  .label{position:fixed;left:0;top:0;transform:translate(-50%,-50%);padding:7px 12px;border-radius:4px;font-size:14px;font-weight:600;
     white-space:nowrap;background:var(--panel-strong);border:1px solid var(--line);color:var(--text);display:none}
+  .label::after{content:"";position:absolute;inset:-8px -2px}
+  #title,#mode,#rooms,#sw,#mini{z-index:2}
   .label:hover{background:var(--accent);color:#1b2636;border-color:transparent}
 
   #mini{position:fixed;right:max(14px,env(safe-area-inset-right));top:calc(max(14px,env(safe-area-inset-top)) + 54px);
@@ -76,7 +78,7 @@
   .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:4px;background:rgba(255,255,255,.06)}
   .seg i{position:absolute;top:0;bottom:0;left:0;width:50%;border-radius:4px;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .25s ease}
   .seg.on i{transform:translateX(100%)}
-  .seg button{position:relative;border:0;background:transparent;min-height:44px;padding:0 14px;border-radius:4px;font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap;transition:color .25s}
+  .seg button{position:relative;border:0;background:transparent;min-height:44px;padding:0 14px;border-radius:4px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;transition:color .25s}
   .seg button[aria-pressed="true"]{color:#1b2636}
   .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   @media (prefers-reduced-motion:reduce){.seg i,.seg button{transition:none}}
@@ -92,12 +94,12 @@
     #hint{top:40%;bottom:auto}
     #help{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 64px)}
     #sw{left:max(14px,env(safe-area-inset-left));transform:none;top:calc(max(14px,env(safe-area-inset-top)) + 70px);flex-direction:column;gap:5px}
-    .seg button{padding:0 11px;font-size:12.5px}
-    .label{font-size:12px;padding:6px 10px}
+    .seg button{padding:0 8px;font-size:14px}
+    .label{font-size:14px;padding:6px 10px}
     #title{max-width:52vw;padding:8px 11px}
     #title b,#title h1{font-size:14px}
-    #mode{padding:0 13px;font-size:13px}
-    #rooms button{padding:0 11px;font-size:13px}
+    #mode{padding:0 13px;font-size:14px}
+    #rooms button{padding:0 11px;font-size:14px}
   }
 </style>
 <script type="importmap">{"imports": {"three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/"}}</script>
@@ -809,12 +811,19 @@ function stepWalk(dt){
 }
 
 const v = new THREE.Vector3();
+const panels = ['title','mode','sw','rooms','mini'].map((id) => document.getElementById(id)).filter(Boolean);
 function placeLabels(){
+  // a room name is hidden while it would sit under one of the panels, so it never covers their buttons
+  const busy = panels.map((p) => p.getBoundingClientRect()).filter((r) => r.width && r.height);
   labels.forEach((l) => {
     v.copy(l.p).project(camera);
-    const vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
+    let vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
     l.el.style.display = vis ? 'block' : 'none';
-    if (vis) l.el.style.transform = `translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;
+    if (vis) {
+      l.el.style.transform = `translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;
+      const a = l.el.getBoundingClientRect();
+      if (busy.some((r) => a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top)) l.el.style.display = 'none';
+    }
   });
   if (lastRoom !== null) { lastRoom = null; document.querySelectorAll('#rooms button').forEach((b) => b.classList.remove('on')); }
 }
