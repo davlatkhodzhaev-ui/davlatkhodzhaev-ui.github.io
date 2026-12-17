@@ -33,6 +33,18 @@ button{cursor:pointer}
 .ban small{font-size:13px;opacity:.85}.ban b{font-size:40px;font-weight:800;line-height:1.1;display:block}
 .pill{display:inline-block;background:#fff3;border-radius:16px;padding:6px 12px;font-size:12.5px;font-weight:600;margin:10px 6px 0 0}
 .pill.w{background:#fff;color:var(--deep)}
+.lc{margin:8px 12px 0;aspect-ratio:1.62;border-radius:20px;padding:18px 20px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;
+ background:radial-gradient(120% 90% at 100% 0%,#fff5 0%,#fff0 42%),linear-gradient(135deg,color-mix(in srgb,var(--brand) 88%,#fff) 0%,var(--brand) 38%,var(--deep) 100%);
+ box-shadow:0 18px 30px -16px var(--deep),0 2px 0 #fff3 inset,0 -2px 0 #0002 inset}
+.lc:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#fff0 0 22px,#ffffff0d 22px 23px)}
+.lc:after{content:"";position:absolute;left:-30%;top:-60%;width:60%;height:220%;background:linear-gradient(90deg,#fff0,#fff2,#fff0);transform:rotate(18deg)}
+.lc>*{position:relative;z-index:1}.lt{display:flex;justify-content:space-between;align-items:center}
+.ln2{font-size:19px;font-weight:800;letter-spacing:.01em}.ty{font-size:10.5px;font-weight:700;letter-spacing:.16em;opacity:.85}
+.qr{width:44px;height:34px;border-radius:7px;background:linear-gradient(135deg,#f6e3a1,#caa24a);box-shadow:inset 0 0 0 1px #0002;position:relative}
+.qr:before{content:"";position:absolute;inset:7px 6px;border:1px solid #0003;border-radius:3px;border-left:0;border-right:0}
+.bal b{font-size:38px;font-weight:800;line-height:1;margin-right:8px}.bal span{font-size:12.5px;opacity:.9}
+.lb{display:flex;justify-content:space-between;align-items:flex-end;font-size:12.5px}.num{font-size:15px;font-weight:600;letter-spacing:.12em;text-shadow:0 1px 0 #0004}.lb b{font-size:16px}
+.tiers{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 0;scrollbar-width:none}.tiers span{flex:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 11px;font-size:12.5px;font-weight:600}.tiers .g{background:var(--soft);border-color:var(--soft);color:var(--deep)}
 h2{font-size:20px;font-weight:800;padding:24px 12px 4px}h2 i{font-style:normal;color:var(--mut);font-size:13px;font-weight:500;margin-left:6px}
 .row{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 0}
@@ -40,6 +52,7 @@ h2{font-size:20px;font-weight:800;padding:24px 12px 4px}h2 i{font-style:normal;c
 .row .card{flex:none;width:150px}
 .ph{aspect-ratio:1/.82;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:62px}
 .row .ph{font-size:50px}
+.ph.im{background:#eee;overflow:hidden}.ph img,.it .e img{width:100%;height:100%;object-fit:cover;display:block}.it .e{overflow:hidden}
 .top{position:absolute;left:14px;top:14px;background:var(--brand);color:#fff;font-size:11.5px;font-weight:700;border-radius:12px;padding:4px 9px}
 .nm{font-size:14px;font-weight:600;margin:10px 2px 2px;min-height:38px;line-height:1.3}
 .wt{font-size:12px;color:var(--mut);margin:0 2px}
@@ -85,27 +98,26 @@ h2{font-size:20px;font-weight:800;padding:24px 12px 4px}h2 i{font-style:normal;c
 <div id="app"></div>
 <script>
 const MENU=[
- {c:'Комбо',i:[[1,'Комбо «Студент»','🍔🍟',320,'бургер, фри, напиток'],[2,'Комбо «Семейное»','🍕🥤',890,'пицца, 4 напитка'],[3,'Комбо «Шаурма»','🌯🥤',380,'шаурма и айран']]},
- {c:'Бургеры',i:[[4,'Чизбургер','🍔',310,'180 г'],[5,'Фирменный бургер','🍔',290,'200 г'],[6,'Биг бургер','🍔',360,'260 г'],[7,'Куриный бургер','🍔',260,'190 г']]},
- {c:'Шаурма',i:[[8,'Шаурма классическая','🌯',250,'320 г'],[9,'Шаурма с сыром','🌯',290,'340 г'],[10,'Хот-дог','🌭',180,'160 г']]},
- {c:'Пицца',i:[[11,'Маргарита','🍕',520,'30 см'],[12,'Пепперони','🍕',620,'30 см']]},
- {c:'Салаты',i:[[13,'Греческий','🥗',310,'220 г',1],[14,'Цезарь с курицей','🥗',300,'230 г',1]]},
- {c:'Супы',i:[[15,'Лагман','🍜',280,'400 г'],[16,'Шорпо','🍲',300,'400 г']]},
- {c:'Напитки',i:[[17,'Лимонад','🥤',120,'0,4 л',1],[18,'Чай в чайнике','🫖',90,'0,7 л',1],[19,'Айран','🥛',70,'0,3 л',1]]},
- {c:'Соусы',i:[[20,'Сырный соус','🧀',40,'40 г',1],[21,'Кетчуп','🍅',30,'40 г',1]]}];
-const ITEMS={};MENU.forEach(g=>g.i.forEach(a=>ITEMS[a[0]]={id:a[0],n:a[1],e:a[2],p:a[3],w:a[4],up:a[5],c:g.c}));
-const POP=[1,5,8,12,17];
+ {c:'Горячее',i:[[1,'Пирзола из баранины','',790,'300 г',0,'07'],[2,'Мясо на кости с рисом','',620,'400 г',0,'02'],[3,'Курица в соусе с рисом','',430,'350 г',0,'13'],[4,'Курица с пастой и салатом','',450,'380 г',0,'04'],[5,'Мясная тарелка с фри','',520,'400 г',0,'06'],[6,'Кебаб с лепёшкой','',480,'350 г',0,'12']]},
+ {c:'Рыба',i:[[7,'Рыба на гриле с рисом','',690,'380 г',0,'09'],[8,'Стейк лосося под сливочным соусом','',890,'320 г',0,'05']]},
+ {c:'Супы и лапша',i:[[9,'Суп с курицей и яйцом','',340,'450 г',0,'15'],[10,'Лапша с говядиной','',380,'350 г',0,'17']]},
+ {c:'Выпечка',i:[[11,'Выпечка с мясом и картофелем фри','',360,'300 г',0,'03']]},
+ {c:'Салаты',i:[[12,'Салат с бурратой','',410,'220 г',1,'14']]},
+ {c:'Напитки',i:[[13,'Лимонад','🥤',120,'0,4 л',1],[14,'Чай в чайнике','🫖',90,'0,7 л',1],[15,'Айран','🥛',70,'0,3 л',1]]},
+ {c:'Соусы',i:[[16,'Сырный соус','🧀',40,'40 г',1],[17,'Томатный соус','🍅',30,'40 г',1]]}];
+const ITEMS={};MENU.forEach(g=>g.i.forEach(a=>ITEMS[a[0]]={id:a[0],n:a[1],e:a[2],p:a[3],w:a[4],up:a[5],ph:a[6],c:g.c}));
+const POP=[1,7,2,8,10];
 const PRE=['Andalus','Tandyr','Fener','Мараканд','Zaman Chaihana','Asmo Cafe','Asman Cafe','Aita Coffee','I Love Burger','Ансар'];
 const COL=['#E4572E','#D7263D','#B8860B','#1F7A4D','#1D4ED8','#6D28D9','#0F766E','#111827'];
 const ST=[['new','Новый'],['confirmed','Подтверждён'],['preparing','Готовится'],['ready','Готов'],['delivering','В пути'],['delivered','Доставлен']];
 const CFG={min:250,fee:100,free:1500,bonus:250,open:10,close:23,addr:'ул. Ленина, 1'};
 const D={tab:'menu',screen:'',cart:{},orders:[],phone:'',pts:0,bonus:false,brand:{name:'Ваше кафе',color:COL[0]},co:{type:'delivery',phone:'',addr:'',note:'',use:false},q:'',err:''};
-let S=Object.assign({},D);try{S=Object.assign(S,JSON.parse(localStorage.getItem('cafeDemo')||'{}'))}catch(e){}
+let S=Object.assign({},D);try{S=Object.assign(S,JSON.parse(localStorage.getItem('cafeDemo2')||'{}'))}catch(e){}
 S.screen='';S.err='';S.q='';S.tab='menu';
 const P=new URLSearchParams(location.search);
 if(P.get('cafe'))S.brand.name=P.get('cafe').slice(0,28);
 if(/^[0-9a-f]{6}$/i.test(P.get('color')||''))S.brand.color='#'+P.get('color');
-const save=()=>{try{localStorage.setItem('cafeDemo',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('cafeDemo2',JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f=n=>Math.round(n).toLocaleString('ru-RU');
 const cnt=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
@@ -115,17 +127,21 @@ const fee=()=>S.co.type==='pickup'||sub()>=CFG.free?0:CFG.fee;
 const isOpen=()=>{const h=new Date().getHours();return h>=CFG.open&&h<CFG.close};
 const ic={menu:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 3v18M17 3c-2 2-3 5-3 8h3zm0 8v10"/>',cart:'<path d="M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0"/>',orders:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',more:'<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
+function pic(it){return it.ph?`<div class="ph im"><img src="img/${it.ph}.jpg" alt="" loading="lazy"></div>`:`<div class="ph">${it.e}</div>`}
 function ctl(id){const q=S.cart[id];return q?`<div class="stp"><button data-a="dec" data-id="${id}">−</button><span>${q}</span><button data-a="inc" data-id="${id}">+</button></div>`:`<button class="add" data-a="inc" data-id="${id}">+</button>`}
-function card(it,top){return `<div class="card">${top?`<span class="top">ТОП ${top}</span>`:''}<div class="ph">${it.e}</div><div class="nm">${esc(it.n)}</div><div class="wt">${esc(it.w)}</div><div class="bt"><span class="pr">${f(it.p)}<s>сом</s></span>${ctl(it.id)}</div></div>`}
+function card(it,top){return `<div class="card">${top?`<span class="top">ТОП ${top}</span>`:''}${pic(it)}<div class="nm">${esc(it.n)}</div><div class="wt">${esc(it.w)}</div><div class="bt"><span class="pr">${f(it.p)}<s>сом</s></span>${ctl(it.id)}</div></div>`}
 function list(){const q=S.q.trim().toLowerCase();if(q){const r=Object.values(ITEMS).filter(i=>i.n.toLowerCase().includes(q));return r.length?`<h2>Найдено<i>${r.length}</i></h2><div class="grid">${r.map(i=>card(i)).join('')}</div>`:`<div class="box empty"><div class="o">🔍</div><b>Ничего не найдено</b><p class="mu">Попробуйте другой запрос</p></div>`}
- return `<div class="ban"><small>Кэшбек баллами</small><b>3%</b><small>с каждого заказа · 1 балл = 1 сом</small><br><span class="pill">5% от 5 000 сом</span><span class="pill">7% от 10 000 сом</span><br><span class="pill w">🎁 +${CFG.bonus} баллов за первый заказ</span></div>
+ const tail=S.phone?S.phone.replace(/\D/g,'').slice(-4):'0000';
+ return `<div class="lc" data-a="tab" data-id="more"><div class="lt"><span class="ln2">${esc(S.brand.name)}</span><span class="ty">КАРТА ГОСТЯ</span></div><div class="qr"></div>
+ <div class="bal"><b>${f(S.pts)}</b><span>баллов · 1 балл = 1 сом</span></div><div class="lb"><span class="num">•••• •••• ${tail}</span><span>кэшбек <b>3%</b></span></div></div>
+ <div class="tiers"><span>5% от 5 000 сом</span><span>7% от 10 000 сом</span><span class="g">🎁 +${CFG.bonus} за первый заказ</span></div>
  <h2>Часто заказывают</h2><div class="row">${POP.map((id,k)=>card(ITEMS[id],k+1)).join('')}</div>
  ${MENU.map((g,k)=>`<h2 id="c${k}">${g.c}<i>${g.i.length}</i></h2><div class="grid">${g.i.map(a=>card(ITEMS[a[0]])).join('')}</div>`).join('')}`}
 function menu(){const o=isOpen();return `<div class="hd"><div class="logo">${esc(S.brand.name.trim()[0]||'К').toUpperCase()}</div><div><h1>${esc(S.brand.name)}</h1><div class="st ${o?'':'off'}">● ${o?'Открыто до '+CFG.close+':00':'Закрыто, откроется в '+CFG.open+':00'}</div><div class="mu">Заказ от ${CFG.min} сом · доставка бесплатно от ${f(CFG.free)}</div></div></div>
  <div class="stick"><div class="srch">🔎<input id="q" placeholder="Найти блюдо, например «бургер»" value="${esc(S.q)}"></div><div class="chips">${MENU.map((g,k)=>`<button class="chip ${k==0?'on':''}" data-a="go" data-id="${k}">${g.c}</button>`).join('')}</div></div><div id="list">${list()}</div>`}
 function cart(){if(!cnt())return `<div class="ttl">Корзина</div><div class="box empty"><div class="o">🛍️</div><b>Тут пока пусто</b><p class="mu">Выберите что-нибудь вкусное и нажмите «+»</p></div>`;
  const s=sub(),p=pct(s),need=s<CFG.free?CFG.free-s:0,nx=s<5000?[5,5000]:s<10000?[7,10000]:null;
- return `<div class="ttl">Корзина<span class="mu">${cnt()} шт.</span></div><div class="box">${Object.entries(S.cart).map(([id,q])=>`<div class="it"><div class="e">${ITEMS[id].e}</div><div class="n">${esc(ITEMS[id].n)}<small>${f(ITEMS[id].p)} сом</small></div>${ctl(id)}</div>`).join('')}</div>
+ return `<div class="ttl">Корзина<span class="mu">${cnt()} шт.</span></div><div class="box">${Object.entries(S.cart).map(([id,q])=>`<div class="it"><div class="e">${ITEMS[id].ph?`<img src="img/${ITEMS[id].ph}.jpg" alt="">`:ITEMS[id].e}</div><div class="n">${esc(ITEMS[id].n)}<small>${f(ITEMS[id].p)} сом</small></div>${ctl(id)}</div>`).join('')}</div>
  ${need?`<div class="box"><div class="ln" style="padding:0"><span>До бесплатной доставки</span><b style="color:var(--ink)">${f(need)} сом</b></div><div class="bar"><i style="width:${Math.min(100,s/CFG.free*100)}%"></i></div></div>`:nx?`<div class="box"><div class="ln" style="padding:0"><span>До кэшбека ${nx[0]}%</span><b style="color:var(--ink)">${f(nx[1]-s)} сом</b></div><div class="bar"><i style="width:${s/nx[1]*100}%"></i></div></div>`:''}
  <div class="box"><div class="ln"><span>Блюда</span><span>${f(s)} сом</span></div><div class="ln b"><span>Итого</span><span>${f(s)} сом</span></div></div>
  <div class="green">🎁 <b>+${f(s*p/100)} баллов</b> кэшбека за этот заказ · ${p}% от суммы</div>
