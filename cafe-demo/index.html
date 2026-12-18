@@ -11,7 +11,7 @@
 :root{--brand:#E4572E;--soft:color-mix(in srgb,var(--brand) 13%,#fff);--deep:color-mix(in srgb,var(--brand) 55%,#1a0d08);--bg:#F5F3EF;--ink:#17171A;--mut:#63666D;--line:#E7E5E0;--ok:#1F7A4D;--okbg:#DDF7E7;--dh:0px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:Manrope,system-ui,sans-serif;font-size:14px;background:#DAD6CF;color:var(--ink)}
-button,input,textarea{font:inherit;color:inherit;border:0;background:none;outline:0}button{cursor:pointer}
+button,input,textarea,select{font:inherit;color:inherit;border:0;background:none;outline:0}button{cursor:pointer}
 .stage{max-width:430px;margin:0 auto}
 .col{display:none}
 body[data-v=guest] .col[data-p=guest],body[data-v=cafe] .col[data-p=cafe],body[data-v=tg] .col[data-p=tg]{display:block}
@@ -83,6 +83,16 @@ button.tag{min-height:44px;padding:0 16px;border-radius:14px}
 .new{box-shadow:0 0 0 2px var(--brand)}
 #tg{background:#8FB6D9}.bub{background:#fff;border-radius:16px 16px 16px 4px;padding:11px 13px;margin:10px 12px 0;line-height:1.5;box-shadow:0 1px 2px #0002;white-space:pre-line}
 .pan>.sp{flex:1 0 0}.tm{float:right;margin:4px 0 0 12px;color:var(--mut)}.ik{display:flex;gap:6px;margin:6px 12px 0}.ik button{flex:1;min-height:44px;background:#ffffffd9;border-radius:10px;font-weight:700;color:#1f5d95}
+.ph{position:relative}
+.fl{position:absolute;left:6px;right:6px;bottom:6px;display:flex;flex-wrap:wrap;gap:4px;font-size:14px}.fl b{background:#fffffff2;border-radius:9px;padding:1px 8px;font-weight:700;line-height:1.5}.fl .s{color:#B3261E}.fl .v{color:var(--ok)}
+.card.off .ph,.card.off .nm,.card.off .wt{opacity:.5}
+.seg button{position:relative}.dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#E11D48}
+.stars{display:flex;justify-content:center;gap:6px;margin:14px 0 4px}.stars button{width:52px;height:52px;color:#D9D5CC;display:grid;place-items:center}.stars button.on{color:var(--brand)}.stars svg{width:38px;height:38px;fill:currentColor}
+.sr{display:inline-flex;gap:1px;color:#D9D5CC}.sr svg{width:18px;height:18px;fill:currentColor}.sr .on{color:var(--brand)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fld select{width:100%;font-size:16px;font-weight:600}.fld input[type=date]{display:block;min-height:24px}
+.mi{gap:8px}.mi .tag{flex:none}.ed{flex:none;width:44px;height:44px;border-radius:50%;background:#EFEEEB;display:grid;place-items:center}.ed svg{width:20px;height:20px}
+.sts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 12px 0}.stc{background:#fff;border-radius:18px;padding:14px 16px;min-width:0}.stc.w{grid-column:1/-1}.stc span{color:var(--mut)}.stc b{display:block;font-size:22px;font-weight:800;line-height:1.2;white-space:nowrap}.stc.w b{font-size:28px}
+body[data-ch=wa] #tg{background:#E9E1D8}body[data-ch=wa] #tg .hd h1{color:var(--ink)}
 </style>
 </head>
 <body data-v="guest">
@@ -100,25 +110,28 @@ const MENU=[
  {c:'Салаты',k:'Салаттар',i:[[12,'Салат с бурратой','',410,'220 г',1,'14']]},
  {c:'Напитки',k:'Суусундуктар',i:[[13,'Лимонад','🥤',120,'0,4 л',1],[14,'Чай в чайнике','🫖',90,'0,7 л',1],[15,'Айран','🥛',70,'0,3 л',1]]},
  {c:'Соусы',k:'Соустар',i:[[16,'Сырный соус','🧀',40,'40 г',1],[17,'Томатный соус','🍅',30,'40 г',1]]}];
-const ITEMS={};MENU.forEach(g=>g.i.forEach(a=>ITEMS[a[0]]={id:a[0],n:a[1],e:a[2],p:a[3],w:a[4],up:a[5],ph:a[6]}));
+const ITEMS={};MENU.forEach(g=>g.i.forEach(a=>ITEMS[a[0]]={id:a[0],n:a[1],e:a[2],p:a[3],p0:a[3],w:a[4],up:a[5],ph:a[6]}));
 const POP=[1,7,2,8,10];
+const TG0={12:'v'};
+const SOLD={1:9,2:11,3:8,4:6,5:7,6:10,7:7,8:5,9:9,10:12,11:6,12:6,13:14,14:16,15:8,16:9,17:5},SOLDN=38;
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
 const PRE=['Andalus','Andalus Resto','Tandyr','Fener','Мараканд','Zaman Chaihana','Asmo Cafe','Asman Cafe','Aita Coffee','I Love Burger','Ансар'];
 const LOGO={'andalus':'andalus','andalus resto':'andalus-resto','tandyr':'tandyr','fener':'fener','мараканд':'marakand','zaman chaihana':'zaman','asmo cafe':'asmo','asman cafe':'asman','aita coffee':'aita','i love burger':'i-love-burger','ансар':'ansar'};
 const COL=['#E4572E','#D7263D','#B8860B','#1F7A4D','#1D4ED8','#6D28D9','#0F766E','#111827'];
 const ST={ru:['Новый','Подтверждён','Готовится','Готов','В пути','Доставлен','Отменён','Выдан'],kg:['Жаңы','Кабыл алынды','Даярдалууда','Даяр','Жолдо','Жеткирилди','Жокко чыгарылды','Берилди']};
 const DAYS={ru:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],kg:['Дш','Шш','Шр','Бш','Жм','Иш','Жк']};
-const L={ru:{menu:'Меню',cart:'Корзина',orders:'Заказы',more:'Ещё',search:'Найти блюдо',pop:'Часто заказывают',open:'Открыто до ',closed:'Закрыто до ',minord:'Заказ от ',som:'сом',empty:'Тут пока пусто',emptyS:'Выберите что-нибудь вкусное и нажмите «+»',dishes:'Блюда',total:'Итого',toCheckout:'Оформить заказ',checkout:'Оформление',yourOrder:'Ваш заказ',delivery:'Доставка',pickup:'Самовывоз',courier:'курьером',self:'заберу сам',free:'бесплатно',phone:'Телефон (WhatsApp)',addr:'Адрес доставки',note:'Комментарий к заказу',pay:'Оплата',cash:'Наличными',confirm:'Подтвердить заказ',paid:'Я оплатил · подтвердить',myOrders:'Мои заказы',noOrders:'Нет заказов',noOrdersS:'Здесь будут ваши заказы',again:'Повторить',table:'Стол',callW:'Позвать официанта',waiter:'Официант',called:'Официант уже идёт',pts:'баллов',errPhone:'Введите номер телефона',errAddr:'Введите адрес доставки',forgot:'Ничего не забыли?',toTable:'Заказ принесут к столу',scan:'Отсканируйте в любом банковском приложении',found:'Найдено',nothing:'Ничего не найдено',guest:'Карта гостя',willEarn:'Будет начислено',earned:'Начислено баллов',freeTo:'До бесплатной доставки',cbTo:'До кэшбека ',minErr:'Минимальный заказ',login:'Войдите по номеру',loginS:'История заказов и баллы',first:'за первый заказ',tel:'Телефон',getCode:'Получить код',logged:'Вы вошли по номеру',myPts:'Мои баллы',out:'Выйти',hours:'Часы работы',sample:'Образец: заказ никуда не отправляется',sampleMenu:'Образец приложения. Меню и цены условные.'},
- kg:{menu:'Меню',cart:'Себет',orders:'Буйрутма',more:'Дагы',search:'Тамак издөө',pop:'Көп буйрутма берилет',open:'Ачык, саат ',closed:'Жабык, ачылат: ',minord:'Буйрутма: ',som:'сом',empty:'Азырынча бош',emptyS:'Даамдуу нерсе тандап, «+» басыңыз',dishes:'Тамактар',total:'Жалпы',toCheckout:'Буйрутма берүү',checkout:'Тариздөө',yourOrder:'Сиздин буйрутма',delivery:'Жеткирүү',pickup:'Өзүм алам',courier:'курьер менен',self:'өзүм алып кетем',free:'акысыз',phone:'Телефон (WhatsApp)',addr:'Жеткирүү дареги',note:'Буйрутмага эскертүү',pay:'Төлөм',cash:'Накталай',confirm:'Буйрутманы ырастоо',paid:'Төлөдүм · ырастоо',myOrders:'Менин буйрутмаларым',noOrders:'Буйрутма жок',noOrdersS:'Буйрутмаларыңыз ушул жерде болот',again:'Кайталоо',table:'Үстөл',callW:'Официантты чакыруу',waiter:'Официант',called:'Официант келе жатат',pts:'упай',errPhone:'Телефон номерин жазыңыз',errAddr:'Жеткирүү дарегин жазыңыз',forgot:'Эч нерсе унутулган жокпу?',toTable:'Буйрутма үстөлгө алып келинет',scan:'Банк тиркемесинен сканерлеңиз',found:'Табылды',nothing:'Эч нерсе табылган жок',guest:'Конок картасы',willEarn:'Кошулат',earned:'Кошулган упай',freeTo:'Акысыз жеткирүүгө чейин',cbTo:'Кэшбекке чейин ',minErr:'Эң аз буйрутма',login:'Номер менен кириңиз',loginS:'Буйрутмалар тарыхы жана упайлар',first:'биринчи буйрутма үчүн',tel:'Телефон',getCode:'Код алуу',logged:'Сиз номер менен кирдиңиз',myPts:'Менин упайларым',out:'Чыгуу',hours:'Иш убактысы',sample:'Үлгү: буйрутма эч жакка жөнөтүлбөйт',sampleMenu:'Тиркеменин үлгүсү. Меню жана баалар шарттуу.'}};
+const L={ru:{menu:'Меню',cart:'Корзина',orders:'Заказы',more:'Ещё',search:'Найти блюдо',pop:'Часто заказывают',open:'Открыто до ',closed:'Закрыто до ',minord:'Заказ от ',som:'сом',empty:'Тут пока пусто',emptyS:'Выберите что-нибудь вкусное и нажмите «+»',dishes:'Блюда',total:'Итого',toCheckout:'Оформить заказ',checkout:'Оформление',yourOrder:'Ваш заказ',delivery:'Доставка',pickup:'Самовывоз',courier:'курьером',self:'заберу сам',free:'бесплатно',phone:'Телефон (WhatsApp)',addr:'Адрес доставки',note:'Комментарий к заказу',pay:'Оплата',cash:'Наличными',confirm:'Подтвердить заказ',paid:'Я оплатил · подтвердить',myOrders:'Мои заказы',noOrders:'Нет заказов',noOrdersS:'Здесь будут ваши заказы',again:'Повторить',table:'Стол',callW:'Позвать официанта',waiter:'Официант',called:'Официант уже идёт',pts:'баллов',errPhone:'Введите номер телефона',errAddr:'Введите адрес доставки',forgot:'Ничего не забыли?',toTable:'Заказ принесут к столу',scan:'Отсканируйте в любом банковском приложении',found:'Найдено',nothing:'Ничего не найдено',guest:'Карта гостя',willEarn:'Будет начислено',earned:'Начислено баллов',freeTo:'До бесплатной доставки',cbTo:'До кэшбека ',minErr:'Минимальный заказ',login:'Войдите по номеру',loginS:'История заказов и баллы',first:'за первый заказ',tel:'Телефон',getCode:'Получить код',logged:'Вы вошли по номеру',myPts:'Мои баллы',out:'Выйти',hours:'Часы работы',sample:'Образец: заказ никуда не отправляется',sampleMenu:'Образец приложения. Меню и цены условные.',outS:'Закончилось',spicy:'острое',veg:'без мяса',rate:'Оценить',rateQ:'Как вам обслуживание?',rateCm:'Ваш отзыв',rateOnly:'Оценку увидит только кафе',rateSend:'Отправить оценку',rateOk:'Спасибо за оценку',yourRate:'Ваша оценка',book:'Забронировать кабину',bookT:'Бронь кабины',bookS:'Для семьи или компании. Кафе подтвердит бронь.',name:'Имя',date:'Дата',time:'Время',guests:'Гостей',bookSend:'Отправить бронь',bookOk:'Заявка отправлена. Кафе подтвердит бронь',bWait:'Ждёт подтверждения',bYes:'Подтверждена',bNo:'Отклонена',bWa:'Отправлена в WhatsApp',errName:'Введите имя',errDate:'Выберите дату',ppl:'чел.',waSend:'Отправить в WhatsApp',waSent:'Отправлен в WhatsApp',waS:'Кафе ответит вам в WhatsApp',sampleWa:'Образец: заказ откроется в WhatsApp'},
+ kg:{menu:'Меню',cart:'Себет',orders:'Буйрутма',more:'Дагы',search:'Тамак издөө',pop:'Көп буйрутма берилет',open:'Ачык, саат ',closed:'Жабык, ачылат: ',minord:'Буйрутма: ',som:'сом',empty:'Азырынча бош',emptyS:'Даамдуу нерсе тандап, «+» басыңыз',dishes:'Тамактар',total:'Жалпы',toCheckout:'Буйрутма берүү',checkout:'Тариздөө',yourOrder:'Сиздин буйрутма',delivery:'Жеткирүү',pickup:'Өзүм алам',courier:'курьер менен',self:'өзүм алып кетем',free:'акысыз',phone:'Телефон (WhatsApp)',addr:'Жеткирүү дареги',note:'Буйрутмага эскертүү',pay:'Төлөм',cash:'Накталай',confirm:'Буйрутманы ырастоо',paid:'Төлөдүм · ырастоо',myOrders:'Менин буйрутмаларым',noOrders:'Буйрутма жок',noOrdersS:'Буйрутмаларыңыз ушул жерде болот',again:'Кайталоо',table:'Үстөл',callW:'Официантты чакыруу',waiter:'Официант',called:'Официант келе жатат',pts:'упай',errPhone:'Телефон номерин жазыңыз',errAddr:'Жеткирүү дарегин жазыңыз',forgot:'Эч нерсе унутулган жокпу?',toTable:'Буйрутма үстөлгө алып келинет',scan:'Банк тиркемесинен сканерлеңиз',found:'Табылды',nothing:'Эч нерсе табылган жок',guest:'Конок картасы',willEarn:'Кошулат',earned:'Кошулган упай',freeTo:'Акысыз жеткирүүгө чейин',cbTo:'Кэшбекке чейин ',minErr:'Эң аз буйрутма',login:'Номер менен кириңиз',loginS:'Буйрутмалар тарыхы жана упайлар',first:'биринчи буйрутма үчүн',tel:'Телефон',getCode:'Код алуу',logged:'Сиз номер менен кирдиңиз',myPts:'Менин упайларым',out:'Чыгуу',hours:'Иш убактысы',sample:'Үлгү: буйрутма эч жакка жөнөтүлбөйт',sampleMenu:'Тиркеменин үлгүсү. Меню жана баалар шарттуу.',outS:'Түгөндү',spicy:'ачуу',veg:'этсиз',rate:'Баа берүү',rateQ:'Тейлөө кандай болду?',rateCm:'Пикириңиз',rateOnly:'Бааны кафе гана көрөт',rateSend:'Бааны жөнөтүү',rateOk:'Бааңыз үчүн рахмат',yourRate:'Сиздин баа',book:'Кабина ээлөө',bookT:'Кабина ээлөө',bookS:'Үй-бүлө же топ үчүн. Кафе ээлөөнү ырастайт.',name:'Аты',date:'Күнү',time:'Убакыт',guests:'Конок саны',bookSend:'Ээлөөнү жөнөтүү',bookOk:'Сурам жөнөтүлдү. Кафе ээлөөнү ырастайт',bWait:'Ырастоону күтүүдө',bYes:'Ырасталды',bNo:'Четке кагылды',bWa:'WhatsApp’ка жөнөтүлдү',errName:'Атыңызды жазыңыз',errDate:'Күндү тандаңыз',ppl:'киши',waSend:'WhatsApp аркылуу жөнөтүү',waSent:'WhatsApp’ка жөнөтүлдү',waS:'Кафе сизге WhatsApp’тан жооп берет',sampleWa:'Үлгү: буйрутма WhatsApp’та ачылат'}};
 const CFG={min:250,fee:100,free:1500,bonus:250,open:10,close:23,addr:'ул. Ленина, 1'};
-const D={tab:'menu',screen:'',cart:{},orders:[],tg:[],calls:[],phone:'',pts:0,bonus:false,lang:'ru',table:'',brand:{name:'Ваше кафе',color:COL[0]},co:{type:'delivery',phone:'',addr:'',note:'',use:false,pay:'cash'},q:'',err:'',toast:''};
+const D={tab:'menu',screen:'',cart:{},orders:[],tg:[],calls:[],phone:'',pts:0,bonus:false,lang:'ru',table:'',brand:{name:'Ваше кафе',color:COL[0]},co:{type:'delivery',phone:'',addr:'',note:'',use:false,pay:'cash'},q:'',err:'',toast:'',stop:{},pr:{},im:{},tgs:{},books:[],cab:true,ch:'tg',wa:'',fm:{},cs:null,ct:'orders'};
 let S=JSON.parse(JSON.stringify(D));try{S=Object.assign(S,JSON.parse(localStorage.getItem('cafeDemo3')||'{}'))}catch(e){}
-S.screen='';S.err='';S.q='';S.tab='menu';S.toast='';
+S.screen='';S.err='';S.q='';S.tab='menu';S.toast='';S.fm={};S.cs=null;S.ct='orders';
 const P=new URLSearchParams(location.search);
 if(P.get('cafe'))S.brand.name=P.get('cafe').slice(0,28);
 if(/^[0-9a-f]{6}$/i.test(P.get('color')||''))S.brand.color='#'+P.get('color');
 if(P.has('table'))S.table=(P.get('table')||'').replace(/\D/g,'').slice(0,3);
 const $=id=>document.getElementById(id);
-const save=()=>{try{localStorage.setItem('cafeDemo3',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('cafeDemo3',JSON.stringify(S))}catch(e){try{const im=S.im;S.im={};localStorage.setItem('cafeDemo3',JSON.stringify(S));S.im=im}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=k=>L[S.lang][k]??L.ru[k]??k;
 const f=n=>Math.round(n).toLocaleString('ru-RU');
@@ -132,19 +145,32 @@ const fee=()=>typ()!=='delivery'||sub()>=CFG.free?0:CFG.fee;
 const isOpen=()=>{const h=new Date().getHours();return h>=CFG.open&&h<CFG.close};
 const where=o=>o.type==='table'?'Стол '+o.table:o.type==='pickup'?'Самовывоз':'Доставка';
 const stn=(o,l)=>ST[l][o.st===5&&o.type!=='delivery'?7:o.st];
-const nwc=()=>S.orders.filter(o=>!o.st).length+S.calls.length;
+const nwc=()=>S.orders.filter(o=>!o.st&&o.via!=='wa').length+S.calls.length+(S.ch==='wa'?0:S.books.filter(b=>!b.st).length);
+const ap=()=>Object.values(ITEMS).forEach(i=>i.p=S.pr[i.id]>0?S.pr[i.id]:i.p0);ap();
+const tg=id=>S.tgs[id]??TG0[id]??'';
+const tgl=id=>(tg(id).includes('s')?' · острое':'')+(tg(id).includes('v')?' · без мяса':'');
+const src=it=>S.im[it.id]||(it.ph?'img/'+it.ph+'.jpg':'');
+const th=it=>src(it)?`<img src="${src(it)}" alt="">`:it.e;
+const lp=x=>(x[2]??ITEMS[x[0]].p)*x[1];
+const loy=()=>S.ch!=='wa';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fd=d=>d.slice(8,10)+'.'+d.slice(5,7);
+const bst=(b,l)=>L[l||S.lang][['bWait','bYes','bNo','bWa'][b.st]];
+const stars=n=>`<span class="sr" aria-label="${n} из 5">${[1,2,3,4,5].map(k=>STAR.replace('<svg','<svg class="'+(k<=n?'on':'')+'"')).join('')}</span>`;
+const waN=()=>S.wa.replace(/\D/g,'');
+const waGo=x=>{if(waN().length>=9)window.open('https://wa.me/'+waN()+'?text='+encodeURIComponent(x),'_blank','noopener')};
 const lg=()=>{const l=LOGO[S.brand.name.trim().toLowerCase()];return l?`<img class="logo" src="img/logo/${l}.png" alt="">`:`<div class="logo">${esc(S.brand.name.trim()[0]||'К').toUpperCase()}</div>`};
-const vh=(title,v)=>`<div class="hd"><button class="back" data-a="view" data-id="guest" aria-label="Назад к меню">←</button><h1 style="flex:1;min-width:0">${title}</h1></div><div class="seg" style="margin:0 12px 4px"><button class="${v==='cafe'?'on':''}" data-a="view" data-id="cafe">Экран кафе</button><button class="${v==='tg'?'on':''}" data-a="view" data-id="tg">Telegram</button></div>`;
+const vh=(title,v)=>`<div class="hd"><button class="back" data-a="view" data-id="guest" aria-label="Назад к меню">←</button><h1 style="flex:1;min-width:0">${title}</h1></div><div class="seg" style="margin:0 12px 4px">${[['orders','Заказы'],['menu','Меню'],['rep','Отчёт']].map(([k,n])=>`<button class="${v==='cafe'&&S.ct===k?'on':''}" data-a="ct" data-id="${k}">${n}${k==='orders'&&nwc()?'<i class="dot"></i>':''}</button>`).join('')}<button class="${v==='tg'?'on':''}" data-a="view" data-id="tg">${S.ch==='wa'?'WhatsApp':'Telegram'}</button></div>`;
 const up=()=>{scrollTo(0,0);$('app').scrollTop=0};
-const ic={menu:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 3v18M17 3c-2 2-3 5-3 8h3zm0 8v10"/>',cart:'<path d="M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0"/>',orders:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',more:'<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>',find:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>'};
+const ic={menu:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 3v18M17 3c-2 2-3 5-3 8h3zm0 8v10"/>',cart:'<path d="M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0"/>',orders:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',more:'<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>',find:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
 const QR="11111110101,10000010011,10111010110,10111010001,10111010111,10000010100,11111110101,00000000110,10110111011,01101000101,11010110111".replace(/,/g,'').split('').map(c=>`<i class="${c=='1'?'':'w'}"></i>`).join('');
-function pic(it){return it.ph?`<div class="ph"><img src="img/${it.ph}.jpg" alt="" loading="lazy"></div>`:`<div class="ph">${it.e}</div>`}
+function pic(it){const s=src(it),g=tg(it.id);return `<div class="ph">${s?`<img src="${s}" alt="" loading="lazy">`:it.e}${g?`<span class="fl">${g.includes('s')?`<b class="s">${t('spicy')}</b>`:''}${g.includes('v')?`<b class="v">${t('veg')}</b>`:''}</span>`:''}</div>`}
 function ctl(id){const q=S.cart[id],n=esc(ITEMS[id].n);return q?`<div class="stp"><button data-a="dec" data-id="${id}" aria-label="Убрать: ${n}">−</button><span>${q}</span><button data-a="inc" data-id="${id}" aria-label="Добавить: ${n}">+</button></div>`:`<button class="add" data-a="inc" data-id="${id}" aria-label="Добавить: ${n}">+</button>`}
-function card(it,top){return `<div class="card">${top?`<span class="top">ТОП ${top}</span>`:''}${pic(it)}<div class="nm">${esc(it.n)}</div><div class="wt">${esc(it.w)}</div><div class="bt ${S.cart[it.id]?'in':''}"><span class="pr">${f(it.p)}<s>${t('som')}</s></span>${ctl(it.id)}</div></div>`}
+function card(it,top){const off=S.stop[it.id];return `<div class="card ${off?'off':''}">${top?`<span class="top">ТОП ${top}</span>`:''}${pic(it)}<div class="nm">${esc(it.n)}</div><div class="wt">${esc(it.w)}</div><div class="bt ${S.cart[it.id]?'in':''}">${off?`<span class="tag x">${t('outS')}</span>`:`<span class="pr">${f(it.p)}<s>${t('som')}</s></span>${ctl(it.id)}`}</div></div>`}
 function list(){const q=S.q.trim().toLowerCase();if(q){const r=Object.values(ITEMS).filter(i=>i.n.toLowerCase().includes(q));return r.length?`<h2>${t('found')}<i>${r.length}</i></h2><div class="grid">${r.map(i=>card(i)).join('')}</div>`:`<div class="box empty"><div class="o">${svg('find')}</div><b>${t('nothing')}</b></div>`}
- return `<button class="lcs" data-a="tab" data-id="more"><span class="mc"><i></i></span><span class="lx"><b>${t('guest')}</b><span>${f(S.pts)} ${t('pts')} · кэшбек 3%</span></span><span class="ch">›</span></button>
- <h2>${t('pop')}</h2><div class="row">${POP.map((id,k)=>card(ITEMS[id],k+1)).join('')}</div>
+ return `${loy()?`<button class="lcs" data-a="tab" data-id="more"><span class="mc"><i></i></span><span class="lx"><b>${t('guest')}</b><span>${f(S.pts)} ${t('pts')} · кэшбек 3%</span></span><span class="ch">›</span></button>`:''}
+ <h2>${t('pop')}</h2><div class="row">${POP.filter(id=>!S.stop[id]).map((id,k)=>card(ITEMS[id],k+1)).join('')}</div>
  ${MENU.map((g,k)=>`<h2 id="c${k}">${S.lang==='kg'?g.k:g.c}<i>${g.i.length}</i></h2><div class="grid">${g.i.map(a=>card(ITEMS[a[0]])).join('')}</div>`).join('')}<p class="note">${t('sampleMenu')}</p>`}
 function lcard(){const tail=S.phone?S.phone.replace(/\D/g,'').slice(-4):'0000';return `<div class="lc"><div class="lt"><span class="ln2">${esc(S.brand.name)}</span><span class="ty">${t('guest')}</span></div><div class="chp"></div><div class="bal"><b>${f(S.pts)}</b><span>${t('pts')} · 1 = 1 ${t('som')}</span></div><div class="lb"><span class="num">•••• •••• ${tail}</span><span>кэшбек <b>3%</b></span></div></div>
  <div class="tiers"><span>5% · 5 000 ${t('som')}</span><span>7% · 10 000 ${t('som')}</span><span class="g">+${CFG.bonus} ${t('first')}</span></div>`}
@@ -152,12 +178,12 @@ function menu(){const o=isOpen();return `<div class="hd">${lg()}<div style="min-
  <div class="lng"><button class="${S.lang==='ru'?'on':''}" data-a="lang" data-id="ru">RU</button><button class="${S.lang==='kg'?'on':''}" data-a="lang" data-id="kg">KG</button></div></div>
  <div class="stick"><label class="srch">${svg('find')}<input id="q" placeholder="${t('search')}" value="${esc(S.q)}"></label><div class="chips">${MENU.map((g,k)=>`<button class="chip ${k==0?'on':''}" data-a="go" data-id="${k}">${S.lang==='kg'?g.k:g.c}</button>`).join('')}</div></div><div id="list">${list()}</div>`}
 function cart(){if(!cnt())return `<div class="ttl">${t('cart')}</div><div class="box empty"><div class="o">${svg('cart')}</div><b>${t('empty')}</b><p class="mu">${t('emptyS')}</p></div>`;
- const s=sub(),p=pct(s),need=!S.table&&s<CFG.free?CFG.free-s:0,nx=s<5000?[5,5000]:s<10000?[7,10000]:null;
- return `<div class="ttl">${t('cart')}<span class="mu">${cnt()}</span></div><div class="box">${Object.entries(S.cart).map(([id,q])=>`<div class="it"><div class="e">${ITEMS[id].ph?`<img src="img/${ITEMS[id].ph}.jpg" alt="">`:ITEMS[id].e}</div><div class="n">${esc(ITEMS[id].n)}<small>${f(ITEMS[id].p)} ${t('som')}</small></div>${ctl(id)}</div>`).join('')}</div>
+ const s=sub(),p=pct(s),need=!S.table&&s<CFG.free?CFG.free-s:0,nx=!loy()?null:s<5000?[5,5000]:s<10000?[7,10000]:null;
+ return `<div class="ttl">${t('cart')}<span class="mu">${cnt()}</span></div><div class="box">${Object.entries(S.cart).map(([id,q])=>`<div class="it"><div class="e">${th(ITEMS[id])}</div><div class="n">${esc(ITEMS[id].n)}<small>${f(ITEMS[id].p)} ${t('som')}</small></div>${ctl(id)}</div>`).join('')}</div>
  ${need?`<div class="box"><div class="ln" style="padding:0"><span>${t('freeTo')}</span><b style="color:var(--ink)">${f(need)} ${t('som')}</b></div><div class="bar"><i style="width:${Math.min(100,s/CFG.free*100)}%"></i></div></div>`:nx?`<div class="box"><div class="ln" style="padding:0"><span>${t('cbTo')}${nx[0]}%</span><b style="color:var(--ink)">${f(nx[1]-s)} ${t('som')}</b></div><div class="bar"><i style="width:${s/nx[1]*100}%"></i></div></div>`:''}
  <div class="box"><div class="ln"><span>${t('dishes')}</span><span>${f(s)} ${t('som')}</span></div><div class="ln b"><span>${t('total')}</span><span>${f(s)} ${t('som')}</span></div></div>
- <div class="green"><b>+${f(s*p/100)} ${t('pts')}</b> · кэшбек ${p}%</div>`}
-function checkout(){const s=sub(),d=fee(),ty=typ(),mx=Math.min(S.pts,Math.floor(s*.3)),u=S.co.use?mx:0,tt=s+d-u,ups=Object.values(ITEMS).filter(i=>i.up&&!S.cart[i.id]).slice(0,5);
+ ${loy()?`<div class="green"><b>+${f(s*p/100)} ${t('pts')}</b> · кэшбек ${p}%</div>`:''}`}
+function checkout(){const s=sub(),d=fee(),ty=typ(),mx=loy()?Math.min(S.pts,Math.floor(s*.3)):0,u=S.co.use?mx:0,tt=s+d-u,ups=Object.values(ITEMS).filter(i=>i.up&&!S.cart[i.id]&&!S.stop[i.id]).slice(0,5);
  return `<div class="hd"><button class="back" data-a="back" aria-label="Назад">←</button><h1 style="flex:1">${t('checkout')}</h1><span class="mu">${esc(S.brand.name)}</span></div>
  ${ups.length?`<h2 style="padding-top:6px;font-size:17px">${t('forgot')}</h2><div class="row">${ups.map(i=>card(i)).join('')}</div>`:''}
  <div class="box"><b>${t('yourOrder')}</b>${Object.entries(S.cart).map(([id,q])=>`<div class="ln"><span>${esc(ITEMS[id].n)} × ${q}</span><span>${f(ITEMS[id].p*q)}</span></div>`).join('')}
@@ -170,52 +196,117 @@ function checkout(){const s=sub(),d=fee(),ty=typ(),mx=Math.min(S.pts,Math.floor(
  <div class="box"><b>${t('pay')}</b><div class="seg" style="margin-top:8px"><button class="${S.co.pay==='cash'?'on':''}" data-a="pay" data-id="cash">${t('cash')}</button><button class="${S.co.pay==='qr'?'on':''}" data-a="pay" data-id="qr">QR (ELQR)</button></div>
  ${S.co.pay==='qr'?`<div class="qr">${QR}</div><p class="mu" style="text-align:center">${t('scan')}<br><b>код-образец, не настоящий</b></p>`:''}</div>`}
 function orders(){if(!S.orders.length)return `<div class="ttl">${t('myOrders')}</div><div class="box empty"><div class="o">${svg('orders')}</div><b>${t('noOrders')}</b><p class="mu">${t('noOrdersS')}</p></div>`;
- return `<div class="ttl">${t('myOrders')}</div>${S.orders.map(o=>`<div class="box"><div class="ln b" style="padding-top:0"><span>#${o.id}</span><span class="tag ${o.st==6?'x':o.st>=3?'g':''}">${stn(o,S.lang)}</span></div><div class="steps">${(o.type==='delivery'?[0,1,2,3,4,5]:[0,1,2,3,5]).map(k=>`<i class="${o.st<6&&k<=o.st?'on':''}"></i>`).join('')}</div>
- <p class="mu">${o.date} · ${o.type==='table'?t('table')+' '+esc(o.table):o.type==='pickup'?t('pickup'):t('delivery')} · ${o.pay==='qr'?'QR':t('cash')}</p>${o.items.map(([id,q])=>`<div class="ln"><span>${esc(ITEMS[id].n)} × ${q}</span><span>${f(ITEMS[id].p*q)}</span></div>`).join('')}
- <div class="ln b"><span>${t('total')}</span><span>${f(o.total)} ${t('som')}</span></div><div class="ln"><span>${o.st==5?t('earned'):t('willEarn')}</span><span style="color:var(--ok)">+${f(o.earn)}</span></div>
- <button class="btn c s sf" style="margin-top:6px" data-a="again" data-id="${o.id}">${t('again')}</button></div>`).join('')}`}
-function more(){const day=(new Date().getDay()+6)%7,nw=nwc();return `<div class="ttl">${t('more')}</div>${lcard()}
- <div class="box" style="border:2px dashed var(--brand)"><b>Образец приложения</b><p class="mu">Заказы никуда не отправляются. Экраны для показа:</p>
- <div class="btns"><button class="btn c s" data-a="view" data-id="cafe">Экран кафе${nw?' · '+nw:''}</button><button class="btn c s sf" data-a="view" data-id="tg">Telegram</button></div></div>
+ return `<div class="ttl">${t('myOrders')}</div>${S.orders.map(o=>{const wa=o.via==='wa';return `<div class="box"><div class="ln b" style="padding-top:0"><span>#${o.id}</span><span class="tag ${wa?'':o.st==6?'x':o.st>=3?'g':''}">${wa?t('waSent'):stn(o,S.lang)}</span></div>${wa?'':`<div class="steps">${(o.type==='delivery'?[0,1,2,3,4,5]:[0,1,2,3,5]).map(k=>`<i class="${o.st<6&&k<=o.st?'on':''}"></i>`).join('')}</div>`}
+ <p class="mu">${o.date} · ${o.type==='table'?t('table')+' '+esc(o.table):o.type==='pickup'?t('pickup'):t('delivery')} · ${o.pay==='qr'?'QR':t('cash')}</p>${o.items.map(x=>`<div class="ln"><span>${esc(ITEMS[x[0]].n)} × ${x[1]}</span><span>${f(lp(x))}</span></div>`).join('')}
+ <div class="ln b"><span>${t('total')}</span><span>${f(o.total)} ${t('som')}</span></div>${wa?`<p class="mu">${t('waS')}</p>`:`<div class="ln"><span>${o.st==5?t('earned'):t('willEarn')}</span><span style="color:var(--ok)">+${f(o.earn)}</span></div>`}
+ ${o.rate?`<div class="ln"><span>${t('yourRate')}</span>${stars(o.rate.s)}</div>`:''}
+ <div class="btns" style="margin-top:6px">${o.st==5&&!o.rate?`<button class="btn c s" data-a="rate" data-id="${o.id}">${t('rate')}</button>`:''}<button class="btn c s sf" data-a="again" data-id="${o.id}">${t('again')}</button></div></div>`}).join('')}`}
+function rate(){const o=S.orders.find(o=>o.id==S.fm.o);if(!o)return orders();return `<div class="hd"><button class="back" data-a="back" aria-label="Назад">←</button><h1 style="flex:1;min-width:0">${t('rateQ')}</h1></div>
+ <div class="box"><p class="mu">#${o.id} · ${o.items.map(x=>esc(ITEMS[x[0]].n)).join(', ')}</p>
+ <div class="stars">${[1,2,3,4,5].map(k=>`<button class="${k<=S.fm.st?'on':''}" data-a="star" data-id="${k}" aria-label="${k} из 5">${STAR}</button>`).join('')}</div>
+ <label class="fld"><span>${t('rateCm')}</span><textarea data-m="x" rows="3">${esc(S.fm.x||'')}</textarea></label><p class="mu" style="margin-top:10px">${t('rateOnly')}</p></div>`}
+function book(){const tm=[];for(let h=CFG.open;h<CFG.close;h++)tm.push(h+':00');
+ return `<div class="hd"><button class="back" data-a="back" aria-label="Назад">←</button><h1 style="flex:1;min-width:0">${t('bookT')}</h1><span class="mu">${esc(S.brand.name)}</span></div>
+ <div class="box"><p class="mu">${t('bookS')}</p>
+ <label class="fld"><span>${t('name')}</span><input data-m="name" autocomplete="given-name" maxlength="30" value="${esc(S.fm.name||'')}"></label>
+ <label class="fld"><span>${t('phone')}</span><input data-m="phone" inputmode="tel" autocomplete="tel" value="${esc(S.fm.phone||'')}"></label>
+ <label class="fld"><span>${t('date')}</span><input type="date" data-m="date" min="${today()}" value="${esc(S.fm.date||'')}"></label>
+ <div class="g2"><label class="fld"><span>${t('time')}</span><select data-m="time">${tm.map(x=>`<option${S.fm.time===x?' selected':''}>${x}</option>`).join('')}</select></label>
+ <label class="fld"><span>${t('guests')}</span><select data-m="n">${[2,3,4,5,6,8,10,12].map(x=>`<option${S.fm.n==x?' selected':''}>${x}</option>`).join('')}</select></label></div>
+ ${S.err?`<p class="err">${S.err}</p>`:''}</div>`}
+function more(){const day=(new Date().getDay()+6)%7,nw=nwc(),wa=S.ch==='wa';return `<div class="ttl">${t('more')}</div>${loy()?lcard():''}
+ ${S.cab?`<div class="box"><b>${t('bookT')}</b><p class="mu">${t('bookS')}</p>${S.books.map(b=>`<div class="ln"><span>${fd(b.date)} · ${b.time} · ${b.n} ${t('ppl')}</span><span class="tag ${b.st==1?'g':b.st==2?'x':'y'}">${bst(b)}</span></div>`).join('')}<button class="btn c s sf" style="margin-top:10px" data-a="book">${t('book')}</button></div>`:''}
+ <div class="box" style="border:2px dashed var(--brand)"><b>Образец приложения</b><p class="mu">${wa&&waN().length>=9?'Заказ откроется в WhatsApp на номере из настройки.':'Заказы никуда не отправляются.'} Экраны для показа:</p>
+ <div class="btns"><button class="btn c s" data-a="view" data-id="cafe">Экран кафе${nw?' · '+nw:''}</button><button class="btn c s sf" data-a="view" data-id="tg">${wa?'WhatsApp':'Telegram'}</button></div></div>
  <div class="box" id="setbox"><b>Настройка</b><p class="mu">Меняется сразу. В ссылке: <span style="word-break:break-all">?cafe=Название&color=D7263D&table=5</span></p>
  <label class="fld"><span>Название кафе</span><input id="bn" maxlength="28" value="${esc(S.brand.name)}"></label><div class="pre">${PRE.map(n=>`<button data-a="pre" data-id="${esc(n)}">${esc(n)}</button>`).join('')}</div>
  <div class="sw">${COL.map(c=>`<button style="background:${c}" data-a="col" data-id="${c}" aria-label="Цвет ${c}"></button>`).join('')}</div>
  <label class="fld"><span>Стол № (пусто — доставка и самовывоз)</span><input id="tn" inputmode="numeric" maxlength="3" value="${esc(S.table)}"></label>
- <button class="btn c s gy" style="margin-top:12px" data-a="reset">Сбросить заказы и баллы</button></div>
- <div class="box">${S.phone?`<b>${t('logged')}</b><p class="mu">${esc(fp(S.phone))}</p><div class="ln b" style="margin-top:8px"><span>${t('myPts')}</span><span>${f(S.pts)}</span></div><button class="tag" style="margin-top:10px" data-a="logout">${t('out')}</button>`
- :`<b>${t('login')}</b><p class="mu">${t('loginS')}, +${CFG.bonus} ${t('pts')} ${t('first')}</p><label class="fld"><span>${t('tel')}</span><input id="ph" inputmode="tel" autocomplete="tel" value="+996 "></label>${S.err?`<p class="err">${S.err}</p>`:''}<button class="btn c" style="margin-top:12px" data-a="login">${t('getCode')}</button>`}</div>
+ <p class="mu" style="margin-top:14px">Куда приходят заказы</p><div class="seg" style="margin-top:6px"><button class="${wa?'':'on'}" data-a="ch" data-id="tg">Telegram-бот</button><button class="${wa?'on':''}" data-a="ch" data-id="wa">WhatsApp</button></div>
+ ${wa?`<label class="fld"><span>Номер WhatsApp кафе</span><input id="wn" inputmode="tel" maxlength="20" value="${esc(S.wa)}"></label><p class="mu" style="margin-top:6px">С номером заказ откроется в WhatsApp. Без номера — только показ на экране. В этом режиме нет статусов, отчёта и баллов.</p>`:''}
+ <div class="ln b" style="margin-top:10px"><span>Кабины</span><button class="tag ${S.cab?'g':'x'}" data-a="cab">${S.cab?'Есть':'Нет'}</button></div>
+ <button class="btn c s gy" style="margin-top:12px" data-a="reset">Сбросить заказы, баллы и меню</button></div>
+ ${loy()?`<div class="box">${S.phone?`<b>${t('logged')}</b><p class="mu">${esc(fp(S.phone))}</p><div class="ln b" style="margin-top:8px"><span>${t('myPts')}</span><span>${f(S.pts)}</span></div><button class="tag" style="margin-top:10px" data-a="logout">${t('out')}</button>`
+ :`<b>${t('login')}</b><p class="mu">${t('loginS')}, +${CFG.bonus} ${t('pts')} ${t('first')}</p><label class="fld"><span>${t('tel')}</span><input id="ph" inputmode="tel" autocomplete="tel" value="+996 "></label>${S.err?`<p class="err">${S.err}</p>`:''}<button class="btn c" style="margin-top:12px" data-a="login">${t('getCode')}</button>`}</div>`:''}
  <div class="box"><b>${esc(S.brand.name)}</b><p class="mu" style="margin:4px 0 10px">${t('hours')}</p>${DAYS[S.lang].map((d,k)=>`<div class="hr ${k==day?'t':''}"><span>${d}</span><span>${CFG.open}:00 – ${CFG.close}:00</span></div>`).join('')}<p style="margin-top:10px">${CFG.addr}</p></div>`}
-function dock(co){const n=cnt(),s=sub();let h='';
+function dock(){const n=cnt(),s=sub(),sc=S.screen,wa=S.ch==='wa';let h='';
  if(S.toast)h+=`<div class="toast">${esc(S.toast)}</div>`;
- if(co)return h+`<div class="smp">${t('sample')}</div><button class="btn" data-a="confirm"><span>${S.co.pay==='qr'?t('paid'):t('confirm')}</span><span>${f(s+fee()-(S.co.use?Math.min(S.pts,Math.floor(s*.3)):0))} ${t('som')}</span></button>`;
+ if(sc==='rate')return h+`<button class="btn c" data-a="rsend" ${S.fm.st?'':'disabled'}>${t('rateSend')}</button>`;
+ if(sc==='book')return h+`<button class="btn c" data-a="bsend">${wa?t('waSend'):t('bookSend')}</button>`;
+ if(sc==='checkout')return h+`<div class="smp">${wa&&waN().length>=9?t('sampleWa'):t('sample')}</div><button class="btn" data-a="confirm"><span>${wa?t('waSend'):S.co.pay==='qr'?t('paid'):t('confirm')}</span><span>${f(s+fee()-(S.co.use?Math.min(S.pts,Math.floor(s*.3)):0))} ${t('som')}</span></button>`;
  if(S.tab==='menu'&&(S.table||n))h+=`<div class="fr">${S.table?`<button class="btn c s gy" data-a="call">${n?t('waiter'):t('callW')}</button>`:''}${n?`<button class="btn" data-a="tab" data-id="cart"><span>${t('cart')} · ${n}</span><span>${f(s)} ${t('som')}</span></button>`:''}</div>`;
  if(S.tab==='cart'&&n){const low=!S.table&&s<CFG.min;h+=(low?`<p class="err" style="text-align:center">${t('minErr')} ${CFG.min} ${t('som')}</p>`:'')+`<button class="btn" data-a="checkout" ${low?'disabled':''}><span>${t('toCheckout')}</span><span>${f(s)} ${t('som')}</span></button>`}
  return h+`<div class="nav">${['menu','cart','orders','more'].map(k=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-id="${k}">${svg(k)}${t(k)}${k==='cart'&&n?`<span class="bdg">${n}</span>`:''}${k==='more'&&nwc()?`<span class="bdg r">${nwc()}</span>`:''}</button>`).join('')}</div>`}
 const NEXT=o=>['Принять','Готовить','Готово',o.type==='delivery'?'Передать курьеру':'Выдан гостю','Доставлен'][o.st];
-function cafe(){const a=S.orders.filter(o=>o.st<5),d=S.orders.filter(o=>o.st>=5),ok=S.orders.filter(o=>o.st<6);
- return `${vh(esc(S.brand.name),'cafe')}<div class="ttl" style="font-size:20px;padding-top:12px">Заказы<span class="tag">Новых: ${a.filter(o=>!o.st).length}</span></div>
+function cafe(){if(S.cs&&ITEMS[S.cs])return cdish();return vh(esc(S.brand.name),'cafe')+(S.ct==='menu'?cmenu():S.ct==='rep'?crep():cord())+'<div style="height:20px"></div>'}
+function cord(){const all=S.orders.filter(o=>o.via!=='wa'),a=all.filter(o=>o.st<5),d=all.filter(o=>o.st>=5),wa=S.ch==='wa',bk=wa?[]:S.books.filter(b=>!b.st);
+ return `<div class="ttl" style="font-size:20px;padding-top:12px">Заказы<span class="tag">Новых: ${a.filter(o=>!o.st).length}</span></div>
+ ${wa?`<div class="box"><b>Режим WhatsApp</b><p class="mu" style="margin-top:6px">Новые заказы и брони приходят в чат WhatsApp, а не сюда.</p></div>`:''}
  ${S.calls.map(c=>`<div class="box new"><div class="ln b" style="padding:0"><span>Стол ${esc(c.t)} зовёт официанта</span><span class="mu">${c.d}</span></div><div class="btns"><button class="btn c s" data-a="ack" data-id="${c.id}">Иду</button></div></div>`).join('')}
- ${!S.orders.length&&!S.calls.length?`<div class="box empty"><div class="o">${svg('orders')}</div><b>Заказов пока нет</b><p class="mu">Оформите заказ на экране гостя — он появится здесь</p></div>`:''}
+ ${bk.map(b=>`<div class="box new"><div class="ln b" style="padding:0"><span>Бронь кабины</span><span class="mu">${b.d}</span></div><p style="margin-top:6px">${fd(b.date)}, ${b.time} · ${b.n} чел.<br>${esc(b.name)} · ${esc(b.phone)}</p><div class="btns"><button class="btn c s" data-a="bok" data-id="${b.id}">Подтвердить</button><button class="btn c s gy" data-a="bno" data-id="${b.id}">Отклонить</button></div></div>`).join('')}
+ ${!all.length&&!S.calls.length&&!bk.length&&!wa?`<div class="box empty"><div class="o">${svg('orders')}</div><b>Заказов пока нет</b><p class="mu">Оформите заказ на экране гостя — он появится здесь</p></div>`:''}
  ${a.map(o=>`<div class="box ${o.st?'':'new'}"><div class="ln b" style="padding-top:0"><span>#${o.id} · ${esc(where(o))}</span><span class="tag ${o.st>=3?'g':o.st?'y':''}">${ST.ru[o.st]}</span></div>
- ${o.items.map(([id,q])=>`<div class="ln"><span>${esc(ITEMS[id].n)} × ${q}</span><span>${f(ITEMS[id].p*q)}</span></div>`).join('')}<div class="ln b"><span>Итого</span><span>${f(o.total)} сом</span></div>
+ ${o.items.map(x=>`<div class="ln"><span>${esc(ITEMS[x[0]].n)} × ${x[1]}</span><span>${f(lp(x))}</span></div>`).join('')}<div class="ln b"><span>Итого</span><span>${f(o.total)} сом</span></div>
  <p class="mu">${o.date} · ${o.pay==='qr'?'оплата по QR (в образце без банка)':'наличными'}${o.phone?' · '+esc(fp(o.phone)):''}${o.addr?' · '+esc(o.addr):''}${o.note?' · «'+esc(o.note)+'»':''}</p>
  <div class="btns"><button class="btn c s ${o.st?'gn':''}" data-a="adv" data-id="${o.id}">${NEXT(o)}</button>${o.st?'':`<button class="btn c s gy" data-a="rej" data-id="${o.id}">Отклонить</button>`}</div></div>`).join('')}
- ${d.length?`<h2 style="font-size:16px">Завершённые<i>${d.length}</i></h2>${d.map(o=>`<div class="box"><div class="ln" style="padding:0"><span>#${o.id} · ${esc(where(o))} · ${f(o.total)} сом</span><span class="tag ${o.st==6?'x':'g'}">${stn(o,'ru')}</span></div></div>`).join('')}`:''}
- ${ok.length?`<div class="box"><div class="ln b" style="padding:0"><span>Сегодня</span><span>${f(ok.reduce((x,o)=>x+o.total,0))} сом · ${ok.length} зак.</span></div></div>`:''}<div style="height:20px"></div>`}
-function tgv(){return `${vh(esc(S.brand.name)+' — бот','tg')}<div class="sp"></div>
- ${!S.tg.length?`<div class="bub">Здесь появится сообщение о новом заказе.</div>`:''}
- ${S.tg.map(m=>{const o=S.orders.find(o=>o.id==m.o);return `<div class="bub">${esc(m.x)}<span class="tm">${m.d||''}</span></div>${m.k==='new'&&o&&!o.st?`<div class="ik"><button data-a="adv" data-id="${o.id}">Принять</button><button data-a="rej" data-id="${o.id}">Отклонить</button></div>`:''}`}).join('')}<div style="height:20px"></div>`}
-function render(){document.documentElement.style.setProperty('--brand',S.brand.color);document.title=S.brand.name+' — образец';
- const co=S.screen==='checkout',nw=S.orders.filter(o=>!o.st).length+S.calls.length;
- $('app').innerHTML=(co?checkout():({menu,cart,orders,more})[S.tab]())+`<div class="dock">${dock(co)}</div>`;
+ ${d.length?`<h2 style="font-size:16px">Завершённые<i>${d.length}</i></h2>${d.map(o=>`<div class="box"><div class="ln" style="padding:0"><span>#${o.id} · ${esc(where(o))} · ${f(o.total)} сом</span><span class="tag ${o.st==6?'x':'g'}">${stn(o,'ru')}</span></div></div>`).join('')}`:''}`}
+function cmenu(){const n=Object.keys(S.stop).length;
+ return `<div class="ttl" style="font-size:20px;padding-top:12px">Меню<span class="tag ${n?'x':'g'}">${n?'Закончилось: '+n:'Всё в наличии'}</span></div>
+ <p class="mu" style="padding:0 12px">Блюдо закончилось — нажмите «Есть», и оно закроется в меню гостя. Карандаш — цена, фото и отметки.</p>
+ ${MENU.map(g=>`<h2 style="font-size:16px">${g.c}</h2><div class="box" style="padding:4px 12px">${g.i.map(a=>{const it=ITEMS[a[0]],off=S.stop[it.id];return `<div class="it mi"><div class="e">${th(it)}</div><div class="n">${esc(it.n)}<small>${f(it.p)} сом${tgl(it.id)}</small></div><button class="tag ${off?'x':'g'}" data-a="stop" data-id="${it.id}" aria-label="${off?'Вернуть в меню':'Закончилось'}: ${esc(it.n)}">${off?'Нет':'Есть'}</button><button class="ed" data-a="edit" data-id="${it.id}" aria-label="Изменить: ${esc(it.n)}">${svg('edit')}</button></div>`}).join('')}</div>`).join('')}`}
+function cdish(){const it=ITEMS[S.cs],g=tg(it.id),off=S.stop[it.id],yn=(k,on)=>`<button class="tag ${on?'g':'x'}" data-a="tg2" data-id="${k}">${on?'Да':'Нет'}</button>`;
+ return `<div class="hd"><button class="back" data-a="cback" aria-label="Назад к меню кафе">←</button><h1 style="flex:1;min-width:0">${esc(it.n)}</h1></div>
+ <div class="box"><div class="ph" style="aspect-ratio:1/.6">${th(it)}</div><label class="btn c s sf" style="margin-top:10px;cursor:pointer">Сменить фото<input type="file" accept="image/*" data-im="${it.id}" hidden></label></div>
+ <div class="box"><label class="fld" style="margin-top:0"><span>Цена, сом</span><input data-pr="${it.id}" inputmode="numeric" maxlength="6" value="${it.p}"></label>
+ <div class="ln b" style="margin-top:10px"><span>В наличии</span><button class="tag ${off?'x':'g'}" data-a="stop" data-id="${it.id}">${off?'Нет':'Есть'}</button></div>
+ <div class="ln b"><span>Острое</span>${yn('s',g.includes('s'))}</div><div class="ln b"><span>Без мяса</span>${yn('v',g.includes('v'))}</div></div>
+ <p class="note" style="padding-top:14px">Изменения сразу видны в меню гостя</p><div style="padding:12px 12px 24px"><button class="btn c" data-a="cback">Готово</button></div>`}
+function rep(){const q={...SOLD};let sales=Object.entries(SOLD).reduce((a,[i,n])=>a+ITEMS[i].p0*n,0),n=SOLDN;
+ S.orders.filter(o=>o.st<6&&o.via!=='wa').forEach(o=>{sales+=o.total;n++;o.items.forEach(x=>q[x[0]]=(q[x[0]]||0)+x[1])});
+ return {sales,n,top:Object.entries(q).sort((a,b)=>b[1]-a[1]).slice(0,4)}}
+const rav=rs=>(rs.reduce((a,o)=>a+o.rate.s,0)/rs.length).toFixed(1).replace('.',',');
+function evt(){const r=rep(),rs=S.orders.filter(o=>o.rate);return '📊 Итоги дня · '+S.brand.name+'\nВыручка: '+f(r.sales)+' сом\nЗаказов: '+r.n+'\nСредний чек: '+f(r.sales/r.n)+' сом\nХит: '+ITEMS[r.top[0][0]].n+' ('+r.top[0][1]+' шт.)'+(rs.length?'\nОценки: '+rav(rs)+' из 5 ('+rs.length+')':'')}
+function crep(){if(S.ch==='wa')return `<div class="ttl" style="font-size:20px;padding-top:12px">Отчёт</div><div class="box"><b>В режиме WhatsApp отчёта нет</b><p class="mu" style="margin-top:6px">Заказы уходят в чат WhatsApp и не попадают в систему. Отчёт, статусы и оценки работают с Telegram-ботом.</p></div>`;
+ const r=rep(),rs=S.orders.filter(o=>o.rate);
+ return `<div class="ttl" style="font-size:20px;padding-top:12px">Отчёт за сегодня</div><p class="mu" style="padding:0 12px">Образец: цифры условные. Заказ с экрана гостя добавится сюда.</p>
+ <div class="sts"><div class="stc w"><span>Выручка</span><b>${f(r.sales)} сом</b></div><div class="stc"><span>Заказов</span><b>${r.n}</b></div><div class="stc"><span>Средний чек</span><b>${f(r.sales/r.n)} сом</b></div></div>
+ <h2 style="font-size:16px">Хиты продаж</h2><div class="box">${r.top.map(([id,q])=>`<div class="ln" style="color:var(--ink);padding-bottom:0"><span>${esc(ITEMS[id].n)}</span><b>${q} шт.</b></div><div class="bar" style="margin:6px 0 8px"><i style="width:${q/r.top[0][1]*100}%"></i></div>`).join('')}</div>
+ <h2 style="font-size:16px">Оценки гостей${rs.length?`<i>${rav(rs)} из 5</i>`:''}</h2>${rs.length?rs.map(o=>`<div class="box"><div class="ln" style="padding:0">${stars(o.rate.s)}<span>#${o.id} · ${o.rate.d}</span></div>${o.rate.x?`<p style="margin-top:6px">«${esc(o.rate.x)}»</p>`:''}</div>`).join(''):`<div class="box"><p class="mu">Оценок пока нет. Гость ставит оценку после выдачи заказа.</p></div>`}
+ ${S.cab?`<h2 style="font-size:16px">Брони кабин<i>${S.books.length}</i></h2><div class="box">${S.books.length?S.books.map(b=>`<div class="ln"><span>${fd(b.date)}, ${b.time} · ${b.n} чел. · ${esc(b.name)}</span><span class="tag ${b.st==1?'g':b.st==2?'x':'y'}">${bst(b,'ru')}</span></div>`).join(''):`<p class="mu">Броней пока нет.</p>`}</div>`:''}
+ <div style="padding:16px 12px 0"><button class="btn c" data-a="eve">Вечерний отчёт в Telegram</button></div><p class="note" style="padding-top:12px">Считаются только заказы через приложение</p>`}
+function tgv(){const wa=S.ch==='wa';return `${vh(esc(S.brand.name)+(wa?' — WhatsApp':' — бот'),'tg')}<div class="sp"></div>
+ ${!S.tg.length?`<div class="bub">${wa?'Здесь появится заказ — так кафе увидит его в WhatsApp.':'Здесь появится сообщение о новом заказе.'}</div>`:''}
+ ${S.tg.map(m=>{const o=S.orders.find(o=>o.id==m.o),b=m.b&&S.books.find(b=>b.id==m.b);return `<div class="bub">${esc(m.x)}<span class="tm">${m.d||''}</span></div>${!wa&&m.k==='new'&&o&&!o.st?`<div class="ik"><button data-a="adv" data-id="${o.id}">Принять</button><button data-a="rej" data-id="${o.id}">Отклонить</button></div>`:''}${!wa&&m.k==='book'&&b&&!b.st?`<div class="ik"><button data-a="bok" data-id="${b.id}">Подтвердить</button><button data-a="bno" data-id="${b.id}">Отклонить</button></div>`:''}`}).join('')}<div style="height:20px"></div>`}
+function render(){document.documentElement.style.setProperty('--brand',S.brand.color);document.title=S.brand.name+' — образец';document.body.dataset.ch=S.ch;
+ const sc=S.screen;
+ $('app').innerHTML=(sc==='checkout'?checkout():sc==='rate'?rate():sc==='book'?book():({menu,cart,orders,more})[S.tab]())+`<div class="dock">${dock()}</div>`;
  $('cafe').innerHTML=cafe();$('tg').innerHTML=tgv();if(document.body.dataset.v==='tg')scrollTo(0,1e6);save()}
 function toast(x){S.toast=x;clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast='';document.querySelector('.toast')?.remove();save()},2400)}
-function msg(o,k,x){S.tg.push({o:o?o.id:0,k,x,d:now()})}
+function msg(o,k,x,b){S.tg.push({o:o?o.id:0,k,x,d:now(),b:b||0})}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,id=el.dataset.id;S.err='';
- if(a==='inc')S.cart[id]=(S.cart[id]||0)+1;
+ if(a==='inc'){if(S.stop[id])return;S.cart[id]=(S.cart[id]||0)+1}
  else if(a==='dec'){if(--S.cart[id]<=0)delete S.cart[id];if(!cnt())S.screen=''}
  else if(a==='tab'){S.tab=id;S.q='';up()}
- else if(a==='view'){document.body.dataset.v=id;if(id==='guest'&&S.orders.length){S.tab='orders';S.screen=''}render();scrollTo(0,id==='tg'?1e6:0);return}
+ else if(a==='view'){document.body.dataset.v=id;S.cs=null;if(id==='cafe')S.ct='orders';if(id==='guest'&&S.orders.length){S.tab='orders';S.screen=''}render();scrollTo(0,id==='tg'?1e6:0);return}
+ else if(a==='ct'){S.ct=id;S.cs=null;document.body.dataset.v='cafe';render();scrollTo(0,0);return}
+ else if(a==='edit'){S.cs=id;render();scrollTo(0,0);return}
+ else if(a==='cback'){S.cs=null;render();return}
+ else if(a==='stop'){if(S.stop[id])delete S.stop[id];else{S.stop[id]=1;delete S.cart[id];if(!cnt()&&S.screen==='checkout')S.screen=''}}
+ else if(a==='tg2'){const g=tg(S.cs);S.tgs[S.cs]=g.includes(id)?g.replace(id,''):g+id}
+ else if(a==='ch'){S.ch=id;S.co.use=false}
+ else if(a==='cab')S.cab=!S.cab;
+ else if(a==='eve'){msg(null,'eve',evt());document.body.dataset.v='tg';render();scrollTo(0,1e6);return}
+ else if(a==='rate'){S.fm={o:id,st:0,x:''};S.screen='rate';up()}
+ else if(a==='star')S.fm.st=+id;
+ else if(a==='rsend'){const o=S.orders.find(o=>o.id==S.fm.o);if(o&&S.fm.st){o.rate={s:S.fm.st,x:(S.fm.x||'').trim().slice(0,300),d:now()};msg(o,'rate','⭐ Оценка '+o.rate.s+' из 5 · заказ #'+o.id+(o.rate.x?'\n«'+o.rate.x+'»':''));S.screen='';toast(t('rateOk'));up()}}
+ else if(a==='book'){S.fm={name:'',phone:S.phone?fp(S.phone):'+996 ',date:today(),time:'19:00',n:'4'};S.screen='book';up()}
+ else if(a==='bsend'){const m=S.fm,ph=(m.phone||'').replace(/\D/g,''),wa=S.ch==='wa';
+  if((m.name||'').trim().length<2)S.err=t('errName');else if(ph.length<12)S.err=t('errPhone');else if(!m.date||m.date<today())S.err=t('errDate');
+  else{const b={id:Date.now(),name:m.name.trim().slice(0,30),phone:fp(ph),date:m.date,time:m.time,n:m.n,st:wa?3:0,d:now()};S.books.unshift(b);
+   const x='Бронь кабины\n'+fd(b.date)+', '+b.time+' · '+b.n+' чел.\n'+b.name+' · '+b.phone;
+   if(wa){msg(null,'wa',x);waGo(x+'\n'+S.brand.name)}else msg(null,'book','📅 '+x,b.id);
+   S.screen='';S.tab='more';toast(t('bookOk'));up()}}
+ else if(a==='bok'||a==='bno'){const b=S.books.find(b=>b.id==id);if(b&&!b.st){b.st=a==='bok'?1:2;msg(null,'info',(b.st==1?'✅ Бронь подтверждена: ':'✖ Бронь отклонена: ')+fd(b.date)+', '+b.time+' · '+b.name)}}
  else if(a==='lang')S.lang=id;
  else if(a==='go'){$('c'+id)?.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k==id));return}
  else if(a==='checkout'){S.screen='checkout';up()}
@@ -225,27 +316,32 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  else if(a==='use')S.co.use=!S.co.use;
  else if(a==='call'){if(!S.calls.some(c=>c.t===S.table)){S.calls.unshift({id:Date.now(),t:S.table,d:now()});msg(null,'call','🔔 Стол '+S.table+' зовёт официанта')}toast(t('called'))}
  else if(a==='ack'){const c=S.calls.find(c=>c.id==id);if(c){S.calls=S.calls.filter(x=>x!==c);msg(null,'info','✅ Стол '+c.t+': официант идёт')}}
- else if(a==='confirm'){const ty=typ(),ph=(S.co.phone||S.phone).replace(/\D/g,'');
+ else if(a==='confirm'){const ty=typ(),ph=(S.co.phone||S.phone).replace(/\D/g,''),wa=S.ch==='wa';
   if(ty!=='table'&&ph.length<12)S.err=t('errPhone');else if(ty==='delivery'&&S.co.addr.trim().length<3)S.err=t('errAddr');
-  else{const s=sub(),u=S.co.use?Math.min(S.pts,Math.floor(s*.3)):0;S.pts-=u;if(ph.length>=12&&!S.phone)S.phone='+'+ph;
-   const o={id:1000+S.orders.length+1,st:0,type:ty,table:S.table,items:Object.entries(S.cart),total:s+fee()-u,used:u,earn:Math.round(s*pct(s)/100),pay:S.co.pay,phone:ty!=='table'?'+'+ph:'',addr:ty==='delivery'?S.co.addr:'',note:S.co.note,date:now({day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
-   S.orders.unshift(o);msg(o,'new','🔔 Новый заказ #'+o.id+'\n'+o.items.map(([i,q])=>ITEMS[i].n+' × '+q).join('\n')+'\nИтого: '+f(o.total)+' сом · '+(o.pay==='qr'?'оплата по QR (образец)':'наличными')+'\n'+(ty==='table'?'Стол '+o.table:ty==='pickup'?'Самовывоз':'Доставка: '+o.addr)+(o.phone?'\nТел.: '+fp(o.phone):'')+(o.note?'\n«'+o.note+'»':''));
+  else{const s=sub(),u=S.co.use&&!wa?Math.min(S.pts,Math.floor(s*.3)):0;S.pts-=u;if(ph.length>=12&&!S.phone&&!wa)S.phone='+'+ph;
+   const o={id:1000+S.orders.length+1,st:0,type:ty,table:S.table,items:Object.entries(S.cart).map(([i,q])=>[i,q,ITEMS[i].p]),total:s+fee()-u,used:u,via:wa?'wa':'',earn:wa?0:Math.round(s*pct(s)/100),pay:S.co.pay,phone:ty!=='table'?'+'+ph:'',addr:ty==='delivery'?S.co.addr:'',note:S.co.note,date:now({day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+   const x=o.items.map(([i,q])=>ITEMS[i].n+' × '+q).join('\n')+'\nИтого: '+f(o.total)+' сом · '+(o.pay==='qr'?'оплата по QR (образец)':'наличными')+'\n'+(ty==='table'?'Стол '+o.table:ty==='pickup'?'Самовывоз':'Доставка: '+o.addr)+(o.phone?'\nТел.: '+fp(o.phone):'')+(o.note?'\n«'+o.note+'»':'');
+   S.orders.unshift(o);if(wa){const w='Заказ #'+o.id+' · '+S.brand.name+'\n'+x;msg(o,'wa',w);waGo(w)}else msg(o,'new','🔔 Новый заказ #'+o.id+'\n'+x);
    S.cart={};S.co.use=false;S.co.note='';S.screen='';S.tab='orders';up();$('cafe').scrollTop=0}}
  else if(a==='adv'){const o=S.orders.find(o=>o.id==id);if(o&&o.st<5){o.st=o.st===3&&o.type!=='delivery'?5:o.st+1;if(o.st===5)S.pts+=o.earn;msg(o,'info','✅ Заказ #'+o.id+': '+stn(o,'ru').toLowerCase())}}
  else if(a==='rej'){const o=S.orders.find(o=>o.id==id);if(o&&!o.st){o.st=6;S.pts+=o.used||0;msg(o,'info','✖ Заказ #'+o.id+' отклонён')}}
- else if(a==='again'){const o=S.orders.find(o=>o.id==id);o.items.forEach(([i,q])=>S.cart[i]=(S.cart[i]||0)+q);S.tab='cart';up()}
+ else if(a==='again'){const o=S.orders.find(o=>o.id==id);o.items.forEach(([i,q])=>{if(!S.stop[i])S.cart[i]=(S.cart[i]||0)+q});S.tab='cart';up()}
  else if(a==='login'){const v=$('ph').value.replace(/\D/g,'');if(v.length<12)S.err=t('errPhone');else{S.phone='+'+v;if(!S.bonus){S.bonus=true;S.pts+=CFG.bonus}}}
  else if(a==='logout')S.phone='';
  else if(a==='pre')S.brand.name=id;
  else if(a==='col')S.brand.color=id;
- else if(a==='reset'){const b=S.brand,l=S.lang,tb=S.table;S=JSON.parse(JSON.stringify(D));S.brand=b;S.lang=l;S.table=tb;document.body.dataset.v='guest';toast('Сброшено');up()}
+ else if(a==='reset'){const b=S.brand,l=S.lang,tb=S.table,ch=S.ch,wn=S.wa,cb=S.cab;S=JSON.parse(JSON.stringify(D));S.brand=b;S.lang=l;S.table=tb;S.ch=ch;S.wa=wn;S.cab=cb;ap();document.body.dataset.v='guest';toast('Сброшено');up()}
  render()});
 document.addEventListener('input',e=>{const el=e.target;
  if(el.id==='q'){S.q=el.value;$('list').innerHTML=list()}
  else if(el.id==='bn'){S.brand.name=el.value||'Ваше кафе';save()}
  else if(el.id==='tn'){S.table=el.value.replace(/\D/g,'');save()}
+ else if(el.id==='wn'){S.wa=el.value.slice(0,20);save()}
+ else if(el.dataset.m){S.fm[el.dataset.m]=el.value;S.err='';save()}
+ else if(el.dataset.pr){const v=+el.value.replace(/\D/g,'').slice(0,6);if(v>0){S.pr[el.dataset.pr]=v;ITEMS[el.dataset.pr].p=v;save()}}
  else if(el.dataset.f){S.co[el.dataset.f]=el.value;S.err='';save()}});
-document.addEventListener('change',e=>{if(e.target.id==='bn'||e.target.id==='tn')render()});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='bn'||el.id==='tn'||el.id==='wn')render();
+ if(el.dataset&&el.dataset.im&&el.files&&el.files[0]){const id=el.dataset.im,r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,560/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.im[id]=c.toDataURL('image/jpeg',.72);render()};im.src=r.result};r.readAsDataURL(el.files[0])}});
 render();
 </script>
 </body>
