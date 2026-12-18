@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Меню</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="k.css?v=1">
+</head>
+<body>
+<div class="stage"><div class="pan" id="app"></div></div>
+<script src="k.js?v=1"></script>
+<script>
+// Guest page. Opened from a table sticker: ?c=<cafe>&t=<table>. Without a valid table it only shows the menu.
+const slug=(qs.get('c')||'demo').toLowerCase().replace(/[^a-z0-9-]/g,''),LS='kafe:'+slug;
+let P={lang:'ru',cart:{},tok:[],note:'',ref:'',name:'',phone:''};
+try{Object.assign(P,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
+let M=null,D={},O=[],tbl=0,U={tab:'menu',sc:'',q:'',toast:'',err:'',busy:false,fm:{},cat:0,fail:''},pt=null,tt=null,prev={},lastSig='';
+const L={ru:{menu:'Меню',cart:'Корзина',orders:'Заказ',promo:'Скидка',prof:'Профиль',promoT:'Скидки и акции',promoNone:'Сейчас акций нет',promoNoneS:'Загляните позже — кафе добавит их здесь',promoHow:'Скидку учитывает официант при оплате',you:'Ваши данные',youS:'Хранятся только на этом телефоне. Подставятся в бронь кабины.',lang:'Язык',search:'Найти блюдо',pop:'Часто заказывают',open:'Открыто до ',closed:'Закрыто до ',som:'сом',empty:'Тут пока пусто',emptyS:'Выберите что-нибудь вкусное и нажмите «+»',total:'Итого',note:'Комментарий к заказу',send:'Отправить заказ',sending:'Отправляем…',myOrders:'Мои заказы',noOrders:'Нет заказов',noOrdersS:'Здесь будут ваши заказы',again:'Повторить',table:'Стол',callW:'Позвать официанта',waiter:'Официант',called:'Официант скоро подойдёт',found:'Найдено',nothing:'Ничего не найдено',hours:'Часы работы',forgot:'Ничего не забыли?',outS:'Закончилось',spicy:'острое',veg:'без мяса',rate:'Оценить',rateQ:'Как вам обслуживание?',rateCm:'Ваш отзыв',rateOnly:'Оценку увидит только кафе',rateSend:'Отправить оценку',rateOk:'Спасибо за оценку',yourRate:'Ваша оценка',book:'Забронировать кабину',bookT:'Бронь кабины',bookS:'Для семьи или компании. Кафе перезвонит для подтверждения.',name:'Имя',tel:'Телефон',date:'Дата',time:'Время',guests:'Гостей',bookSend:'Отправить бронь',bookOk:'Заявка отправлена. Кафе перезвонит вам',errName:'Введите имя',errPhone:'Введите номер телефона',errDate:'Выберите дату',st0:'Отправлен',st1:'Готовится',st2:'Готово',st3:'На столе',st4:'Отклонён',rejS:'Заказ не принят. Подойдите, пожалуйста, к официанту.',viewOnly:'Чтобы заказать, приложите телефон к стикеру на столе',sentOk:'Заказ отправлен официанту',payW:'Оплата — официанту, как обычно',errNet:'Нет связи. Попробуйте ещё раз',errClosed:'Кафе сейчас закрыто',errMany:'Дождитесь, пока официант примет прошлые заказы',errStop:'Закончилось и убрано из корзины: ',errTable:'Стол не найден. Приложите телефон к стикеру ещё раз',reload:'Обновить',noCafe:'Кафе не найдено',noCafeS:'Проверьте ссылку или приложите телефон к стикеру ещё раз',loading:'Загрузка…',ord:'Заказ №',h24:'Открыто круглосуточно',h24s:'Круглосуточно'},
+kg:{menu:'Меню',cart:'Себет',orders:'Буйрутма',promo:'Акция',prof:'Профиль',promoT:'Арзандатуулар',promoNone:'Азырынча акция жок',promoNoneS:'Кийинчерээк караңыз — кафе ушул жерге кошот',promoHow:'Арзандатууну официант төлөөдө эсептейт',you:'Сиздин маалымат',youS:'Ушул телефондо гана сакталат. Кабина ээлөөгө коюлат.',lang:'Тил',search:'Тамак издөө',pop:'Көп буйрутма берилет',open:'Ачык, саат ',closed:'Жабык, ачылат: ',som:'сом',empty:'Азырынча бош',emptyS:'Даамдуу нерсе тандап, «+» басыңыз',total:'Жалпы',note:'Буйрутмага эскертүү',send:'Буйрутманы жөнөтүү',sending:'Жөнөтүлүүдө…',myOrders:'Менин буйрутмаларым',noOrders:'Буйрутма жок',noOrdersS:'Буйрутмаларыңыз ушул жерде болот',again:'Кайталоо',table:'Үстөл',callW:'Официантты чакыруу',waiter:'Официант',called:'Официант азыр келет',found:'Табылды',nothing:'Эч нерсе табылган жок',hours:'Иш убактысы',forgot:'Эч нерсе унутулган жокпу?',outS:'Түгөндү',spicy:'ачуу',veg:'этсиз',rate:'Баа берүү',rateQ:'Тейлөө кандай болду?',rateCm:'Пикириңиз',rateOnly:'Бааны кафе гана көрөт',rateSend:'Бааны жөнөтүү',rateOk:'Бааңыз үчүн рахмат',yourRate:'Сиздин баа',book:'Кабина ээлөө',bookT:'Кабина ээлөө',bookS:'Үй-бүлө же топ үчүн. Кафе ырастоо үчүн сизге чалат.',name:'Аты',tel:'Телефон',date:'Күнү',time:'Убакыт',guests:'Конок саны',bookSend:'Ээлөөнү жөнөтүү',bookOk:'Сурам жөнөтүлдү. Кафе сизге чалат',errName:'Атыңызды жазыңыз',errPhone:'Телефон номерин жазыңыз',errDate:'Күндү тандаңыз',st0:'Жөнөтүлдү',st1:'Даярдалууда',st2:'Даяр',st3:'Үстөлүңүздө',st4:'Четке кагылды',rejS:'Буйрутма кабыл алынган жок. Официантка кайрылыңыз.',viewOnly:'Буйрутма берүү үчүн телефонду үстөлдөгү стикерге тийгизиңиз',sentOk:'Буйрутма официантка жөнөтүлдү',payW:'Төлөм — официантка, адаттагыдай',errNet:'Байланыш жок. Кайра аракет кылыңыз',errClosed:'Кафе азыр жабык',errMany:'Мурунку буйрутмалар кабыл алынганча күтүңүз',errStop:'Түгөндү жана себеттен алынды: ',errTable:'Үстөл табылган жок. Стикерге кайра тийгизиңиз',reload:'Жаңыртуу',noCafe:'Кафе табылган жок',noCafeS:'Шилтемени текшериңиз же стикерге кайра тийгизиңиз',loading:'Жүктөлүүдө…',ord:'Буйрутма №',h24:'Күнү-түнү ачык',h24s:'Күнү-түнү'}};
+const t=k=>L[P.lang][k]??L.ru[k];
+const cnt=()=>Object.entries(P.cart).reduce((a,[i,q])=>a+(D[i]?q:0),0);
+const sub=()=>Object.entries(P.cart).reduce((a,[i,q])=>a+(D[i]?D[i].p*q:0),0);
+const can=()=>tbl>0;
+const cn=c=>P.lang==='kg'?c.kg:c.ru;
+const act=()=>O.filter(o=>o.status<3).length;
+
+function pic(d){return `<div class="ph">${d.ph?`<img src="${esc(d.ph)}" alt="" loading="lazy">`:esc(d.e||'')}${d.t?`<span class="fl">${d.t.includes('s')?`<b class="s">${t('spicy')}</b>`:''}${d.t.includes('v')?`<b class="v">${t('veg')}</b>`:''}</span>`:''}</div>`}
+function ctl(id){const q=P.cart[id]||0;return q?`<div class="stp"><button data-a="dec" data-id="${id}" aria-label="−">−</button><span>${q}</span><button data-a="inc" data-id="${id}" aria-label="+">+</button></div>`:`<button class="add" data-a="inc" data-id="${id}" aria-label="+">+</button>`}
+function card(d,top){return `<div class="card ${d.stop?'off':''}">${top?`<span class="top">ТОП ${top}</span>`:''}${pic(d)}<div class="nm">${esc(d.n)}</div><div class="wt">${esc(d.w)}</div><div class="bt ${P.cart[d.id]?'in':''}">${d.stop?`<span class="tag x">${t('outS')}</span>`:`<span class="pr">${f(d.p)}<s>${t('som')}</s></span>${can()?ctl(d.id):''}`}</div></div>`}
+function hdr(){const c=M.cafe;return `<div class="hd">${logo(c)}<div><h1>${esc(c.name)}</h1><div class="st ${c.is_open?'':'off'}">● ${c.open===0&&c.close===24?t('h24'):c.is_open?t('open')+hh(c.close):t('closed')+hh(c.open)}</div>${tbl?`<span class="tb">${t('table')} ${tbl}</span>`:''}</div><div class="lng">${['ru','kg'].map(l=>`<button class="${P.lang===l?'on':''}" data-a="lang" data-id="${l}">${l.toUpperCase()}</button>`).join('')}</div></div>`}
+function list(){const q=U.q.trim().toLowerCase(),ds=M.dishes;
+ if(q){const r=ds.filter(d=>d.n.toLowerCase().includes(q));return `<h2>${r.length?t('found'):t('nothing')}<i>${r.length||''}</i></h2><div class="grid">${r.map(d=>card(d)).join('')}</div>`}
+ const pop=ds.filter(d=>d.pop!=null&&!d.stop).sort((a,b)=>a.pop-b.pop);
+ return `${can()?'':`<div class="box" style="margin-top:6px"><b>${t('viewOnly')}</b></div>`}${pop.length?`<h2>${t('pop')}</h2><div class="row">${pop.map((d,k)=>card(d,k+1)).join('')}</div>`:''}`+M.cats.map(c=>{const r=ds.filter(d=>d.c===c.id);return r.length?`<h2 id="c${c.id}">${esc(cn(c))}<i>${r.length}</i></h2><div class="grid">${r.map(d=>card(d)).join('')}</div>`:''}).join('')}
+function menu(){const cs=M.cats.filter(c=>M.dishes.some(d=>d.c===c.id));return hdr()+`<div class="stick"><label class="srch">${svg('find')}<input id="q" type="search" placeholder="${t('search')}" value="${esc(U.q)}" autocomplete="off" enterkeyhint="search"></label><div class="chips">${cs.map((c,i)=>`<button class="chip ${i===U.cat?'on':''}" data-a="cat" data-id="${c.id}" data-i="${i}">${esc(cn(c))}</button>`).join('')}</div></div><div id="list">${list()}</div>`}
+function cart(){const es=Object.entries(P.cart).filter(([i])=>D[i]);
+ if(!es.length)return `<div class="ttl">${t('cart')}</div><div class="box empty"><div class="o">${svg('cart')}</div><b>${t('empty')}</b><p class="mu">${t('emptyS')}</p></div>`;
+ const ups=M.dishes.filter(d=>d.up&&!d.stop&&!P.cart[d.id]).slice(0,5);
+ return `<div class="ttl">${t('cart')}${tbl?`<span class="tag">${t('table')} ${tbl}</span>`:''}</div><div class="box" style="padding:4px 16px">${es.map(([i,q])=>`<div class="it"><div class="e">${th(D[i])}</div><div class="n">${esc(D[i].n)}<small>${f(D[i].p)} ${t('som')}</small></div>${ctl(i)}</div>`).join('')}</div>
+ ${ups.length?`<h2 style="font-size:16px">${t('forgot')}</h2><div class="row">${ups.map(d=>card(d)).join('')}</div>`:''}
+ <div class="box"><label class="fld" style="margin-top:0"><span>${t('note')}</span><textarea id="nt" rows="2" maxlength="200">${esc(P.note)}</textarea></label></div>
+ <div class="box"><div class="ln b" style="padding:0"><span>${t('total')}</span><span>${f(sub())} ${t('som')}</span></div><p class="mu" style="margin-top:6px">${t('payW')}</p></div>`}
+function orders(){if(!O.length)return `<div class="ttl">${t('myOrders')}</div><div class="box empty"><div class="o">${svg('orders')}</div><b>${t('noOrders')}</b><p class="mu">${t('noOrdersS')}</p></div>`;
+ return `<div class="ttl">${t('myOrders')}</div>`+O.map(o=>`<div class="box"><div class="ln b" style="padding-top:0"><span>${t('ord')} ${o.no}</span><span class="tag ${o.status==4?'x':o.status>=2?'g':''}">${t('st'+o.status)}</span></div>${o.status<4?`<div class="steps">${[0,1,2,3].map(k=>`<i class="${k<=o.status?'on':''}"></i>`).join('')}</div>`:`<p style="margin:6px 0">${t('rejS')}</p>`}
+ <p class="mu">${hm(o.at)} · ${t('table')} ${o.tbl}</p>${o.items.map(x=>`<div class="ln"><span>${esc(x.n)} × ${x.q}</span><span>${f(x.p*x.q)}</span></div>`).join('')}<div class="ln b"><span>${t('total')}</span><span>${f(o.total)} ${t('som')}</span></div>
+ ${o.stars?`<div class="ln"><span>${t('yourRate')}</span>${stars(o.stars)}</div>`:''}
+ ${(o.status==3&&!o.stars)||can()?`<div class="btns" style="margin-top:6px">${o.status==3&&!o.stars?`<button class="btn c s" data-a="rate" data-id="${o.token}">${t('rate')}</button>`:''}${can()?`<button class="btn c s sf" data-a="again" data-id="${o.token}">${t('again')}</button>`:''}</div>`:''}</div>`).join('')}
+function promo(){const ps=M.promos||[];return `<div class="ttl">${t('promoT')}</div>`+(ps.length?ps.map(p=>`<div class="box pm"><span class="pi">${svg('promo')}</span><div><b>${esc(p.t)}</b>${p.b?`<p>${esc(p.b)}</p>`:''}</div></div>`).join('')+`<p class="note">${t('promoHow')}</p>`:`<div class="box empty"><div class="o">${svg('promo')}</div><b>${t('promoNone')}</b><p class="mu">${t('promoNoneS')}</p></div>`)}
+function prof(){const c=M.cafe;return `<div class="ttl">${t('prof')}</div><div class="box"><b>${t('you')}</b><p class="mu">${t('youS')}</p>
+ <label class="fld"><span>${t('name')}</span><input data-p="name" autocomplete="given-name" maxlength="40" value="${esc(P.name||'')}"></label>
+ <label class="fld"><span>${t('tel')}</span><input data-p="phone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+996" value="${esc(P.phone||'')}"></label></div>
+ <div class="box lr"><span>${t('lang')}</span><div class="lng">${['ru','kg'].map(l=>`<button class="${P.lang===l?'on':''}" data-a="lang" data-id="${l}">${l.toUpperCase()}</button>`).join('')}</div></div>
+ <div class="box"><b>${esc(c.name)}</b><div class="ln"><span>${t('hours')}</span><span>${c.open===0&&c.close===24?t('h24s'):hh(c.open)+'–'+hh(c.close)}</span></div>${tbl?`<div class="ln"><span>${t('table')}</span><span>${tbl}</span></div>`:''}</div>
+ ${c.cabins?`<div class="box"><b>${t('bookT')}</b><p class="mu">${t('bookS')}</p><button class="btn c s sf" style="margin-top:10px" data-a="book">${t('book')}</button></div>`:''}`}
+function rate(){const o=O.find(o=>o.token===U.fm.o);if(!o)return orders();return `<div class="hd"><button class="back" data-a="back" aria-label="Назад">←</button><h1 style="flex:1;min-width:0">${t('rateQ')}</h1></div>
+ <div class="box"><p class="mu">${t('ord')} ${o.no} · ${o.items.map(x=>esc(x.n)).join(', ')}</p><div class="stars">${[1,2,3,4,5].map(k=>`<button class="${k<=U.fm.st?'on':''}" data-a="star" data-id="${k}" aria-label="${k} из 5">${STAR}</button>`).join('')}</div>
+ <label class="fld"><span>${t('rateCm')}</span><textarea data-m="x" rows="3" maxlength="300">${esc(U.fm.x||'')}</textarea></label><p class="mu" style="margin-top:10px">${t('rateOnly')}</p></div>`}
+function book(){const c=M.cafe,tm=[];for(let h=c.open;h!==c.close%24||!tm.length;h=(h+1)%24){tm.push(hh(h));if(tm.length>23)break}
+ return `<div class="hd"><button class="back" data-a="back" aria-label="Назад">←</button><h1 style="flex:1;min-width:0">${t('bookT')}</h1><span class="mu">${esc(c.name)}</span></div>
+ <div class="box"><p class="mu">${t('bookS')}</p>
+ <label class="fld"><span>${t('name')}</span><input data-m="name" autocomplete="given-name" maxlength="40" value="${esc(U.fm.name||'')}"></label>
+ <label class="fld"><span>${t('tel')}</span><input data-m="phone" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(U.fm.phone||'')}"></label>
+ <label class="fld"><span>${t('date')}</span><input type="date" data-m="date" min="${today()}" value="${esc(U.fm.date||'')}"></label>
+ <div class="g2"><label class="fld"><span>${t('time')}</span><select data-m="time">${tm.map(x=>`<option${U.fm.time===x?' selected':''}>${x}</option>`).join('')}</select></label>
+ <label class="fld"><span>${t('guests')}</span><select data-m="n">${[2,3,4,5,6,8,10,12,15,20].map(x=>`<option${U.fm.n==x?' selected':''}>${x}</option>`).join('')}</select></label></div>
+ ${U.err?`<p class="err">${esc(U.err)}</p>`:''}</div>`}
+function nav(){const n=cnt(),a=act();return `<div class="nav" id="nav">${['menu','orders','cart','promo','prof'].map(k=>`<button class="${U.tab===k&&!U.sc?'on':''}" data-a="tab" data-id="${k}">${svg(k)}${t(k)}${k==='cart'&&n?`<span class="bdg">${n}</span>`:''}${k==='orders'&&a?`<span class="bdg">${a}</span>`:''}</button>`).join('')}</div>`}
+function dock(){let h=U.toast?`<div class="toast">${esc(U.toast)}</div>`:'';const n=cnt();
+ if(U.sc==='rate')return h+`<button class="btn c" data-a="rsend" ${U.fm.st&&!U.busy?'':'disabled'}>${t('rateSend')}</button>`;
+ if(U.sc==='book')return h+`<button class="btn c" data-a="bsend" ${U.busy?'disabled':''}>${t('bookSend')}</button>`;
+ if(U.tab==='cart'&&n&&can())h+=`<button class="btn" data-a="send" ${U.busy||!M.cafe.is_open?'disabled':''}><span>${U.busy?t('sending'):M.cafe.is_open?t('send'):t('errClosed')}</span><span>${f(sub())} ${t('som')}</span></button>`;
+ else if(U.tab==='menu'&&can())h+=`<div class="fr"><button class="btn gy" data-a="call">${n?t('waiter'):t('callW')}</button>${n?`<button class="btn" data-a="tab" data-id="cart"><span>${t('cart')}</span><span>${f(sub())} ${t('som')}</span></button>`:''}</div>`;
+ return h+nav()}
+function render(){
+ if(!M){$('app').innerHTML=`<div class="ctr">${U.fail?`<b>${t(U.fail)}</b><p class="mu">${U.fail==='noCafe'?t('noCafeS'):''}</p><button class="btn c" data-a="reload">${t('reload')}</button>`:`<p class="mu">${t('loading')}</p>`}</div>`;return}
+ document.documentElement.lang=P.lang==='kg'?'ky':'ru';
+ $('app').innerHTML=(U.sc==='rate'?rate():U.sc==='book'?book():({menu,cart,orders,promo,prof})[U.tab]())+`<div class="dock" id="dock">${dock()}</div>`}
+const redock=()=>{const d=$('dock');if(d)d.innerHTML=dock()};
+let terr=0;
+function toast(m,ms,err){const now=Date.now(),d=ms||3200;if(!err&&now<terr){setTimeout(()=>toast(m,ms),terr-now+60);return}terr=err?now+d:0;U.toast=m;redock();clearTimeout(tt);tt=setTimeout(()=>{U.toast='';redock()},d)}
+const typing=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
+
+async function loadMenu(first){
+ try{const m=await rpc('g_menu',{p_slug:slug}),sig=JSON.stringify(m);if(!first&&sig===lastSig)return;lastSig=sig;M=m;D={};m.dishes.forEach(d=>D[d.id]=d);
+  const n=parseInt(qs.get('t'),10)||0;tbl=n>=1&&n<=m.cafe.tables?n:0;setBrand(m.cafe);document.title=m.cafe.name+' — меню';
+  const gone=[];for(const i in P.cart)if(!D[i]||D[i].stop){if(D[i])gone.push(D[i].n);delete P.cart[i]}
+  if(gone.length){P.ref='';save()}U.fail='';
+  if(first||!typing())render();
+  if(gone.length)toast(t('errStop')+gone.join(', '),6000,1)}
+ catch(e){if(first){U.fail=e.code==='no_cafe'?'noCafe':'errNet';render()}}}
+async function poll(){clearTimeout(pt);if(!P.tok.length)return;
+ try{const r=await rpc('g_status',{p_tokens:P.tok.slice(0,30)}),lim=Date.now()/1000-86400;
+  O=r.filter(o=>o.at>lim);P.tok=O.map(o=>o.token);save();
+  let msg='';O.forEach(o=>{if(prev[o.token]!==undefined&&prev[o.token]!==o.status)msg=t('ord')+' '+o.no+': '+t('st'+o.status);prev[o.token]=o.status});
+  if(M){if(U.tab==='orders'&&!U.sc)render();else redock()}
+  if(msg)toast(msg,5000)}catch(e){}
+ if(O.some(o=>o.status<3))pt=setTimeout(poll,window.KAFE_POLL||5000)}
+const newRef=()=>{try{return crypto.randomUUID()}catch(e){return 'r'+Date.now()+Math.random().toString(36).slice(2,10)}};
+async function send(){if(U.busy||!can()||!cnt())return;U.busy=true;redock();
+ try{if(!P.ref){P.ref=newRef();save()}
+  const r=await rpc('g_order',{p_slug:slug,p_table:tbl,p_items:Object.entries(P.cart).filter(([i])=>D[i]).map(([id,q])=>({id:+id,q})),p_note:P.note,p_ref:P.ref});
+  if(r.ok){P.cart={};P.note='';P.ref='';if(!P.tok.includes(r.token))P.tok.unshift(r.token);save();U.busy=false;U.tab='orders';scrollTo(0,0);await poll();render();toast(t('sentOk'),4000);return}
+  const names=r.stopped.map(i=>D[i]?D[i].n:'').filter(Boolean);r.stopped.forEach(i=>{delete P.cart[i];if(D[i])D[i].stop=true});P.ref='';save();U.busy=false;render();toast(t('errStop')+names.join(', '),6000,1)}
+ catch(e){U.busy=false;if(e.code==='closed')M.cafe.is_open=false;render();toast(t({closed:'errClosed',too_many:'errMany',bad_table:'errTable'}[e.code]||'errNet'),5000,1)}}
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,id=b.dataset.id;U.err='';
+ if(a==='reload'){U.fail='';render();loadMenu(true);return}
+ if(!M)return;
+ if(a==='inc'){if(!can()||!D[id]||D[id].stop)return;P.cart[id]=Math.min(30,(P.cart[id]||0)+1);P.ref=''}
+ else if(a==='dec'){if(P.cart[id]>1)P.cart[id]--;else delete P.cart[id];P.ref=''}
+ else if(a==='tab'){U.tab=id;U.sc='';U.q='';save();render();scrollTo(0,0);if(id==='orders')poll();return}
+ else if(a==='lang')P.lang=id;
+ else if(a==='cat'){U.cat=+b.dataset.i;document.querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('on',i===U.cat));const h=$('c'+id);if(h)h.scrollIntoView({behavior:'smooth',block:'start'});return}
+ else if(a==='send'){send();return}
+ else if(a==='call'){b.disabled=true;try{await rpc('g_call',{p_slug:slug,p_table:tbl});toast(t('called'),4000)}catch(err){toast(t(err.code==='bad_table'?'errTable':'errNet'),4000)}b.disabled=false;return}
+ else if(a==='again'){const o=O.find(o=>o.token===id);if(!o||!can())return;o.items.forEach(x=>{if(D[x.id]&&!D[x.id].stop)P.cart[x.id]=Math.min(30,(P.cart[x.id]||0)+x.q)});P.ref='';U.tab='cart';save();render();scrollTo(0,0);return}
+ else if(a==='rate'){U.fm={o:id,st:0,x:''};U.sc='rate';render();scrollTo(0,0);return}
+ else if(a==='star')U.fm.st=+id;
+ else if(a==='rsend'){if(U.busy||!U.fm.st)return;U.busy=true;redock();let ok=true;
+  try{await rpc('g_rate',{p_token:U.fm.o,p_stars:U.fm.st,p_text:U.fm.x||''})}catch(err){if(err.code!=='bad_state')ok=false}
+  U.busy=false;if(ok){U.sc='';await poll();render();toast(t('rateOk'))}else{render();toast(t('errNet'),4000)}return}
+ else if(a==='book'){U.fm={name:P.name||'',phone:P.phone||'+996 ',date:today(),time:'19:00',n:'4'};if(M.cafe.open>19||M.cafe.close<=19&&M.cafe.close>M.cafe.open)U.fm.time=hh(M.cafe.open);U.sc='book';render();scrollTo(0,0);return}
+ else if(a==='bsend'){const m=U.fm,ph=(m.phone||'').replace(/\D/g,'');
+  if((m.name||'').trim().length<2)U.err=t('errName');else if(ph.length<9)U.err=t('errPhone');else if(!m.date||m.date<today())U.err=t('errDate');
+  else{if(U.busy)return;U.busy=true;redock();
+   try{await rpc('g_book',{p_slug:slug,p_name:m.name.trim(),p_phone:ph,p_day:m.date,p_tm:m.time,p_guests:+m.n});if(!P.name)P.name=m.name.trim();if((P.phone||'').replace(/\D/g,'').length<9)P.phone=m.phone.trim();save();U.busy=false;U.sc='';U.tab='prof';render();toast(t('bookOk'),5000)}
+   catch(err){U.busy=false;U.err=t({bad_name:'errName',bad_phone:'errPhone',bad_day:'errDate'}[err.code]||'errNet');render()}return}}
+ else if(a==='back'){U.sc=''}
+ else return;
+ save();render()});
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.id==='q'){U.q=el.value;$('list').innerHTML=list()}
+ else if(el.id==='nt'){P.note=el.value;save()}
+ else if(el.dataset.p){P[el.dataset.p]=el.value;save()}
+ else if(el.dataset.m){U.fm[el.dataset.m]=el.value;U.err='';const p=document.querySelector('.err');if(p)p.remove()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadMenu(false);poll()}});
+setInterval(()=>{if(!document.hidden&&M)loadMenu(false)},60000);
+render();loadMenu(true).then(poll);
+</script>
+</body>
+</html>
