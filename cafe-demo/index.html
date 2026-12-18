@@ -19,11 +19,10 @@ button,input,textarea{font:inherit;color:inherit;border:0;background:none;outlin
 .vs{flex:1;display:flex;background:#ffffff1f;border-radius:12px}
 .vs button{flex:1;height:44px;color:#fff;font-weight:700;border-radius:12px;position:relative}.vs button.on{background:#fff;color:#17171A}
 .dot{position:absolute;top:2px;right:4px;min-width:20px;height:20px;border-radius:10px;background:#E11D48;color:#fff;font-weight:800;line-height:20px;text-align:center;padding:0 4px}
-.ib{flex:none;width:44px;height:44px;border-radius:12px;background:#ffffff1f;color:#fff;font-weight:700;white-space:nowrap}.ib{display:grid;place-items:center}.ib svg{width:21px;height:21px}.ib span{display:none}
+.ib{flex:none;width:44px;height:44px;border-radius:12px;background:#ffffff1f;color:#fff;font-weight:700;white-space:nowrap}.ib{display:grid;place-items:center}.ib svg{width:21px;height:21px}
 .stage{max-width:430px;margin:0 auto}
 .col{display:none}
 body[data-v=guest] .col[data-p=guest],body[data-v=cafe] .col[data-p=cafe],body[data-v=tg] .col[data-p=tg]{display:block}
-.ptl{display:none}
 .pan{display:flex;flex-direction:column;min-height:calc(100vh - var(--dh));min-height:calc(100dvh - var(--dh));background:var(--bg)}
 .pan>*{flex-shrink:0}
 .hd{display:flex;gap:12px;align-items:center;padding:14px 12px 10px}
@@ -91,21 +90,14 @@ button.tag{min-height:44px;padding:0 16px;border-radius:14px}
 .new{box-shadow:0 0 0 2px var(--brand)}
 #tg{background:#8FB6D9}.bub{background:#fff;border-radius:16px 16px 16px 4px;padding:11px 13px;margin:10px 12px 0;line-height:1.5;box-shadow:0 1px 2px #0002;white-space:pre-line}
 .pan>.sp{flex:1 0 0}.tm{float:right;margin:4px 0 0 12px;color:var(--mut)}.ik{display:flex;gap:6px;margin:6px 12px 0}.ik button{flex:1;min-height:44px;background:#ffffffd9;border-radius:10px;font-weight:700;color:#1f5d95}
-@media(min-width:1000px){:root{--dh:52px}
- .demo{display:flex;align-items:center;gap:14px;padding:0 18px}.demo>div{max-width:none;margin:0;padding:0;height:auto}.dl{flex:1}.vs{display:none}
- .ib{width:auto;padding:0 14px;display:flex;gap:8px}.ib span{display:inline}
- .stage{max-width:1400px;display:grid;grid-template-columns:430px 1fr 1fr;gap:18px;padding:14px 18px 18px;height:calc(100vh - var(--dh));height:calc(100dvh - var(--dh))}
- .col{display:flex!important;flex-direction:column;min-height:0;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px -20px #000a}
- .ptl{display:block;font-weight:800;color:#fff;background:#17171A;padding:10px 16px}
- .pan{flex:1;min-height:0;overflow-y:auto}.stick{top:0}h2{scroll-margin-top:108px}}
 </style>
 </head>
 <body data-v="guest">
-<div class="demo"><div class="dl"><b>ДЕМО</b><span>заказы никуда не отправляются</span></div><div class="dc"><div class="vs" id="vs"></div><button class="ib" data-a="set" aria-label="Настройка демо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><span>Настройка</span></button><button class="ib" data-a="reset" aria-label="Сбросить демо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4M4 4v4.5h4.5"/></svg><span>Сбросить</span></button></div></div>
+<div class="demo"><div class="dl"><b>ДЕМО</b><span>заказы никуда не отправляются</span></div><div class="dc"><div class="vs" id="vs"></div><button class="ib" data-a="set" aria-label="Настройка демо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button><button class="ib" data-a="reset" aria-label="Сбросить демо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4M4 4v4.5h4.5"/></svg></button></div></div>
 <div class="stage">
-<section class="col" data-p="guest"><div class="ptl">1 · Гость заказывает</div><div class="pan" id="app"></div></section>
-<section class="col" data-p="cafe"><div class="ptl">2 · Кафе получает заказ</div><div class="pan" id="cafe"></div></section>
-<section class="col" data-p="tg"><div class="ptl">3 · Telegram администратора</div><div class="pan" id="tg"></div></section>
+<section class="col" data-p="guest"><div class="pan" id="app"></div></section>
+<section class="col" data-p="cafe"><div class="pan" id="cafe"></div></section>
+<section class="col" data-p="tg"><div class="pan" id="tg"></div></section>
 </div>
 <script>
 const MENU=[
@@ -217,7 +209,7 @@ function tgv(){return `<div class="ttl" style="color:#fff">${esc(S.brand.name)} 
 function render(){document.documentElement.style.setProperty('--brand',S.brand.color);document.title=S.brand.name+' — демо';
  const co=S.screen==='checkout',nw=S.orders.filter(o=>!o.st).length+S.calls.length;
  $('app').innerHTML=(co?checkout():({menu,cart,orders,more})[S.tab]())+`<div class="dock">${dock(co)}</div>`;
- $('cafe').innerHTML=cafe();$('tg').innerHTML=tgv();$('tg').scrollTop=1e6;
+ $('cafe').innerHTML=cafe();$('tg').innerHTML=tgv();if(document.body.dataset.v==='tg')scrollTo(0,1e6);
  $('vs').innerHTML=[['guest','Гость'],['cafe','Кафе'],['tg','Telegram']].map(([k,n])=>`<button class="${document.body.dataset.v===k?'on':''}" data-a="view" data-id="${k}">${n}${k!=='guest'&&nw?`<span class="dot">${nw}</span>`:''}</button>`).join('');save()}
 function toast(x){S.toast=x;clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast='';document.querySelector('.toast')?.remove();save()},2400)}
 function msg(o,k,x){S.tg.push({o:o?o.id:0,k,x,d:now()})}
