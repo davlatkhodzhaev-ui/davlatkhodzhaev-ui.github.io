@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Владелец</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../k.css?v=1">
+</head>
+<body>
+<div class="stage"><div class="pan" id="app"></div></div>
+<script src="../k.js?v=1"></script>
+<script>
+// Owner page: report, menu (stop list, price, marks), offers and the links for staff and stickers.
+const PER={today:'Сегодня',yesterday:'Вчера',week:'7 дней'};
+const dt=t=>{const d=new Date(t*1000),n=new Date();return (d.toDateString()===n.toDateString()?'':String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+' ')+hm(t)};
+function report(X){const s=X.s,k=X.ui.per||'today',r=s[k],nb=s.bookings.filter(b=>b.status===0).length;
+ return `<div class="seg" style="margin:8px 12px 0">${Object.keys(PER).map(p=>`<button class="${p===k?'on':''}" data-a="per" data-id="${p}">${PER[p]}</button>`).join('')}</div>
+ <div class="sts"><div class="stc w"><span>Выручка</span><b>${f(r.sales)} сом</b></div><div class="stc"><span>Заказов</span><b>${r.n}</b></div><div class="stc"><span>Средний чек</span><b>${r.n?f(r.sales/r.n):0} сом</b></div></div>
+ ${r.rejected?`<p class="mu" style="padding:10px 12px 0">Отклонено заказов: ${r.rejected}</p>`:''}
+ <h2 style="font-size:16px">Хиты продаж</h2><div class="box">${r.top.length?r.top.map(x=>`<div class="ln" style="color:var(--ink);padding-bottom:0"><span>${esc(x.n)}</span><b>${x.q} шт.</b></div><div class="bar" style="margin:6px 0 8px"><i style="width:${x.q/r.top[0].q*100}%"></i></div>`).join(''):`<p class="mu">За это время принятых заказов нет.</p>`}</div>
+ <h2 style="font-size:16px">Оценки гостей${s.rating_avg?`<i>${Number(s.rating_avg).toFixed(1).replace('.',',')} из 5</i>`:''}</h2>${s.ratings.length?s.ratings.map(x=>`<div class="box"><div class="ln" style="padding:0">${stars(x.stars)}<span>Стол ${x.tbl} · ${dt(x.at)}</span></div>${x.text?`<p style="margin-top:6px">«${esc(x.text)}»</p>`:''}</div>`).join(''):`<div class="box"><p class="mu">Оценок пока нет. Гость ставит оценку, когда заказ уже на столе.</p></div>`}
+ ${s.cafe.cabins?`<h2 style="font-size:16px">Брони кабин${nb?`<i>новых: ${nb}</i>`:''}</h2>${s.bookings.length?s.bookings.map(b=>`<div class="box ${b.status?'':'new'}"><div class="ln b" style="padding:0"><span>${fd(b.day)}, ${esc(b.tm)} · ${b.guests} чел.</span><span class="tag ${b.status?'g':'y'}">${b.status?'Обработана':'Новая'}</span></div><p style="margin-top:6px">${esc(b.name)} · ${esc(b.phone)}</p>${b.status?'':`<div class="btns"><a class="btn c s sf" href="tel:${esc(b.phone)}" style="text-decoration:none">Позвонить</a><button class="btn c s" data-a="book" data-id="${b.id}">Перезвонил</button></div>`}</div>`).join(''):`<div class="box"><p class="mu">Броней пока нет.</p></div>`}`:''}
+ <p class="note">Считаются заказы, которые гости отправили через приложение и официант принял</p>`}
+function edit(X){const d=X.s.dishes.find(d=>d.id===X.ui.ed),m=X.ui.fm,yn=(k)=>`<button class="tag ${m.t.includes(k)?'g':'x'}" data-a="tg" data-id="${k}">${m.t.includes(k)?'Да':'Нет'}</button>`;
+ if(!d){X.ui.ed=0;return menu(X)}
+ return `<div class="hd"><button class="back" data-a="eback" aria-label="Назад к меню">←</button><h1 style="flex:1">${esc(d.n)}</h1></div>
+ ${d.ph?`<div class="box"><div class="ph" style="aspect-ratio:1/.6"><img src="${esc(d.ph)}" alt=""></div></div>`:''}
+ <div class="box"><label class="fld" style="margin-top:0"><span>Цена, сом</span><input id="pr" inputmode="numeric" maxlength="6" value="${esc(m.p)}"></label>
+ <div class="ln b" style="margin-top:10px"><span>Острое</span>${yn('s')}</div><div class="ln b"><span>Без мяса</span>${yn('v')}</div></div>
+ <div style="padding:14px 12px 0"><button class="btn c" data-a="esave">Сохранить</button></div><p class="note" style="padding-top:12px">После сохранения гости сразу увидят новую цену</p>`}
+function menu(X){const s=X.s,n=s.dishes.filter(d=>d.stop).length;
+ return `<div class="ttl" style="font-size:20px">Меню<span class="tag ${n?'x':'g'}">${n?'Закончилось: '+n:'Всё в наличии'}</span></div><p class="mu" style="padding:0 12px">Блюдо закончилось — нажмите «Есть», и гости не смогут его заказать. Карандаш — цена и отметки.</p>`+
+ s.cats.map(c=>{const ds=s.dishes.filter(d=>d.c===c.id);return ds.length?`<h2 style="font-size:16px">${esc(c.ru)}</h2><div class="box" style="padding:4px 12px">${ds.map(d=>`<div class="it mi"><div class="e">${th(d)}</div><div class="n">${esc(d.n)}<small>${f(d.p)} сом${tgl(d.t)}</small></div><button class="tag ${d.stop?'x':'g'}" data-a="stop" data-id="${d.id}" data-v="${d.stop?0:1}" aria-label="${d.stop?'Вернуть в меню':'Закончилось'}: ${esc(d.n)}">${d.stop?'Нет':'Есть'}</button><button class="ed" data-a="edit" data-id="${d.id}" aria-label="Изменить: ${esc(d.n)}">${svg('edit')}</button></div>`).join('')}</div>`:''}).join('')}
+function links(X){const base=location.origin+location.pathname.replace(/egasi\/(index\.html)?$/,''),c=X.s.cafe,k=X.s.keys;
+ const row=(title,sub,url,id,more)=>`<div class="box"><b>${title}</b><p class="mu">${sub}</p><div class="lnk" id="${id}">${esc(url)}</div><button class="btn c s sf" style="margin-top:10px" data-a="copy" data-id="${id}">Скопировать</button>${more||''}</div>`;
+ return `<div class="ttl" style="font-size:20px">Ссылки</div>`+row('Официант','Откройте эту ссылку на телефоне официанта. Она как ключ: гостям её не показывают.',base+'ofitsiant/?c='+c.slug+'&k='+k.waiter,'l1')+
+ row('Кухня','Откройте на телефоне или планшете кухни.',base+'oshxona/?c='+c.slug+'&k='+k.kitchen,'l2')+
+ row('Стикеры на столы','Это ссылка для стола 1. Столов: '+c.tables+'.',base+'?c='+c.slug+'&t=1','l3','<p class="mu" style="margin-top:10px">Для стола 2 в конце пишется t=2, для стола 3 — t=3 и так далее.</p>')}
+function promos(X){const ps=X.s.promos||[],m=X.ui.pf||(X.ui.pf={t:'',b:''}),n=ps.filter(p=>p.on).length;
+ return `<div class="ttl" style="font-size:20px">Акции<span class="tag ${n?'g':'x'}">${n?'Показывается: '+n:'Гости не видят акций'}</span></div><p class="mu" style="padding:0 12px">Гости видят их в разделе «Скидка». Цена в заказе не меняется — скидку учитывает официант при оплате.</p>`+
+ ps.map(p=>`<div class="box"><b style="font-size:16px;overflow-wrap:anywhere">${esc(p.t)}</b>${p.b?`<p class="mu" style="margin-top:4px;overflow-wrap:anywhere">${esc(p.b)}</p>`:''}<div class="btns"><button class="btn c s ${p.on?'sf':'gy'}" data-a="pon" data-id="${p.id}" data-v="${p.on?0:1}" aria-label="${p.on?'Скрыть':'Показать'}: ${esc(p.t)}">${p.on?'Показывается':'Скрыта'}</button><button class="btn c s gy" data-a="pdel" data-id="${p.id}" aria-label="Удалить: ${esc(p.t)}">${X.ui.pd===p.id?'Точно удалить?':'Удалить'}</button></div></div>`).join('')+
+ (ps.length<10?`<h2 style="font-size:16px">Новая акция</h2><div class="box"><label class="fld" style="margin-top:0"><span>Заголовок</span><input id="pt" maxlength="60" value="${esc(m.t)}"></label><label class="fld"><span>Описание, если нужно</span><textarea id="pb" rows="2" maxlength="200">${esc(m.b)}</textarea></label></div><div style="padding:14px 12px 0"><button class="btn c" data-a="padd">Добавить акцию</button></div>`:`<p class="note">Можно держать до 10 акций. Удалите лишнюю, чтобы добавить новую.</p>`)}
+function view(X){const tab=X.ui.tab||'r';
+ if(X.ui.ed)return edit(X);
+ return `<div class="seg" style="margin:8px 12px 0">${[['r','Отчёт'],['m','Меню'],['a','Акции'],['l','Ссылки']].map(([k,n])=>`<button class="${tab===k?'on':''}" data-a="tab" data-id="${k}">${n}</button>`).join('')}</div>`+(tab==='m'?menu(X):tab==='a'?promos(X):tab==='l'?links(X):report(X))}
+staff({page:'owner',roles:['owner'],title:'Владелец',sound:false,render:view,
+ input(el,X){if(el.id==='pr'&&X.ui.fm)X.ui.fm.p=el.value.replace(/\D/g,'').slice(0,6);if(X.ui.pf){if(el.id==='pt')X.ui.pf.t=el.value;if(el.id==='pb')X.ui.pf.b=el.value}},
+ act(a,id,X,el){const q={p_slug:X.slug,p_key:X.key};
+  if(a==='tab'){X.ui.tab=id;scrollTo(0,0);return}
+  if(a==='per'){X.ui.per=id;return}
+  if(a==='edit'){const d=X.s.dishes.find(d=>d.id===+id);X.ui.ed=+id;X.ui.fm={p:String(d.p),t:d.t};scrollTo(0,0);return}
+  if(a==='eback'){X.ui.ed=0;return}
+  if(a==='tg'){const m=X.ui.fm;m.t=m.t.includes(id)?m.t.replace(id,''):m.t+id;return}
+  if(a==='esave'){const m=X.ui.fm,p=parseInt(m.p,10);if(!(p>0)){X.toastMsg('Введите цену');return}return rpc('s_dish',{...q,p_dish:X.ui.ed,p_price:p,p_tags:m.t}).then(()=>{X.ui.ed=0;X.toastMsg('Сохранено')})}
+  if(a==='pon')return rpc('s_promo',{...q,p_act:el.dataset.v==='1'?'show':'hide',p_id:+id});
+  if(a==='pdel'){if(X.ui.pd!==+id){X.ui.pd=+id;clearTimeout(X.ui.pdt);X.ui.pdt=setTimeout(()=>{X.ui.pd=0;X.draw()},4000);return}clearTimeout(X.ui.pdt);X.ui.pd=0;return rpc('s_promo',{...q,p_act:'del',p_id:+id}).then(()=>X.toastMsg('Удалено'))}
+  if(a==='padd'){const m=X.ui.pf||{t:'',b:''},ti=m.t.trim();if(ti.length<2){X.toastMsg('Напишите заголовок');return}return rpc('s_promo',{...q,p_act:'add',p_title:ti,p_body:m.b.trim()}).then(()=>{X.ui.pf={t:'',b:''};X.toastMsg('Добавлено. Гости уже видят')})}
+  if(a==='stop')return rpc('s_stop',{...q,p_dish:+id,p_stop:el.dataset.v==='1'});
+  if(a==='book')return rpc('s_book',{...q,p_id:+id});
+  if(a==='copy'){const tx=$(id).textContent;(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>X.toastMsg('Скопировано'),()=>X.toastMsg('Выделите ссылку и скопируйте вручную'));return}}});
+</script>
+</body>
+</html>

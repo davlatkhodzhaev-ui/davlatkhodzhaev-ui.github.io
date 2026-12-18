@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Официант</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../k.css?v=1">
+</head>
+<body>
+<div class="stage"><div class="pan" id="app"></div></div>
+<script src="../k.js?v=1"></script>
+<script>
+// Waiter page: new orders to accept, calls, dishes ready to carry, tables.
+const SN=['Новый','Готовится','Готов','На столе'];
+const lines=o=>o.items.map(x=>`<div class="ln" style="color:var(--ink)"><span>${esc(x.n)} × ${x.q}</span><span>${f(x.p*x.q)}</span></div>`).join('');
+const note=o=>o.note?`<div class="knote">«${esc(o.note)}»</div>`:'';
+function tableView(X){const n=X.ui.tbl,os=X.s.orders.filter(o=>o.tbl===n),open=os.some(o=>o.status<3),sum=os.reduce((a,o)=>a+o.total,0);
+ return `<div class="hd"><button class="back" data-a="tback" aria-label="Назад к столам">←</button><h1 style="flex:1">Стол ${n}</h1><span class="tag">${f(sum)} сом</span></div>
+ ${os.length?os.map(o=>`<div class="box"><div class="ln b" style="padding-top:0"><span>№ ${o.no} · ${hm(o.at)}</span><span class="tag ${o.status>=2?'g':o.status?'y':''}">${SN[o.status]}</span></div>${lines(o)}${note(o)}
+ <div class="ln b"><span>Итого</span><span>${f(o.total)} сом</span></div>
+ ${o.status===0?`<div class="btns"><button class="btn c s" data-a="accept" data-id="${o.id}">Принять</button><button class="btn c s gy" data-a="reject" data-id="${o.id}">Отклонить</button></div>`:o.status<3?`<div class="btns"><button class="btn c s ${o.status===2?'gn':'gy'}" data-a="served" data-id="${o.id}">Отнёс</button></div>`:''}</div>`).join(''):`<div class="box"><p class="mu">На этом столе нет заказов.</p></div>`}
+ <div style="padding:14px 12px 0"><button class="btn c gy" data-a="free" data-id="${n}" ${open||!os.length?'disabled':''}>Стол свободен</button><p class="note" style="padding-top:10px">${open?'Сначала отнесите все заказы этого стола':'Нажмите, когда гости ушли'}</p></div>`}
+function view(X){const s=X.s;
+ if(X.ui.tbl)return tableView(X);
+ const need=[];
+ s.calls.forEach(c=>need.push([c.at,`<div class="box new"><div class="ln b" style="padding:0"><span>Стол ${c.tbl} зовёт официанта</span><span class="mu">${X.min(c.at)} мин</span></div><div class="btns"><button class="btn c s" data-a="call" data-id="${c.id}">Иду</button></div></div>`]));
+ s.orders.filter(o=>o.status===0).forEach(o=>need.push([o.at,`<div class="box new"><div class="ln b" style="padding-top:0"><span>Стол ${o.tbl} · новый заказ № ${o.no}</span><span class="mu">${X.min(o.at)} мин</span></div>${lines(o)}${note(o)}<div class="ln b"><span>Итого</span><span>${f(o.total)} сом</span></div><div class="btns"><button class="btn c s" data-a="accept" data-id="${o.id}">Принять</button><button class="btn c s gy" data-a="reject" data-id="${o.id}">Отклонить</button></div></div>`]));
+ s.orders.filter(o=>o.status===2).forEach(o=>need.push([o.rdy||o.at,`<div class="box new"><div class="ln b" style="padding-top:0"><span>Стол ${o.tbl} · № ${o.no} готов</span><span class="tag g">Нести</span></div><p class="mu">${o.items.map(x=>esc(x.n)+' × '+x.q).join(', ')}</p><div class="btns"><button class="btn c s gn" data-a="served" data-id="${o.id}">Отнёс</button></div></div>`]));
+ s.bookings.filter(b=>b.status===0).forEach(b=>need.push([b.at,`<div class="box new"><div class="ln b" style="padding:0"><span>Бронь кабины</span><span class="mu">${hm(b.at)}</span></div><p style="margin-top:6px">${fd(b.day)}, ${esc(b.tm)} · ${b.guests} чел.<br>${esc(b.name)} · ${esc(b.phone)}</p><div class="btns"><a class="btn c s sf" href="tel:${esc(b.phone)}" style="text-decoration:none">Позвонить</a><button class="btn c s" data-a="book" data-id="${b.id}">Перезвонил</button></div></div>`]));
+ need.sort((a,b)=>a[0]-b[0]);
+ const cook=s.orders.filter(o=>o.status===1);
+ let cells='';
+ for(let n=1;n<=s.cafe.tables;n++){const os=s.orders.filter(o=>o.tbl===n),al=s.calls.some(c=>c.tbl===n)||os.some(o=>o.status===0||o.status===2),sum=os.reduce((a,o)=>a+o.total,0);
+  cells+=os.length?`<button class="tbl busy ${al?'al':''}" data-a="tbl" data-id="${n}" aria-label="Стол ${n}"><b>${n}</b><span>${f(sum)} сом</span></button>`:`<button class="tbl ${al?'al':''}" disabled><b>${n}</b><span>Свободен</span></button>`}
+ return `<div class="ttl" style="font-size:20px">Нужно действие<span class="tag ${need.length?'':'g'}">${need.length||'нет'}</span></div>
+ ${need.length?need.map(x=>x[1]).join(''):`<div class="box"><p class="mu">Пока тихо. Новые заказы и вызовы появятся здесь сами.</p></div>`}
+ ${cook.length?`<h2 style="font-size:16px">На кухне<i>${cook.length}</i></h2><div class="box" style="padding:8px 16px">${cook.map(o=>`<div class="ln" style="color:var(--ink)"><span>Стол ${o.tbl} · № ${o.no}</span><span class="${X.min(o.acc)>=20?'late':'mu'}">${X.min(o.acc)} мин</span></div>`).join('')}</div>`:''}
+ <h2 style="font-size:16px">Столы</h2><div class="tbls">${cells}</div>`}
+staff({page:'waiter',roles:['waiter','owner'],title:'Официант',
+ attn:s=>[...s.calls.map(c=>'c'+c.id),...s.orders.filter(o=>o.status===0).map(o=>'n'+o.id),...s.orders.filter(o=>o.status===2).map(o=>'r'+o.id),...s.bookings.filter(b=>b.status===0).map(b=>'b'+b.id)],
+ render:view,
+ act(a,id,X){const q={p_slug:X.slug,p_key:X.key};
+  if(a==='tbl'){X.ui.tbl=+id;scrollTo(0,0);return}
+  if(a==='tback'){X.ui.tbl=0;return}
+  if(a==='accept'||a==='reject'||a==='served')return rpc('s_order',{...q,p_id:+id,p_act:a});
+  if(a==='call')return rpc('s_call',{...q,p_id:+id});
+  if(a==='book')return rpc('s_book',{...q,p_id:+id});
+  if(a==='free')return rpc('s_free',{...q,p_table:+id}).then(()=>{X.ui.tbl=0})}});
+</script>
+</body>
+</html>
