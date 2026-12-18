@@ -3,30 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Демо: приложение для кафе</title>
+<title>Образец: приложение для кафе</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#E4572E;--soft:color-mix(in srgb,var(--brand) 13%,#fff);--deep:color-mix(in srgb,var(--brand) 55%,#1a0d08);--bg:#F5F3EF;--ink:#17171A;--mut:#63666D;--line:#E7E5E0;--ok:#1F7A4D;--okbg:#DDF7E7;--dh:80px}
+:root{--brand:#E4572E;--soft:color-mix(in srgb,var(--brand) 13%,#fff);--deep:color-mix(in srgb,var(--brand) 55%,#1a0d08);--bg:#F5F3EF;--ink:#17171A;--mut:#63666D;--line:#E7E5E0;--ok:#1F7A4D;--okbg:#DDF7E7;--dh:0px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:Manrope,system-ui,sans-serif;font-size:14px;background:#DAD6CF;color:var(--ink)}
 button,input,textarea{font:inherit;color:inherit;border:0;background:none;outline:0}button{cursor:pointer}
-.demo{position:sticky;top:0;z-index:30;background:#17171A;color:#fff;height:var(--dh)}
-.demo>div{max-width:430px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:0 10px}
-.dl{height:30px}.dl b{background:#fff;color:#17171A;border-radius:6px;padding:0 7px}.dl span{opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dc{height:50px;padding-bottom:6px}
-.vs{flex:1;display:flex;background:#ffffff1f;border-radius:12px}
-.vs button{flex:1;height:44px;color:#fff;font-weight:700;border-radius:12px;position:relative}.vs button.on{background:#fff;color:#17171A}
-.dot{position:absolute;top:2px;right:4px;min-width:20px;height:20px;border-radius:10px;background:#E11D48;color:#fff;font-weight:800;line-height:20px;text-align:center;padding:0 4px}
-.ib{flex:none;width:44px;height:44px;border-radius:12px;background:#ffffff1f;color:#fff;font-weight:700;white-space:nowrap}.ib{display:grid;place-items:center}.ib svg{width:21px;height:21px}
 .stage{max-width:430px;margin:0 auto}
 .col{display:none}
 body[data-v=guest] .col[data-p=guest],body[data-v=cafe] .col[data-p=cafe],body[data-v=tg] .col[data-p=tg]{display:block}
 .pan{display:flex;flex-direction:column;min-height:calc(100vh - var(--dh));min-height:calc(100dvh - var(--dh));background:var(--bg)}
 .pan>*{flex-shrink:0}
 .hd{display:flex;gap:12px;align-items:center;padding:14px 12px 10px}
-.logo{width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center;flex:none}
+.logo{width:56px;height:56px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;flex:none}img.logo{display:block;object-fit:cover;background:#fff;box-shadow:0 0 0 1px var(--line)}
 .hd h1{font-size:20px;font-weight:800;line-height:1.15}
 .st{font-weight:600;color:var(--ok)}.st.off{color:#C4242A}.mu{color:var(--mut)}
 .lng{margin-left:auto;flex:none;display:flex;background:#fff;border-radius:14px;border:1px solid var(--line)}.lng button{width:44px;height:44px;font-weight:700;border-radius:13px;color:var(--mut)}.lng .on{background:var(--brand);color:#fff}
@@ -86,14 +78,13 @@ button.tag{min-height:44px;padding:0 16px;border-radius:14px}
 .pre{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.pre button{min-height:44px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font-weight:600;background:#fff}
 .hr{display:flex;justify-content:space-between;padding:7px 10px;border-radius:10px}.hr.t{background:var(--soft);color:var(--deep);font-weight:700}
 .qr{width:160px;height:160px;margin:12px auto 6px;display:grid;grid-template-columns:repeat(11,1fr);gap:2px;padding:10px;background:#fff;border-radius:14px;border:1px solid var(--line)}.qr i{background:#17171A;border-radius:1px}.qr i.w{background:#fff}
-.btns{display:flex;gap:8px;margin-top:10px}
+.btns{display:flex;gap:8px;margin-top:10px}.btns .btn{min-width:0}.bdg.r{background:#E11D48}.note{text-align:center;color:var(--mut);padding:22px 16px 4px}.smp{align-self:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 12px;font-weight:600}#tg .hd h1{color:#fff}
 .new{box-shadow:0 0 0 2px var(--brand)}
 #tg{background:#8FB6D9}.bub{background:#fff;border-radius:16px 16px 16px 4px;padding:11px 13px;margin:10px 12px 0;line-height:1.5;box-shadow:0 1px 2px #0002;white-space:pre-line}
 .pan>.sp{flex:1 0 0}.tm{float:right;margin:4px 0 0 12px;color:var(--mut)}.ik{display:flex;gap:6px;margin:6px 12px 0}.ik button{flex:1;min-height:44px;background:#ffffffd9;border-radius:10px;font-weight:700;color:#1f5d95}
 </style>
 </head>
 <body data-v="guest">
-<div class="demo"><div class="dl"><b>ДЕМО</b><span>заказы никуда не отправляются</span></div><div class="dc"><div class="vs" id="vs"></div><button class="ib" data-a="set" aria-label="Настройка демо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button><button class="ib" data-a="reset" aria-label="Сбросить демо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4M4 4v4.5h4.5"/></svg></button></div></div>
 <div class="stage">
 <section class="col" data-p="guest"><div class="pan" id="app"></div></section>
 <section class="col" data-p="cafe"><div class="pan" id="cafe"></div></section>
@@ -110,12 +101,13 @@ const MENU=[
  {c:'Соусы',k:'Соустар',i:[[16,'Сырный соус','🧀',40,'40 г',1],[17,'Томатный соус','🍅',30,'40 г',1]]}];
 const ITEMS={};MENU.forEach(g=>g.i.forEach(a=>ITEMS[a[0]]={id:a[0],n:a[1],e:a[2],p:a[3],w:a[4],up:a[5],ph:a[6]}));
 const POP=[1,7,2,8,10];
-const PRE=['Andalus','Tandyr','Fener','Мараканд','Zaman Chaihana','Asmo Cafe','Asman Cafe','Aita Coffee','I Love Burger','Ансар'];
+const PRE=['Andalus','Andalus Resto','Tandyr','Fener','Мараканд','Zaman Chaihana','Asmo Cafe','Asman Cafe','Aita Coffee','I Love Burger','Ансар'];
+const LOGO={'andalus':'andalus','andalus resto':'andalus-resto','tandyr':'tandyr'};
 const COL=['#E4572E','#D7263D','#B8860B','#1F7A4D','#1D4ED8','#6D28D9','#0F766E','#111827'];
 const ST={ru:['Новый','Подтверждён','Готовится','Готов','В пути','Доставлен','Отменён','Выдан'],kg:['Жаңы','Кабыл алынды','Даярдалууда','Даяр','Жолдо','Жеткирилди','Жокко чыгарылды','Берилди']};
 const DAYS={ru:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],kg:['Дш','Шш','Шр','Бш','Жм','Иш','Жк']};
-const L={ru:{menu:'Меню',cart:'Корзина',orders:'Заказы',more:'Ещё',search:'Найти блюдо',pop:'Часто заказывают',open:'Открыто до ',closed:'Закрыто, откроется в ',minord:'Заказ от ',som:'сом',empty:'Тут пока пусто',emptyS:'Выберите что-нибудь вкусное и нажмите «+»',dishes:'Блюда',total:'Итого',toCheckout:'Оформить заказ',checkout:'Оформление',yourOrder:'Ваш заказ',delivery:'Доставка',pickup:'Самовывоз',courier:'курьером',self:'заберу сам',free:'бесплатно',phone:'Телефон (WhatsApp)',addr:'Адрес доставки',note:'Комментарий к заказу',pay:'Оплата',cash:'Наличными',confirm:'Подтвердить заказ',paid:'Я оплатил · подтвердить',myOrders:'Мои заказы',noOrders:'Нет заказов',noOrdersS:'Здесь будут ваши заказы',again:'Повторить',table:'Стол',callW:'Позвать официанта',waiter:'Официант',called:'Официант уже идёт',pts:'баллов',errPhone:'Введите номер телефона',errAddr:'Введите адрес доставки',forgot:'Ничего не забыли?',toTable:'Заказ принесут к столу',scan:'Отсканируйте в любом банковском приложении',found:'Найдено',nothing:'Ничего не найдено',guest:'Карта гостя',willEarn:'Будет начислено',earned:'Начислено баллов',freeTo:'До бесплатной доставки',cbTo:'До кэшбека ',minErr:'Минимальный заказ',login:'Войдите по номеру',loginS:'История заказов и баллы',first:'за первый заказ',tel:'Телефон',getCode:'Получить код',logged:'Вы вошли по номеру',myPts:'Мои баллы',out:'Выйти',hours:'Часы работы'},
- kg:{menu:'Меню',cart:'Себет',orders:'Буйрутма',more:'Дагы',search:'Тамак издөө',pop:'Көп буйрутма берилет',open:'Ачык, саат ',closed:'Жабык, ачылат: ',minord:'Буйрутма: ',som:'сом',empty:'Азырынча бош',emptyS:'Даамдуу нерсе тандап, «+» басыңыз',dishes:'Тамактар',total:'Жалпы',toCheckout:'Буйрутма берүү',checkout:'Тариздөө',yourOrder:'Сиздин буйрутма',delivery:'Жеткирүү',pickup:'Өзүм алам',courier:'курьер менен',self:'өзүм алып кетем',free:'акысыз',phone:'Телефон (WhatsApp)',addr:'Жеткирүү дареги',note:'Буйрутмага эскертүү',pay:'Төлөм',cash:'Накталай',confirm:'Буйрутманы ырастоо',paid:'Төлөдүм · ырастоо',myOrders:'Менин буйрутмаларым',noOrders:'Буйрутма жок',noOrdersS:'Буйрутмаларыңыз ушул жерде болот',again:'Кайталоо',table:'Үстөл',callW:'Официантты чакыруу',waiter:'Официант',called:'Официант келе жатат',pts:'упай',errPhone:'Телефон номерин жазыңыз',errAddr:'Жеткирүү дарегин жазыңыз',forgot:'Эч нерсе унутулган жокпу?',toTable:'Буйрутма үстөлгө алып келинет',scan:'Банк тиркемесинен сканерлеңиз',found:'Табылды',nothing:'Эч нерсе табылган жок',guest:'Конок картасы',willEarn:'Кошулат',earned:'Кошулган упай',freeTo:'Акысыз жеткирүүгө чейин',cbTo:'Кэшбекке чейин ',minErr:'Эң аз буйрутма',login:'Номер менен кириңиз',loginS:'Буйрутмалар тарыхы жана упайлар',first:'биринчи буйрутма үчүн',tel:'Телефон',getCode:'Код алуу',logged:'Сиз номер менен кирдиңиз',myPts:'Менин упайларым',out:'Чыгуу',hours:'Иш убактысы'}};
+const L={ru:{menu:'Меню',cart:'Корзина',orders:'Заказы',more:'Ещё',search:'Найти блюдо',pop:'Часто заказывают',open:'Открыто до ',closed:'Закрыто до ',minord:'Заказ от ',som:'сом',empty:'Тут пока пусто',emptyS:'Выберите что-нибудь вкусное и нажмите «+»',dishes:'Блюда',total:'Итого',toCheckout:'Оформить заказ',checkout:'Оформление',yourOrder:'Ваш заказ',delivery:'Доставка',pickup:'Самовывоз',courier:'курьером',self:'заберу сам',free:'бесплатно',phone:'Телефон (WhatsApp)',addr:'Адрес доставки',note:'Комментарий к заказу',pay:'Оплата',cash:'Наличными',confirm:'Подтвердить заказ',paid:'Я оплатил · подтвердить',myOrders:'Мои заказы',noOrders:'Нет заказов',noOrdersS:'Здесь будут ваши заказы',again:'Повторить',table:'Стол',callW:'Позвать официанта',waiter:'Официант',called:'Официант уже идёт',pts:'баллов',errPhone:'Введите номер телефона',errAddr:'Введите адрес доставки',forgot:'Ничего не забыли?',toTable:'Заказ принесут к столу',scan:'Отсканируйте в любом банковском приложении',found:'Найдено',nothing:'Ничего не найдено',guest:'Карта гостя',willEarn:'Будет начислено',earned:'Начислено баллов',freeTo:'До бесплатной доставки',cbTo:'До кэшбека ',minErr:'Минимальный заказ',login:'Войдите по номеру',loginS:'История заказов и баллы',first:'за первый заказ',tel:'Телефон',getCode:'Получить код',logged:'Вы вошли по номеру',myPts:'Мои баллы',out:'Выйти',hours:'Часы работы',sample:'Образец: заказ никуда не отправляется',sampleMenu:'Образец приложения. Меню и цены условные.'},
+ kg:{menu:'Меню',cart:'Себет',orders:'Буйрутма',more:'Дагы',search:'Тамак издөө',pop:'Көп буйрутма берилет',open:'Ачык, саат ',closed:'Жабык, ачылат: ',minord:'Буйрутма: ',som:'сом',empty:'Азырынча бош',emptyS:'Даамдуу нерсе тандап, «+» басыңыз',dishes:'Тамактар',total:'Жалпы',toCheckout:'Буйрутма берүү',checkout:'Тариздөө',yourOrder:'Сиздин буйрутма',delivery:'Жеткирүү',pickup:'Өзүм алам',courier:'курьер менен',self:'өзүм алып кетем',free:'акысыз',phone:'Телефон (WhatsApp)',addr:'Жеткирүү дареги',note:'Буйрутмага эскертүү',pay:'Төлөм',cash:'Накталай',confirm:'Буйрутманы ырастоо',paid:'Төлөдүм · ырастоо',myOrders:'Менин буйрутмаларым',noOrders:'Буйрутма жок',noOrdersS:'Буйрутмаларыңыз ушул жерде болот',again:'Кайталоо',table:'Үстөл',callW:'Официантты чакыруу',waiter:'Официант',called:'Официант келе жатат',pts:'упай',errPhone:'Телефон номерин жазыңыз',errAddr:'Жеткирүү дарегин жазыңыз',forgot:'Эч нерсе унутулган жокпу?',toTable:'Буйрутма үстөлгө алып келинет',scan:'Банк тиркемесинен сканерлеңиз',found:'Табылды',nothing:'Эч нерсе табылган жок',guest:'Конок картасы',willEarn:'Кошулат',earned:'Кошулган упай',freeTo:'Акысыз жеткирүүгө чейин',cbTo:'Кэшбекке чейин ',minErr:'Эң аз буйрутма',login:'Номер менен кириңиз',loginS:'Буйрутмалар тарыхы жана упайлар',first:'биринчи буйрутма үчүн',tel:'Телефон',getCode:'Код алуу',logged:'Сиз номер менен кирдиңиз',myPts:'Менин упайларым',out:'Чыгуу',hours:'Иш убактысы',sample:'Үлгү: буйрутма эч жакка жөнөтүлбөйт',sampleMenu:'Тиркеменин үлгүсү. Меню жана баалар шарттуу.'}};
 const CFG={min:250,fee:100,free:1500,bonus:250,open:10,close:23,addr:'ул. Ленина, 1'};
 const D={tab:'menu',screen:'',cart:{},orders:[],tg:[],calls:[],phone:'',pts:0,bonus:false,lang:'ru',table:'',brand:{name:'Ваше кафе',color:COL[0]},co:{type:'delivery',phone:'',addr:'',note:'',use:false,pay:'cash'},q:'',err:'',toast:''};
 let S=JSON.parse(JSON.stringify(D));try{S=Object.assign(S,JSON.parse(localStorage.getItem('cafeDemo3')||'{}'))}catch(e){}
@@ -139,6 +131,9 @@ const fee=()=>typ()!=='delivery'||sub()>=CFG.free?0:CFG.fee;
 const isOpen=()=>{const h=new Date().getHours();return h>=CFG.open&&h<CFG.close};
 const where=o=>o.type==='table'?'Стол '+o.table:o.type==='pickup'?'Самовывоз':'Доставка';
 const stn=(o,l)=>ST[l][o.st===5&&o.type!=='delivery'?7:o.st];
+const nwc=()=>S.orders.filter(o=>!o.st).length+S.calls.length;
+const lg=()=>{const l=LOGO[S.brand.name.trim().toLowerCase()];return l?`<img class="logo" src="img/logo/${l}.png" alt="">`:`<div class="logo">${esc(S.brand.name.trim()[0]||'К').toUpperCase()}</div>`};
+const vh=(title,v)=>`<div class="hd"><button class="back" data-a="view" data-id="guest" aria-label="Назад к меню">←</button><h1 style="flex:1;min-width:0">${title}</h1></div><div class="seg" style="margin:0 12px 4px"><button class="${v==='cafe'?'on':''}" data-a="view" data-id="cafe">Экран кафе</button><button class="${v==='tg'?'on':''}" data-a="view" data-id="tg">Telegram</button></div>`;
 const up=()=>{scrollTo(0,0);$('app').scrollTop=0};
 const ic={menu:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 3v18M17 3c-2 2-3 5-3 8h3zm0 8v10"/>',cart:'<path d="M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0"/>',orders:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',more:'<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>',find:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
@@ -151,8 +146,8 @@ function list(){const q=S.q.trim().toLowerCase();if(q){const r=Object.values(ITE
  return `<div class="lc" data-a="tab" data-id="more"><div class="lt"><span class="ln2">${esc(S.brand.name)}</span><span class="ty">${t('guest')}</span></div><div class="chp"></div><div class="bal"><b>${f(S.pts)}</b><span>${t('pts')} · 1 = 1 ${t('som')}</span></div><div class="lb"><span class="num">•••• •••• ${tail}</span><span>кэшбек <b>3%</b></span></div></div>
  <div class="tiers"><span>5% · 5 000 ${t('som')}</span><span>7% · 10 000 ${t('som')}</span><span class="g">+${CFG.bonus} ${t('first')}</span></div>
  <h2>${t('pop')}</h2><div class="row">${POP.map((id,k)=>card(ITEMS[id],k+1)).join('')}</div>
- ${MENU.map((g,k)=>`<h2 id="c${k}">${S.lang==='kg'?g.k:g.c}<i>${g.i.length}</i></h2><div class="grid">${g.i.map(a=>card(ITEMS[a[0]])).join('')}</div>`).join('')}`}
-function menu(){const o=isOpen();return `<div class="hd"><div class="logo">${esc(S.brand.name.trim()[0]||'К').toUpperCase()}</div><div style="min-width:0"><h1>${esc(S.brand.name)}</h1><div class="st ${o?'':'off'}">● ${o?t('open')+CFG.close+':00':t('closed')+CFG.open+':00'}</div>${S.table?`<span class="tb">${t('table')} № ${esc(S.table)}</span>`:`<div class="mu">${t('minord')}${CFG.min} ${t('som')}</div>`}</div>
+ ${MENU.map((g,k)=>`<h2 id="c${k}">${S.lang==='kg'?g.k:g.c}<i>${g.i.length}</i></h2><div class="grid">${g.i.map(a=>card(ITEMS[a[0]])).join('')}</div>`).join('')}<p class="note">${t('sampleMenu')}</p>`}
+function menu(){const o=isOpen();return `<div class="hd">${lg()}<div style="min-width:0"><h1>${esc(S.brand.name)}</h1><div class="st ${o?'':'off'}">● ${o?t('open')+CFG.close+':00':t('closed')+CFG.open+':00'}</div>${S.table?`<span class="tb">${t('table')} № ${esc(S.table)}</span>`:`<div class="mu">${t('minord')}${CFG.min} ${t('som')}</div>`}</div>
  <div class="lng"><button class="${S.lang==='ru'?'on':''}" data-a="lang" data-id="ru">RU</button><button class="${S.lang==='kg'?'on':''}" data-a="lang" data-id="kg">KG</button></div></div>
  <div class="stick"><label class="srch">${svg('find')}<input id="q" placeholder="${t('search')}" value="${esc(S.q)}"></label><div class="chips">${MENU.map((g,k)=>`<button class="chip ${k==0?'on':''}" data-a="go" data-id="${k}">${S.lang==='kg'?g.k:g.c}</button>`).join('')}</div></div><div id="list">${list()}</div>`}
 function cart(){if(!cnt())return `<div class="ttl">${t('cart')}</div><div class="box empty"><div class="o">${svg('cart')}</div><b>${t('empty')}</b><p class="mu">${t('emptyS')}</p></div>`;
@@ -172,54 +167,55 @@ function checkout(){const s=sub(),d=fee(),ty=typ(),mx=Math.min(S.pts,Math.floor(
  <label class="fld"><span>${t('note')}</span><textarea data-f="note" rows="2">${esc(S.co.note)}</textarea></label>
  ${mx>0?`<div class="ln" style="margin-top:8px"><span>${t('pts')}: ${f(mx)}</span><button class="tag" data-a="use">${S.co.use?'✓':'−'} ${f(mx)}</button></div>`:''}${S.err?`<p class="err">${S.err}</p>`:''}</div>
  <div class="box"><b>${t('pay')}</b><div class="seg" style="margin-top:8px"><button class="${S.co.pay==='cash'?'on':''}" data-a="pay" data-id="cash">${t('cash')}</button><button class="${S.co.pay==='qr'?'on':''}" data-a="pay" data-id="qr">QR (ELQR)</button></div>
- ${S.co.pay==='qr'?`<div class="qr">${QR}</div><p class="mu" style="text-align:center">${t('scan')}<br><b>демо-код, не настоящий</b></p>`:''}</div>`}
+ ${S.co.pay==='qr'?`<div class="qr">${QR}</div><p class="mu" style="text-align:center">${t('scan')}<br><b>код-образец, не настоящий</b></p>`:''}</div>`}
 function orders(){if(!S.orders.length)return `<div class="ttl">${t('myOrders')}</div><div class="box empty"><div class="o">${svg('orders')}</div><b>${t('noOrders')}</b><p class="mu">${t('noOrdersS')}</p></div>`;
  return `<div class="ttl">${t('myOrders')}</div>${S.orders.map(o=>`<div class="box"><div class="ln b" style="padding-top:0"><span>#${o.id}</span><span class="tag ${o.st==6?'x':o.st>=3?'g':''}">${stn(o,S.lang)}</span></div><div class="steps">${(o.type==='delivery'?[0,1,2,3,4,5]:[0,1,2,3,5]).map(k=>`<i class="${o.st<6&&k<=o.st?'on':''}"></i>`).join('')}</div>
  <p class="mu">${o.date} · ${o.type==='table'?t('table')+' '+esc(o.table):o.type==='pickup'?t('pickup'):t('delivery')} · ${o.pay==='qr'?'QR':t('cash')}</p>${o.items.map(([id,q])=>`<div class="ln"><span>${esc(ITEMS[id].n)} × ${q}</span><span>${f(ITEMS[id].p*q)}</span></div>`).join('')}
  <div class="ln b"><span>${t('total')}</span><span>${f(o.total)} ${t('som')}</span></div><div class="ln"><span>${o.st==5?t('earned'):t('willEarn')}</span><span style="color:var(--ok)">+${f(o.earn)}</span></div>
  <button class="btn c s sf" style="margin-top:6px" data-a="again" data-id="${o.id}">${t('again')}</button></div>`).join('')}`}
-function more(){const day=(new Date().getDay()+6)%7;return `<div class="ttl">${t('more')}</div>
- <div class="box" id="setbox" style="border:2px dashed var(--brand)"><b>Настройка демо</b><p class="mu">Меняется сразу. В ссылке: <span style="word-break:break-all">?cafe=Название&color=D7263D&table=5</span></p>
+function more(){const day=(new Date().getDay()+6)%7,nw=nwc();return `<div class="ttl">${t('more')}</div>
+ <div class="box" style="border:2px dashed var(--brand)"><b>Образец приложения</b><p class="mu">Заказы никуда не отправляются. Экраны для показа:</p>
+ <div class="btns"><button class="btn c s" data-a="view" data-id="cafe">Экран кафе${nw?' · '+nw:''}</button><button class="btn c s sf" data-a="view" data-id="tg">Telegram</button></div></div>
+ <div class="box" id="setbox"><b>Настройка</b><p class="mu">Меняется сразу. В ссылке: <span style="word-break:break-all">?cafe=Название&color=D7263D&table=5</span></p>
  <label class="fld"><span>Название кафе</span><input id="bn" maxlength="28" value="${esc(S.brand.name)}"></label><div class="pre">${PRE.map(n=>`<button data-a="pre" data-id="${esc(n)}">${esc(n)}</button>`).join('')}</div>
  <div class="sw">${COL.map(c=>`<button style="background:${c}" data-a="col" data-id="${c}" aria-label="Цвет ${c}"></button>`).join('')}</div>
- <label class="fld"><span>Стол № (пусто — доставка и самовывоз)</span><input id="tn" inputmode="numeric" maxlength="3" value="${esc(S.table)}"></label></div>
+ <label class="fld"><span>Стол № (пусто — доставка и самовывоз)</span><input id="tn" inputmode="numeric" maxlength="3" value="${esc(S.table)}"></label>
+ <button class="btn c s gy" style="margin-top:12px" data-a="reset">Сбросить заказы и баллы</button></div>
  <div class="box">${S.phone?`<b>${t('logged')}</b><p class="mu">${esc(fp(S.phone))}</p><div class="ln b" style="margin-top:8px"><span>${t('myPts')}</span><span>${f(S.pts)}</span></div><button class="tag" style="margin-top:10px" data-a="logout">${t('out')}</button>`
  :`<b>${t('login')}</b><p class="mu">${t('loginS')}, +${CFG.bonus} ${t('pts')} ${t('first')}</p><label class="fld"><span>${t('tel')}</span><input id="ph" inputmode="tel" autocomplete="tel" value="+996 "></label>${S.err?`<p class="err">${S.err}</p>`:''}<button class="btn c" style="margin-top:12px" data-a="login">${t('getCode')}</button>`}</div>
  <div class="box"><b>${esc(S.brand.name)}</b><p class="mu" style="margin:4px 0 10px">${t('hours')}</p>${DAYS[S.lang].map((d,k)=>`<div class="hr ${k==day?'t':''}"><span>${d}</span><span>${CFG.open}:00 – ${CFG.close}:00</span></div>`).join('')}<p style="margin-top:10px">${CFG.addr}</p></div>`}
 function dock(co){const n=cnt(),s=sub();let h='';
  if(S.toast)h+=`<div class="toast">${esc(S.toast)}</div>`;
- if(co)return h+`<button class="btn" data-a="confirm"><span>${S.co.pay==='qr'?t('paid'):t('confirm')}</span><span>${f(s+fee()-(S.co.use?Math.min(S.pts,Math.floor(s*.3)):0))} ${t('som')}</span></button>`;
+ if(co)return h+`<div class="smp">${t('sample')}</div><button class="btn" data-a="confirm"><span>${S.co.pay==='qr'?t('paid'):t('confirm')}</span><span>${f(s+fee()-(S.co.use?Math.min(S.pts,Math.floor(s*.3)):0))} ${t('som')}</span></button>`;
  if(S.tab==='menu'&&(S.table||n))h+=`<div class="fr">${S.table?`<button class="btn c s gy" data-a="call">${n?t('waiter'):t('callW')}</button>`:''}${n?`<button class="btn" data-a="tab" data-id="cart"><span>${t('cart')} · ${n}</span><span>${f(s)} ${t('som')}</span></button>`:''}</div>`;
  if(S.tab==='cart'&&n){const low=!S.table&&s<CFG.min;h+=(low?`<p class="err" style="text-align:center">${t('minErr')} ${CFG.min} ${t('som')}</p>`:'')+`<button class="btn" data-a="checkout" ${low?'disabled':''}><span>${t('toCheckout')}</span><span>${f(s)} ${t('som')}</span></button>`}
- return h+`<div class="nav">${['menu','cart','orders','more'].map(k=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-id="${k}">${svg(k)}${t(k)}${k==='cart'&&n?`<span class="bdg">${n}</span>`:''}</button>`).join('')}</div>`}
+ return h+`<div class="nav">${['menu','cart','orders','more'].map(k=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-id="${k}">${svg(k)}${t(k)}${k==='cart'&&n?`<span class="bdg">${n}</span>`:''}${k==='more'&&nwc()?`<span class="bdg r">${nwc()}</span>`:''}</button>`).join('')}</div>`}
 const NEXT=o=>['Принять','Готовить','Готово',o.type==='delivery'?'Передать курьеру':'Выдан гостю','Доставлен'][o.st];
 function cafe(){const a=S.orders.filter(o=>o.st<5),d=S.orders.filter(o=>o.st>=5),ok=S.orders.filter(o=>o.st<6);
- return `<div class="ttl">${esc(S.brand.name)} · заказы<span class="tag">Новых: ${a.filter(o=>!o.st).length}</span></div>
+ return `${vh(esc(S.brand.name),'cafe')}<div class="ttl" style="font-size:20px;padding-top:12px">Заказы<span class="tag">Новых: ${a.filter(o=>!o.st).length}</span></div>
  ${S.calls.map(c=>`<div class="box new"><div class="ln b" style="padding:0"><span>Стол ${esc(c.t)} зовёт официанта</span><span class="mu">${c.d}</span></div><div class="btns"><button class="btn c s" data-a="ack" data-id="${c.id}">Иду</button></div></div>`).join('')}
  ${!S.orders.length&&!S.calls.length?`<div class="box empty"><div class="o">${svg('orders')}</div><b>Заказов пока нет</b><p class="mu">Оформите заказ на экране гостя — он появится здесь</p></div>`:''}
  ${a.map(o=>`<div class="box ${o.st?'':'new'}"><div class="ln b" style="padding-top:0"><span>#${o.id} · ${esc(where(o))}</span><span class="tag ${o.st>=3?'g':o.st?'y':''}">${ST.ru[o.st]}</span></div>
  ${o.items.map(([id,q])=>`<div class="ln"><span>${esc(ITEMS[id].n)} × ${q}</span><span>${f(ITEMS[id].p*q)}</span></div>`).join('')}<div class="ln b"><span>Итого</span><span>${f(o.total)} сом</span></div>
- <p class="mu">${o.date} · ${o.pay==='qr'?'оплата по QR (в демо без банка)':'наличными'}${o.phone?' · '+esc(fp(o.phone)):''}${o.addr?' · '+esc(o.addr):''}${o.note?' · «'+esc(o.note)+'»':''}</p>
+ <p class="mu">${o.date} · ${o.pay==='qr'?'оплата по QR (в образце без банка)':'наличными'}${o.phone?' · '+esc(fp(o.phone)):''}${o.addr?' · '+esc(o.addr):''}${o.note?' · «'+esc(o.note)+'»':''}</p>
  <div class="btns"><button class="btn c s ${o.st?'gn':''}" data-a="adv" data-id="${o.id}">${NEXT(o)}</button>${o.st?'':`<button class="btn c s gy" data-a="rej" data-id="${o.id}">Отклонить</button>`}</div></div>`).join('')}
  ${d.length?`<h2 style="font-size:16px">Завершённые<i>${d.length}</i></h2>${d.map(o=>`<div class="box"><div class="ln" style="padding:0"><span>#${o.id} · ${esc(where(o))} · ${f(o.total)} сом</span><span class="tag ${o.st==6?'x':'g'}">${stn(o,'ru')}</span></div></div>`).join('')}`:''}
  ${ok.length?`<div class="box"><div class="ln b" style="padding:0"><span>Сегодня</span><span>${f(ok.reduce((x,o)=>x+o.total,0))} сом · ${ok.length} зак.</span></div></div>`:''}<div style="height:20px"></div>`}
-function tgv(){return `<div class="ttl" style="color:#fff">${esc(S.brand.name)} — бот</div><div class="sp"></div>
+function tgv(){return `${vh(esc(S.brand.name)+' — бот','tg')}<div class="sp"></div>
  ${!S.tg.length?`<div class="bub">Здесь появится сообщение о новом заказе.</div>`:''}
  ${S.tg.map(m=>{const o=S.orders.find(o=>o.id==m.o);return `<div class="bub">${esc(m.x)}<span class="tm">${m.d||''}</span></div>${m.k==='new'&&o&&!o.st?`<div class="ik"><button data-a="adv" data-id="${o.id}">Принять</button><button data-a="rej" data-id="${o.id}">Отклонить</button></div>`:''}`}).join('')}<div style="height:20px"></div>`}
-function render(){document.documentElement.style.setProperty('--brand',S.brand.color);document.title=S.brand.name+' — демо';
+function render(){document.documentElement.style.setProperty('--brand',S.brand.color);document.title=S.brand.name+' — образец';
  const co=S.screen==='checkout',nw=S.orders.filter(o=>!o.st).length+S.calls.length;
  $('app').innerHTML=(co?checkout():({menu,cart,orders,more})[S.tab]())+`<div class="dock">${dock(co)}</div>`;
- $('cafe').innerHTML=cafe();$('tg').innerHTML=tgv();if(document.body.dataset.v==='tg')scrollTo(0,1e6);
- $('vs').innerHTML=[['guest','Гость'],['cafe','Кафе'],['tg','Telegram']].map(([k,n])=>`<button class="${document.body.dataset.v===k?'on':''}" data-a="view" data-id="${k}">${n}${k!=='guest'&&nw?`<span class="dot">${nw}</span>`:''}</button>`).join('');save()}
+ $('cafe').innerHTML=cafe();$('tg').innerHTML=tgv();if(document.body.dataset.v==='tg')scrollTo(0,1e6);save()}
 function toast(x){S.toast=x;clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast='';document.querySelector('.toast')?.remove();save()},2400)}
 function msg(o,k,x){S.tg.push({o:o?o.id:0,k,x,d:now()})}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,id=el.dataset.id;S.err='';
  if(a==='inc')S.cart[id]=(S.cart[id]||0)+1;
  else if(a==='dec'){if(--S.cart[id]<=0)delete S.cart[id];if(!cnt())S.screen=''}
  else if(a==='tab'){S.tab=id;S.q='';up()}
- else if(a==='view'){document.body.dataset.v=id;render();scrollTo(0,id==='tg'?1e6:0);return}
+ else if(a==='view'){document.body.dataset.v=id;if(id==='guest'&&S.orders.length){S.tab='orders';S.screen=''}render();scrollTo(0,id==='tg'?1e6:0);return}
  else if(a==='lang')S.lang=id;
- else if(a==='set'){document.body.dataset.v='guest';S.screen='';S.tab='more';render();up();return}
  else if(a==='go'){$('c'+id)?.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k==id));return}
  else if(a==='checkout'){S.screen='checkout';up()}
  else if(a==='back')S.screen='';
@@ -232,7 +228,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   if(ty!=='table'&&ph.length<12)S.err=t('errPhone');else if(ty==='delivery'&&S.co.addr.trim().length<3)S.err=t('errAddr');
   else{const s=sub(),u=S.co.use?Math.min(S.pts,Math.floor(s*.3)):0;S.pts-=u;if(ph.length>=12&&!S.phone)S.phone='+'+ph;
    const o={id:1000+S.orders.length+1,st:0,type:ty,table:S.table,items:Object.entries(S.cart),total:s+fee()-u,used:u,earn:Math.round(s*pct(s)/100),pay:S.co.pay,phone:ty!=='table'?'+'+ph:'',addr:ty==='delivery'?S.co.addr:'',note:S.co.note,date:now({day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
-   S.orders.unshift(o);msg(o,'new','🔔 Новый заказ #'+o.id+'\n'+o.items.map(([i,q])=>ITEMS[i].n+' × '+q).join('\n')+'\nИтого: '+f(o.total)+' сом · '+(o.pay==='qr'?'оплата по QR (демо)':'наличными')+'\n'+(ty==='table'?'Стол '+o.table:ty==='pickup'?'Самовывоз':'Доставка: '+o.addr)+(o.phone?'\nТел.: '+fp(o.phone):'')+(o.note?'\n«'+o.note+'»':''));
+   S.orders.unshift(o);msg(o,'new','🔔 Новый заказ #'+o.id+'\n'+o.items.map(([i,q])=>ITEMS[i].n+' × '+q).join('\n')+'\nИтого: '+f(o.total)+' сом · '+(o.pay==='qr'?'оплата по QR (образец)':'наличными')+'\n'+(ty==='table'?'Стол '+o.table:ty==='pickup'?'Самовывоз':'Доставка: '+o.addr)+(o.phone?'\nТел.: '+fp(o.phone):'')+(o.note?'\n«'+o.note+'»':''));
    S.cart={};S.co.use=false;S.co.note='';S.screen='';S.tab='orders';up();$('cafe').scrollTop=0}}
  else if(a==='adv'){const o=S.orders.find(o=>o.id==id);if(o&&o.st<5){o.st=o.st===3&&o.type!=='delivery'?5:o.st+1;if(o.st===5)S.pts+=o.earn;msg(o,'info','✅ Заказ #'+o.id+': '+stn(o,'ru').toLowerCase())}}
  else if(a==='rej'){const o=S.orders.find(o=>o.id==id);if(o&&!o.st){o.st=6;S.pts+=o.used||0;msg(o,'info','✖ Заказ #'+o.id+' отклонён')}}
@@ -241,7 +237,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  else if(a==='logout')S.phone='';
  else if(a==='pre')S.brand.name=id;
  else if(a==='col')S.brand.color=id;
- else if(a==='reset'){const b=S.brand,l=S.lang,tb=S.table;S=JSON.parse(JSON.stringify(D));S.brand=b;S.lang=l;S.table=tb;document.body.dataset.v='guest';toast('Демо сброшено');up()}
+ else if(a==='reset'){const b=S.brand,l=S.lang,tb=S.table;S=JSON.parse(JSON.stringify(D));S.brand=b;S.lang=l;S.table=tb;document.body.dataset.v='guest';toast('Сброшено');up()}
  render()});
 document.addEventListener('input',e=>{const el=e.target;
  if(el.id==='q'){S.q=el.value;$('list').innerHTML=list()}
