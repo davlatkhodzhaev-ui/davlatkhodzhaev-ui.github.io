@@ -1,12 +1,12 @@
 {
- "name": "Фенер",
- "short_name": "Фенер",
+ "name": "Ankara",
+ "short_name": "Ankara",
  "description": "Меню и заказ",
  "lang": "ru",
  "start_url": "../index.html?c=demo",
  "scope": "../index.html",
  "display": "standalone",
- "background_color": "#F0EFEA",
+ "background_color": "#555D67",
  "theme_color": "#F8F5EF",
  "icons": [
   {
@@ -22,13 +22,13 @@
    "purpose": "any"
   },
   {
-   "src": "../brand/fener/192-mask.png",
+   "src": "../brand/ankara/192-mask.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "maskable"
   },
   {
-   "src": "../brand/fener/512-mask.png",
+   "src": "../brand/ankara/512-mask.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

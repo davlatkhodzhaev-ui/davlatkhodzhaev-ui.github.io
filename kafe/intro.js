@@ -2,6 +2,8 @@
 //   bloom — Мараканд: «2 · Гул очилиши» with lettering «A · Классик», the variant the owner chose.
 //   trace — Фенер: each letter is drawn as an outline and then filled, then «ресто • кафе» and «Слияние традиций»
 //           are drawn and revealed (the same motion as the opening of the Фенер reel).
+//   drops — Ankara: «1 · Томчилар» from the Ankara logo animation: the flame rises, its red part fills, the drops fall in,
+//           «Ankara» is written, then «by» and the Kelechek badge.
 // Plays each time the guest opens the page, and every time they come back to it from another app or a locked screen.
 // A tap skips it. If the pictures are not loaded within 1.5 s it is skipped, so a slow phone never waits on a blank screen.
 (function(){
@@ -81,7 +83,31 @@
      logo.style.transform='scale('+(1+0.06*sio(pr(t,0.05,1.5)))+')'}}}};
  }
 
- var A=S.type==='trace'?trace():bloom();
+ // ---------- drops (Ankara) ----------
+ function drops(){
+  var data=null,imgs=[];
+  var bounce=function(x){var n=7.5625,d=2.75;return x<1/d?n*x*x:x<2/d?n*(x-=1.5/d)*x+.75:x<2.5/d?n*(x-=2.25/d)*x+.9375:n*(x-=2.625/d)*x+.984375};
+  var ready=fetch(DIR+'logo.json').then(function(r){return r.json()}).then(function(d){data=d;
+   imgs=d.p.map(function(p){var im=new Image();im.decoding='async';im.src=DIR+p[0]+'.webp';return im});return Promise.all(imgs.map(dec))});
+  return {ready:ready,END:3.9,HOLD:0.5,build:function(lock){
+   var BW=data.W,BH=data.H,box=document.createElement('div');box.className='lg';lock.appendChild(box);var E={},L=1000;
+   data.p.forEach(function(p,i){var im=imgs[i].cloneNode();im.alt='';im.draggable=false;
+    im.style.left=p[1]/BW*100+'%';im.style.top=p[2]/BH*100+'%';im.style.width=p[3]/BW*100+'%';
+    im.style.transformOrigin=((p[5]-p[1])/p[3]*100)+'% '+((p[6]-p[2])/p[4]*100)+'%';im.style.opacity=0;box.appendChild(im);E[p[0]]=im});
+   function set(n,dx,dy,r,s,o,clip){var e=E[n],k=L/BW;if(!e)return;e.style.transform='translate('+dx*k+'px,'+dy*k+'px) rotate('+r+'deg) scale('+s+')';e.style.opacity=o;e.style.clipPath=clip||'none'}
+   var DR=['drop1','drop2','drop3','drop4'],LT=['l1','l2','l3','l4','l5'],WS=[[1.0,0.6],[1.5,0.35],[1.75,0.35],[2.0,0.35],[2.25,0.45]];
+   return {layout:function(){var W=innerWidth,H=innerHeight,w=Math.min(W*0.86,H*0.34*BW/BH);L=w;box.style.width=w+'px';box.style.height=w*BH/BW+'px';lock.style.transform='translate(-50%,-50%)'},
+    frame:function(t){
+     var b=pr(t,0,0.75);set('body',0,40*(1-eo(b)),0,0.6+0.4*back(b,1.4),cl(b*3));
+     var r=eio(pr(t,0.35,0.7));set('red',0,0,0,1,cl(r*4),'inset(0 0 '+(1-r)*100+'% 0)');
+     DR.forEach(function(n,i){var a=pr(t,0.6+i*0.12,0.75);set(n,0,-260*(1-bounce(a)),0,1,cl(a*5))});
+     LT.forEach(function(n,i){var e=eio(pr(t,WS[i][0],WS[i][1]));set(n,0,0,0,1,e>0?1:0,'inset(-5% '+(1-e)*100+'% -5% -5%)')});
+     var d=pr(t,2.7,0.4);set('dots',0,0,0,Math.max(0,back(d,2.2)),cl(d*4));
+     var y=eo(pr(t,3.0,0.5));set('by',0,30*(1-y),0,1,y);
+     var g=pr(t,3.1,0.8);set('badge',0,0,-120*(1-eo(g)),0.5+0.5*back(g,1.5),cl(g*3))}}}};
+ }
+
+ var A=S.type==='trace'?trace():S.type==='drops'?drops():bloom();
  var on=null;
  function play(){
   if(on||!document.body)return;
