@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Официант</title>
 <meta name="robots" content="noindex">
+<script>
+// Home-screen icon and name for the cafe in ?c= (only cafes that have their own icon files)
+(function(){var c=(new URLSearchParams(location.search).get('c')||'').toLowerCase().replace(/[^a-z0-9-]/g,''),I={demo:'marakand'}[c];if(!I)return;var h=document.head,a=function(r,u,s){var l=document.createElement('link');l.rel=r;l.href=u;if(s)l.setAttribute('sizes',s);h.appendChild(l)};a('icon','../img/'+I+'-32.png','32x32');a('icon','../img/'+I+'-192.png','192x192');a('apple-touch-icon','../img/'+I+'-180.png');})();
+</script>
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
