@@ -10,11 +10,14 @@ const hm=t=>{const d=new Date(t*1000);return String(d.getHours()).padStart(2,'0'
 const hh=h=>String(h%24).padStart(2,'0')+':00';
 const fd=d=>String(d).slice(8,10)+'.'+String(d).slice(5,7);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const ic={menu:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 3v18M17 3c-2 2-3 5-3 8h3zm0 8v10"/>',cart:'<path d="M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0"/>',orders:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',more:'<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>',promo:'<path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7.4 7.4a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7.4-7.4a1 1 0 0 1-.3-.7z"/><circle cx="8.2" cy="8.2" r="1.3"/>',prof:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-3.7 3.7-5.5 7.5-5.5s6.9 1.8 7.5 5.5"/>',find:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>'};
+const ic={home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',menu:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 3v18M17 3c-2 2-3 5-3 8h3zm0 8v10"/>',cart:'<path d="M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0"/>',orders:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',more:'<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>',promo:'<path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7.4 7.4a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7.4-7.4a1 1 0 0 1-.3-.7z"/><circle cx="8.2" cy="8.2" r="1.3"/>',prof:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-3.7 3.7-5.5 7.5-5.5s6.9 1.8 7.5 5.5"/>',find:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
 const stars=n=>`<span class="sr" aria-label="${n} из 5">${[1,2,3,4,5].map(k=>STAR.replace('<svg','<svg class="'+(k<=n?'on':'')+'"')).join('')}</span>`;
 const setBrand=c=>document.documentElement.style.setProperty('--brand','#'+c.color);
+const who=o=>o.kind==='pickup'?'Самовывоз':o.kind==='delivery'?'Доставка':'Стол '+o.tbl;
+const ctc=o=>o.kind&&o.kind!=='hall'?`<p class="cti"><b>${esc(o.cname||'')}</b> · ${esc(o.cphone||'')}${o.addr?`<br>${esc(o.addr)}`:''}</p>`:'';
+const telb=o=>o.kind&&o.kind!=='hall'&&o.cphone?`<a class="btn c s sf" href="tel:${esc(o.cphone)}" style="text-decoration:none">Позвонить</a>`:'';
 const logo=c=>c.logo?`<img class="logo" src="${esc(c.logo)}" alt="">`:`<div class="logo">${esc((c.name||'?').trim().charAt(0).toUpperCase())}</div>`;
 const th=d=>d.ph?`<img src="${esc(d.ph)}" alt="">`:esc(d.e||'');
 const plb=n=>{n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?'баллов':k===1?'балл':k>=2&&k<=4?'балла':'баллов'};
