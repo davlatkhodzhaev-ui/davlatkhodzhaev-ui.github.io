@@ -4,13 +4,15 @@
 //           are drawn and revealed (the same motion as the opening of the Фенер reel).
 //   drops — Ankara: «1 · Томчилар» from the Ankara logo animation: the flame rises, its red part fills, the drops fall in,
 //           «Ankara» is written, then «by» and the Kelechek badge.
+//   plate — Zaman: the gold crescent draws itself in the dark, the flower turns into place, ZAMAN rises, the knot, lines and
+//           «вкус времени» appear, then warm light reveals the carved plate with the mountains and the yurt, and a gold shine passes over.
 // Plays each time the guest opens the page, and every time they come back to it from another app or a locked screen.
-// A tap skips it. If the pictures are not loaded within 1.5 s it is skipped, so a slow phone never waits on a blank screen.
+// A tap skips it. If the pictures are not loaded within 2.5 s it is skipped, so a slow phone never waits long on a blank screen.
 (function(){
  if(window.KAFE_NOINTRO)return;
  var B=window.KAFE_BRAND,S=B&&B.intro;
  if(!S)return;
- var DIR=B.root+S.dir,WAIT=1500,FADE=350;
+ var DIR=B.root+S.dir,WAIT=2500,FADE=350;
  var cl=function(x){return x<0?0:x>1?1:x},pr=function(t,a,d){return cl((t-a)/d)},eo=function(x){return 1-Math.pow(1-x,3)},
      eio=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},back=function(x,s){return 1+(s+1)*Math.pow(x-1,3)+s*Math.pow(x-1,2)},
      p1o=function(x){return 1-(1-x)*(1-x)},p1io=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2},sio=function(x){return -(Math.cos(Math.PI*x)-1)/2};
@@ -107,7 +109,44 @@
      var g=pr(t,3.1,0.8);set('badge',0,0,-120*(1-eo(g)),0.5+0.5*back(g,1.5),cl(g*3))}}}};
  }
 
- var A=S.type==='trace'?trace():S.type==='drops'?drops():bloom();
+ // ---------- plate (Zaman) ----------
+ function plate(){
+  var data=null,imgs=[],pimg=null;
+  var ready=fetch(DIR+'logo.json').then(function(r){return r.json()}).then(function(d){data=d;
+   pimg=new Image();pimg.decoding='async';pimg.src=DIR+'plate.webp';var mimg=new Image();mimg.src=DIR+'mask.webp';
+   imgs=d.p.map(function(p){var im=new Image();im.decoding='async';im.src=DIR+p[0]+'.webp';return im});return Promise.all(imgs.concat([pimg,mimg]).map(dec))});
+  return {ready:ready,END:5.7,HOLD:0.4,build:function(lock){
+   var W=data.W,box=document.createElement('div');box.className='lg';lock.appendChild(box);var E={},L=1000;
+   var pl=pimg.cloneNode();pl.alt='';pl.draggable=false;pl.style.left='0';pl.style.top='0';pl.style.width='100%';pl.style.height='100%';pl.style.opacity=0;box.appendChild(pl);
+   data.p.forEach(function(p,i){var im=imgs[i].cloneNode();im.alt='';im.draggable=false;
+    im.style.left=p[1]/W*100+'%';im.style.top=p[2]/W*100+'%';im.style.width=p[3]/W*100+'%';
+    im.style.transformOrigin=((p[5]-p[1])/p[3]*100)+'% '+((p[6]-p[2])/p[4]*100)+'%';im.style.opacity=0;box.appendChild(im);E[p[0]]=im});
+   E.cres.style.transformOrigin='50% 50%';
+   var sh=document.createElement('div'),mu='url('+DIR+'mask.webp) 0 0/100% 100%';
+   sh.style.cssText='position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;background:linear-gradient(105deg,transparent 40%,rgba(255,236,190,.75) 50%,transparent 60%) no-repeat;background-size:300% 100%';
+   sh.style.webkitMask=mu;sh.style.mask=mu;box.appendChild(sh);
+   function set(n,dx,dy,r,s,o,clip,glow){var e=E[n],k=L/W;if(!e)return;
+    e.style.transform='translate('+dx*k+'px,'+dy*k+'px) rotate('+r+'deg) scale('+s+')';e.style.opacity=o;e.style.clipPath=clip||'none';
+    e.style.filter=glow>0.01?'drop-shadow(0 0 '+(14*k*glow).toFixed(1)+'px rgba(255,186,90,'+(0.55*glow).toFixed(2)+'))':'none'}
+   return {layout:function(){var w=Math.min(innerWidth*0.94,innerHeight*0.62);L=w;box.style.width=w+'px';box.style.height=w+'px';lock.style.transform='translate(-50%,-50%)'},
+    frame:function(t){
+     var glow=1-eio(pr(t,3.3,1.2));
+     var c=eio(pr(t,0.2,1.3)),ang=c*270,m='conic-gradient(from 140deg at 50% 50%,#000 '+ang+'deg,transparent '+(ang+0.01)+'deg)';
+     E.cres.style.webkitMaskImage=m;E.cres.style.maskImage=m;set('cres',0,0,0,1,c>0?1:0,null,glow);
+     var f=eo(pr(t,0.9,1.2));set('flower',0,0,-120*(1-f),0.45+0.55*back(pr(t,0.9,1.2),1.2),cl(pr(t,0.9,0.4)),null,glow);
+     ['Z','A1','M','A2','N'].forEach(function(n,i){var a=pr(t,1.7+i*0.11,0.7);set(n,0,60*(1-eo(a)),0,1,cl(a*2.2),null,glow)});
+     var kn=back(pr(t,2.55,0.5),1.8);set('knot',0,0,0,Math.max(0,kn),cl(pr(t,2.55,0.15)),null,glow);
+     var l=eio(pr(t,2.7,0.6));set('lineL',0,0,0,1,l>0?1:0,'inset(-50% 0 -50% '+(1-l)*100+'%)',glow);set('lineR',0,0,0,1,l>0?1:0,'inset(-50% '+(1-l)*100+'% -50% 0)',glow);
+     var g=eo(pr(t,3.0,0.7));set('tag',0,0,0,1,g>0?1:0,'inset(-30% '+(1-g)*50+'% -30% '+(1-g)*50+'%)',glow);
+     var p=eio(pr(t,3.3,1.3)),R=-30+p*160,pm='radial-gradient(circle at 50% 42%,#000 '+R+'%,transparent '+(R+30)+'%)';
+     pl.style.webkitMaskImage=pm;pl.style.maskImage=pm;pl.style.opacity=p>0?1:0;
+     var s=pr(t,4.5,1.2);sh.style.backgroundPosition=(130-160*s)+'% 0';sh.style.opacity=s>0&&s<1?1:0}}}};
+ }
+
+ var A=S.type==='trace'?trace():S.type==='drops'?drops():S.type==='plate'?plate():bloom();
+ // test notes (temporary): if the pictures did not come in time, the guest page records it (see k_diag)
+ var t00=performance.now(),dg=function(e,i){try{window.KafeDiag&&KafeDiag(e,i)}catch(x){}};
+ A.ready.then(function(){dg('intro-ready',{type:S.type,ms:Math.round(performance.now()-t00)})},function(){dg('intro-fail',{type:S.type})});
  var on=null;
  function play(){
   if(on||!document.body)return;
@@ -122,7 +161,7 @@
    if(still){R.frame(A.END);timer=setTimeout(finish,1000);return}
    R.frame(0);t0=performance.now();
    var tick=function(now){var t=(now-t0)/1000;R.frame(Math.min(t,A.END));if(t>=A.END+A.HOLD){finish();return}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
-  var gave=false;timer=setTimeout(function(){if(!gave){gave=true;finish()}},WAIT);
+  var gave=false;timer=setTimeout(function(){if(!gave){gave=true;dg('intro-slow',{type:S.type,wait:WAIT});finish()}},WAIT);
   A.ready.then(function(){if(gave||done)return;gave=true;clearTimeout(timer);go()},function(){if(!gave){gave=true;finish()}});
  }
  window.KafeIntro={play:play};

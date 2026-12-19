@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Меню</title>
 <meta name="robots" content="noindex">
-<script src="brand.js?v=2" data-page="guest"></script>
+<script src="brand.js?v=3" data-page="guest"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Yeseva+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="k.css?v=8">
 </head>
 <body>
-<script src="intro.js?v=4"></script>
+<script src="intro.js?v=5"></script>
 <div class="stage"><div class="pan" id="app"></div></div>
 <script src="k.js?v=5"></script>
 <script>
@@ -57,6 +57,13 @@ function homeTab(){const k=kind(),ty=(id,nm,art,cls)=>`<button class="tyc k-${id
  return hdr()+bn()+`<h2 class="hh">${t('kT')}</h2><div class="ty"><div>${ty('pickup',t('kP'),ART.bag)}${ty('hall',t('kH'),ART[2])}</div>${ty('delivery',t('kD'),ART.sc,'tall')}</div>${cb()?`<h2 class="hh">${t('loyT')}</h2>`+loy():''}`}
 function hallScr(){const st=NFC.st,busy=NFC.busy&&st!=='slow',msg=!nfcOk()?t('hallS'):st==='wait'?t('nfcWait'):st==='slow'?t('nfcSlow'):st==='denied'?t('nfcDen'):st==='none'?t('nfcNone'):st==='err'?t('nfcOff'):t('nfcWait');
  return back(t('hallT'))+`<div class="box" style="text-align:center;padding:16px 16px 22px" id="hallb"><img src="img/k-table.jpg" alt="" width="720" height="480" style="display:block;width:100%;max-width:300px;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;margin:0 auto 14px"><p style="font-size:16px;line-height:1.5">${msg}</p>${NFC.err&&st!=='wait'?`<p style="font-size:14px;color:var(--mute);margin-top:6px" id="nfcode">${t('nfcCode')}: ${esc(NFC.err)}</p>`:''}${nfcOk()&&(st==='wait'||busy)?`<p class="nfw" id="nfw"><i></i>${t(busy?'nfcOn':'nfcWt')}</p>`:''}${nfcOk()&&st!=='wait'&&st!=='none'&&!busy?`<button class="btn c" style="margin-top:16px" data-a="nfc">${t('nfcBtn')}</button>`:''}</div>`}
+// ---------- test notes (temporary, while the sample is tried on real phones) ----------
+// Each note: what happened (opened, NFC reading started or why not, what a sticker held, a picture that did not load), with the
+// phone's browser line. No names, phone numbers or orders. Read in the database: select * from kafe_diag order by id desc.
+const DG={n:0};
+window.KafeDiag=function(ev,info){if(DG.n++>=40)return;
+ rpc('k_diag',{p_slug:slug,p_ev:ev,p_info:Object.assign({ua:navigator.userAgent.slice(0,200),app:matchMedia('(display-mode: standalone)').matches,nfc:'NDEFReader' in window,vis:document.visibilityState,at:location.pathname+location.search},info||{})}).catch(()=>{})};
+addEventListener('error',e=>{const x=e.target;if(x&&x.tagName==='IMG')KafeDiag('img-fail',{src:String(x.currentSrc||x.src).slice(0,160)})},true);
 // ---------- NFC: the page reads the table sticker itself (Chrome on Android, also as an installed app) ----------
 // While reading is on, Chrome takes the sticker, so the phone does not open the browser; the table opens right here.
 const NFC={on:false,st:'',go:false,busy:0,err:''},nfcOk=()=>'NDEFReader' in window,NFP=['','http://www.','https://www.','http://','https://'];
@@ -66,7 +73,7 @@ function nfcUrl(r){try{const b=new Uint8Array(r.data.buffer,r.data.byteOffset,r.
 function nfcRecs(rs){let o=[];for(const r of rs||[]){if(r.recordType==='smart-poster'){try{o=o.concat(nfcRecs(r.toRecords()))}catch(e){}}else{const s=nfcUrl(r);if(s)o.push(s)}}return o}
 function nfcU(s){try{return new URL(s)}catch(e){}if(/^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(s))try{return new URL('https://'+s)}catch(e){}return null}
 function nfcNoIntro(){try{sessionStorage.setItem('kafe-intro-skip','1')}catch(e){}}
-function nfcGo(list){if(NFC.go)return;
+function nfcGo(list,raw){KafeDiag('nfc-read',{recs:raw||[],urls:list.slice(0,3).map(x=>x.slice(0,140))});if(NFC.go)return;
  for(const s of list){const u=nfcU(s);if(!u)continue;
   if(u.hostname.toLowerCase()!==location.hostname||!/^\/kafe(\/(index\.html)?)?$/i.test(u.pathname))continue;
   const c=(u.searchParams.get('c')||slug).toLowerCase().replace(/[^a-z0-9-]/g,''),n=parseInt(u.searchParams.get('t'),10)||0;
@@ -79,9 +86,10 @@ function nfcGo(list){if(NFC.go)return;
 // every press answers on screen: «Включаю чтение…», then «Жду стикер…» or the reason with its error code
 async function nfcStart(user){if(!nfcOk()||NFC.on||NFC.busy)return;
  NFC.busy=1;NFC.err='';if(user&&U.sc==='hall')render();
- const slow=setTimeout(()=>{if(NFC.busy&&!NFC.on){NFC.st='slow';NFC.busy=0;if(U.sc==='hall')render()}},7000);
- try{const r=new NDEFReader();r.onreading=e=>nfcGo(nfcRecs(e.message.records));r.onreadingerror=()=>toast(t('nfcErr'),4000,1);await r.scan();NFC.on=true;NFC.st='wait'}
+ const slow=setTimeout(()=>{if(NFC.busy&&!NFC.on){NFC.st='slow';KafeDiag('nfc-slow');NFC.busy=0;if(U.sc==='hall')render()}},7000);
+ try{const r=new NDEFReader();r.onreading=e=>nfcGo(nfcRecs(e.message.records),[...e.message.records].map(x=>x.recordType+(x.mediaType?':'+x.mediaType:'')));r.onreadingerror=()=>{KafeDiag('nfc-readerror');toast(t('nfcErr'),4000,1)};await r.scan();NFC.on=true;NFC.st='wait';KafeDiag('nfc-on',{user:!!user})}
  catch(e){const n=(e&&e.name)||'Error';NFC.err=n+(e&&e.message?' — '+String(e.message).slice(0,80):'');NFC.st=n==='NotAllowedError'?'denied':n==='NotSupportedError'?'none':'err';
+  KafeDiag('nfc-fail',{user:!!user,err:NFC.err});
   if(user)toast((NFC.st==='denied'?t('nfcDen'):NFC.st==='none'?t('nfcNone'):t('nfcOff'))+' ('+n+')',6000,1)}
  clearTimeout(slow);NFC.busy=0;
  if(U.sc==='hall')render()}
@@ -190,7 +198,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='tab'){U.tab=id;U.sc='';U.q='';save();render();scrollTo(0,0);if(id==='orders')poll();if(id==='prof'&&P.mt)loadMe().then(()=>{if(U.tab==='prof'&&!U.sc&&!typing())render()});return}
  else if(a==='lang')P.lang=id;
  else if(a==='nfc'){nfcStart(true);return}
- else if(a==='kind'){if(id==='hall'){U.sc='hall';render();scrollTo(0,0);nfcStart(true);return}P.kind=id;P.ref='';save();U.tab='menu';U.sc='';render();scrollTo(0,0);return}
+ else if(a==='kind'){if(id==='hall'){U.sc='hall';render();scrollTo(0,0);KafeDiag('hall');nfcStart(true);return}P.kind=id;P.ref='';save();U.tab='menu';U.sc='';render();scrollTo(0,0);return}
  else if(a==='cat'){U.cat=+b.dataset.i;document.querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('on',i===U.cat));const h=$('c'+id);if(h)h.scrollIntoView({behavior:'smooth',block:'start'});return}
  else if(a==='send'){send();return}
  else if(a==='call'){b.disabled=true;try{await rpc('g_call',{p_slug:slug,p_table:tbl});toast(t('called'),4000)}catch(err){toast(t(err.code==='bad_table'?'errTable':'errNet'),4000)}b.disabled=false;return}
@@ -231,7 +239,7 @@ document.addEventListener('input',e=>{const el=e.target;
  else if(el.dataset.k){P[el.dataset.k]=el.value;save()}
 
  else if(el.dataset.m){U.fm[el.dataset.m]=el.value;U.err='';const p=document.querySelector('.err');if(p)p.remove()}});
-if(nfcOk()&&navigator.permissions)navigator.permissions.query({name:'nfc'}).then(p=>{if(p.state==='granted')nfcStart(false)}).catch(()=>{});
+if(nfcOk()&&navigator.permissions)navigator.permissions.query({name:'nfc'}).then(p=>{KafeDiag('open',{perm:p.state});if(p.state==='granted')nfcStart(false)}).catch(e=>KafeDiag('open',{perm:'?'+(e&&e.name)}));else KafeDiag('open',{perm:'-'});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadMenu(false);poll();if(P.mt)loadMe()}});
 setInterval(()=>{if(!document.hidden&&M)loadMenu(false)},60000);
 render();loadMenu(true).then(()=>loadMe()).then(()=>{if(ME&&M&&!typing())render()}).then(poll);
