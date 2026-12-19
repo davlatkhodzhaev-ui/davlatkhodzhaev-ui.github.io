@@ -1,0 +1,37 @@
+{
+ "name": "Мараканд",
+ "short_name": "Мараканд",
+ "description": "Меню и заказ",
+ "lang": "ru",
+ "start_url": "../index.html?c=demo",
+ "scope": "../index.html",
+ "display": "standalone",
+ "background_color": "#FCF3E6",
+ "theme_color": "#F8F5EF",
+ "icons": [
+  {
+   "src": "../img/marakand-splash-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../img/marakand-splash-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../img/marakand-192-mask.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "../img/marakand-512-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
