@@ -156,3 +156,8 @@ img.logo{border-radius:26%}.hd.big .logo{width:76px;height:76px}
 .bnc.pic{padding:0;overflow:hidden;align-items:stretch;min-height:140px}.bnc.pic>span{padding:16px 0 16px 20px;align-self:center;flex:1}
 .bnc.pic img{flex:none;width:46%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
 @media(max-width:380px){.hd.big .logo{width:64px;height:64px}}
+.tyc{background-size:cover;background-position:right bottom;background-color:#EAD9BF;min-height:120px;color:#3D2A22}
+.tyc.k-pickup{background-image:url(img/k-pickup.jpg)}.tyc.k-hall{background-image:url(img/k-table.jpg)}.tyc.k-delivery{background-image:url(img/k-delivery.jpg)}
+.tyc .go{box-shadow:0 2px 6px -2px #0004}.tyc.on{box-shadow:inset 0 0 0 3px var(--brand)}
+.loy{background:#EAD9BF url(img/k-gifts.jpg) right center/cover;color:#3D2A22;min-height:150px}.loy>span{max-width:60%}
+.bnc.pic{background:linear-gradient(135deg,#FBF3E6,#EBD9BC);color:#3D2A22}
