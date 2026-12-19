@@ -152,3 +152,7 @@ body{background:#E6E0D5}.box{border-radius:22px}.card{border-radius:22px}.ttl{fo
 .tyc svg{position:absolute;right:-4px;bottom:-6px;width:84px;height:84px}.tyc.tall svg{width:132px;height:132px;right:-12px;bottom:0}.tyc.on{box-shadow:inset 0 0 0 3px var(--brand)}
 .tbr .chg{margin-left:auto;flex:none;min-height:44px;padding:0 14px;border-radius:14px;background:var(--soft);color:var(--deep);font-weight:700}
 #ctb .fld:first-of-type{margin-top:10px}.cti{margin:6px 0 4px;line-height:1.45;color:var(--ink)}
+img.logo{border-radius:26%}.hd.big .logo{width:76px;height:76px}
+.bnc.pic{padding:0;overflow:hidden;align-items:stretch;min-height:140px}.bnc.pic>span{padding:16px 0 16px 20px;align-self:center;flex:1}
+.bnc.pic img{flex:none;width:46%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+@media(max-width:380px){.hd.big .logo{width:64px;height:64px}}
