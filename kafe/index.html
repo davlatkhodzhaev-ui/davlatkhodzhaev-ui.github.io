@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="k.css?v=8">
 </head>
 <body>
+<script src="intro.js?v=1"></script>
 <div class="stage"><div class="pan" id="app"></div></div>
 <script src="k.js?v=5"></script>
 <script>
@@ -64,15 +65,17 @@ function hallScr(){const st=NFC.st,msg=!nfcOk()?t('hallS'):st==='wait'?t('nfcWai
 const NFC={on:false,st:'',go:false},nfcOk=()=>'NDEFReader' in window,NFP=['','http://www.','https://www.','http://','https://'];
 function nfcUrl(r){try{const b=new Uint8Array(r.data.buffer,r.data.byteOffset,r.data.byteLength);let s=new TextDecoder(r.recordType==='text'&&r.encoding?r.encoding:'utf-8').decode(b);
  if((r.recordType==='url'||r.recordType==='absolute-url')&&b.length&&b[0]>0&&b[0]<NFP.length&&!/^[a-z][a-z0-9+.-]*:/i.test(s))s=NFP[b[0]]+new TextDecoder().decode(b.subarray(1));return s.trim()}catch(e){return ''}}
+// moving to a table read from a sticker is not a new visit: the opening animation is not shown again
+function nfcNoIntro(){try{sessionStorage.setItem('kafe-intro-skip','1')}catch(e){}}
 function nfcGo(list){if(NFC.go)return;
  for(const s of list){let u;try{u=new URL(s)}catch(e){continue}
   if(u.origin!==location.origin||!/^\/kafe\/(index\.html)?$/.test(u.pathname))continue;
   const c=(u.searchParams.get('c')||slug).toLowerCase().replace(/[^a-z0-9-]/g,''),n=parseInt(u.searchParams.get('t'),10)||0;
   if(!n){toast(t('nfcNoT'),5000,1);return}
-  if(c!==slug){NFC.go=true;location.href='index.html?c='+encodeURIComponent(c)+'&t='+n;return}
+  if(c!==slug){NFC.go=true;nfcNoIntro();location.href='index.html?c='+encodeURIComponent(c)+'&t='+n;return}
   if(n===tbl){toast(t('nfcSame').replace('{n}',n),3000);return}
   if(M&&n>M.cafe.tables){toast(t('nfcBad'),5000,1);return}
-  NFC.go=true;location.replace('?c='+encodeURIComponent(slug)+'&t='+n);return}
+  NFC.go=true;nfcNoIntro();location.replace('?c='+encodeURIComponent(slug)+'&t='+n);return}
  toast(t('nfcOther')+(list[0]?': '+list[0].slice(0,70):''),6000,1)}
 async function nfcStart(user){if(!nfcOk()||NFC.on)return;
  try{const r=new NDEFReader();r.onreading=e=>nfcGo(e.message.records.map(nfcUrl).filter(Boolean));r.onreadingerror=()=>toast(t('nfcErr'),4000,1);await r.scan();NFC.on=true;NFC.st='wait'}
