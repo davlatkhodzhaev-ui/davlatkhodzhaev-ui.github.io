@@ -1,13 +1,13 @@
 // Opening animation of the cafe's logo on the guest page (only cafes that have one).
 // It is the animation the owner chose for Мараканд: «2 · Гул очилиши» with lettering «A · Классик».
-// Plays each time the guest opens the page, and again when they come back after being away for 5 minutes or more.
+// Plays each time the guest opens the page, and every time they come back to it from another app or a locked screen.
 // A tap skips it. If the pictures are not loaded within 1.5 s it is skipped, so a slow phone never waits on a blank screen.
 (function(){
  if(window.KAFE_NOINTRO)return;
  var slug=(new URLSearchParams(location.search).get('c')||'demo').toLowerCase().replace(/[^a-z0-9-]/g,'');
  var S={demo:{dir:'intro/marakand/',word:'MARAKAND',color:'#B85442',bg:'#FCF3E6'}}[slug];
  if(!S)return;
- var AWAY=5*60*1000, WAIT=1500, END=2.3, HOLD=0.5, FADE=350;
+ var WAIT=1500, END=2.3, HOLD=0.5, FADE=350;
  // the logo is built from 8 pieces; numbers are in logo units (the whole logo is 1000 × 955)
  var BW=1000,BH=955,C=[500,477];
  var P=[[1,"leaf",510.88,0.71,486,466,769.9,211.7],[2,"leaf",0.71,1.43,485,466,228,212.6],[3,"almond",435.25,56.72,126,241,498.3,177.6],[4,"almond",684.98,418.48,258,120,813.1,478.1],[5,"almond",60.65,424.19,250,118,184.4,483],[6,"leaf",2.5,487.33,484,467,227.9,741.7],[7,"leaf",510.88,487.33,488,467,770.2,740],[8,"almond",436.32,655.73,125,242,498.8,775.9]];
@@ -69,5 +69,5 @@
  var skip=false;try{skip=sessionStorage.getItem('kafe-intro-skip')==='1';sessionStorage.removeItem('kafe-intro-skip')}catch(e){}
  if(!skip){if(document.body)play();else document.addEventListener('DOMContentLoaded',play)}
  var hid=0;
- document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now();return}if(hid&&Date.now()-hid>=AWAY)play();hid=0});
+ document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now();return}if(hid)play();hid=0});
 })();
