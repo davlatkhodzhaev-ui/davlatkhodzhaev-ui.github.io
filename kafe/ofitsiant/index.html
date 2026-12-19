@@ -16,6 +16,10 @@
 <script>
 // Waiter page: new orders to accept, calls, dishes ready to carry, tables.
 const SN=['Новый','Готовится','Готов','На столе'];
+const PAYS=[['cash','Наличные'],['qr','QR'],['card','Карта']];
+const me=X=>{try{return localStorage.getItem('kafe-who:'+X.slug)||''}catch(e){return X.ui.me||''}};
+// how the bill was paid: the waiter picks one before the table is freed or the order is handed over
+const payseg=X=>`<p class="mu" style="padding:14px 12px 6px">Как оплатили?</p><div class="seg" style="margin:0 12px">${PAYS.map(([k,n])=>`<button class="${X.ui.pay===k?'on':''}" data-a="pay" data-id="${k}">${n}</button>`).join('')}</div>`;
 const lines=o=>o.items.map(x=>`<div class="ln" style="color:var(--ink)"><span>${esc(x.n)} × ${x.q}</span><span>${f(x.p*x.q)}</span></div>`).join('');
 const note=o=>o.note?`<div class="knote">«${esc(o.note)}»</div>`:'';
 const pay=o=>o.total-(o.used||0);
@@ -25,40 +29,49 @@ function tableView(X){const n=X.ui.tbl,os=X.s.orders.filter(o=>o.tbl===n),open=o
  ${os.length?os.map(o=>`<div class="box"><div class="ln b" style="padding-top:0"><span>№ ${o.no} · ${hm(o.at)}</span><span class="tag ${o.status>=2?'g':o.status?'y':''}">${SN[o.status]}</span></div>${lines(o)}${note(o)}
  ${sum(o)}
  ${o.status===0?`<div class="btns"><button class="btn c s" data-a="accept" data-id="${o.id}">Принять</button><button class="btn c s gy" data-a="reject" data-id="${o.id}">Отклонить</button></div>`:o.status<3?`<div class="btns"><button class="btn c s ${o.status===2?'gn':'gy'}" data-a="served" data-id="${o.id}">Отнёс</button></div>`:''}</div>`).join(''):`<div class="box"><p class="mu">На этом столе нет заказов.</p></div>`}
- <div style="padding:14px 12px 0"><button class="btn c gy" data-a="free" data-id="${n}" ${open||!os.length?'disabled':''}>Стол свободен</button><p class="note" style="padding-top:10px">${open?'Сначала отнесите все заказы этого стола':'Нажмите, когда гости ушли'}</p></div>`}
+ ${!open&&os.length?payseg(X):''}<div style="padding:14px 12px 0"><button class="btn c gy" data-a="free" data-id="${n}" ${open||!os.length||!X.ui.pay?'disabled':''}>Стол свободен</button><p class="note" style="padding-top:10px">${open?'Сначала отнесите все заказы этого стола':!os.length?'Нажмите, когда гости ушли':X.ui.pay?'Нажмите, когда гости заплатили и ушли':'Сначала отметьте, как гости оплатили'}</p></div>`}
 function orderView(X,o){return `<div class="hd"><button class="back" data-a="tback" aria-label="Назад">←</button><h1 style="flex:1">${who(o)} · № ${o.no}</h1><span class="tag ${o.status>=2?'g':o.status?'y':''}">${SN[o.status]}</span></div>
  <div class="box">${ctc(o)}<p class="mu">Заказ в ${hm(o.at)}</p>${lines(o)}${note(o)}${sum(o)}
- <div class="btns">${o.status===0?`<button class="btn c s" data-a="accept" data-id="${o.id}">Принять</button><button class="btn c s gy" data-a="reject" data-id="${o.id}">Отклонить</button>`:`<button class="btn c s ${o.status===2?'gn':'gy'}" data-a="served" data-id="${o.id}">${o.kind==='pickup'?'Выдал':'Отправил'}</button>`}${telb(o)}</div></div>
- <p class="note">${o.status===0?'Сначала примите заказ':o.kind==='pickup'?'Нажмите «Выдал», когда гость забрал заказ':'Нажмите «Отправил», когда курьер уехал с заказом'}</p>`}
+ ${o.status===0?`<div class="btns"><button class="btn c s" data-a="accept" data-id="${o.id}">Принять</button><button class="btn c s gy" data-a="reject" data-id="${o.id}">Отклонить</button>${telb(o)}</div>`:telb(o)?`<div class="btns">${telb(o)}</div>`:''}</div>
+ ${o.status===0?'':payseg(X)+`<div style="padding:14px 12px 0"><button class="btn c ${o.status===2?'gn':'gy'}" data-a="served" data-id="${o.id}" ${X.ui.pay?'':'disabled'}>${o.kind==='pickup'?'Выдал':'Отправил'}</button></div>`}
+ <p class="note">${o.status===0?'Сначала примите заказ':!X.ui.pay?'Сначала отметьте, как оплатили':o.kind==='pickup'?'Нажмите «Выдал», когда гость забрал заказ':'Нажмите «Отправил», когда курьер уехал с заказом'}</p>`}
 function view(X){const s=X.s;
  if(X.ui.ord){const o=s.orders.find(o=>o.id===X.ui.ord&&o.kind&&o.kind!=='hall');if(o)return orderView(X,o);X.ui.ord=0}
  if(X.ui.tbl)return tableView(X);
  const need=[];
  s.calls.forEach(c=>need.push([c.at,`<div class="box new"><div class="ln b" style="padding:0"><span>Стол ${c.tbl} зовёт официанта</span><span class="mu">${X.min(c.at)} мин</span></div><div class="btns"><button class="btn c s" data-a="call" data-id="${c.id}">Иду</button></div></div>`]));
  s.orders.filter(o=>o.status===0).forEach(o=>need.push([o.at,`<div class="box new"><div class="ln b" style="padding-top:0"><span>${who(o)} · новый заказ № ${o.no}</span><span class="mu">${X.min(o.at)} мин</span></div>${ctc(o)}${lines(o)}${note(o)}${sum(o)}<div class="btns"><button class="btn c s" data-a="accept" data-id="${o.id}">Принять</button><button class="btn c s gy" data-a="reject" data-id="${o.id}">Отклонить</button></div></div>`]));
- s.orders.filter(o=>o.status===2).forEach(o=>need.push([o.rdy||o.at,`<div class="box new"><div class="ln b" style="padding-top:0"><span>${who(o)} · № ${o.no} готов</span><span class="tag g">${o.kind==='pickup'?'Выдать':o.kind==='delivery'?'Отправить':'Нести'}</span></div>${ctc(o)}<p class="mu">${o.items.map(x=>esc(x.n)+' × '+x.q).join(', ')}</p>${o.kind&&o.kind!=='hall'?sum(o):''}<div class="btns"><button class="btn c s gn" data-a="served" data-id="${o.id}">${o.kind==='pickup'?'Выдал':o.kind==='delivery'?'Отправил':'Отнёс'}</button>${telb(o)}</div></div>`]));
+ s.orders.filter(o=>o.status===2).forEach(o=>need.push([o.rdy||o.at,`<div class="box new"><div class="ln b" style="padding-top:0"><span>${who(o)} · № ${o.no} готов</span><span class="tag g">${o.kind==='pickup'?'Выдать':o.kind==='delivery'?'Отправить':'Нести'}</span></div>${ctc(o)}<p class="mu">${o.items.map(x=>esc(x.n)+' × '+x.q).join(', ')}</p>${o.kind&&o.kind!=='hall'?sum(o):''}<div class="btns">${o.kind&&o.kind!=='hall'?`<button class="btn c s gn" data-a="ord" data-id="${o.id}">${o.kind==='pickup'?'Выдать':'Отправить'}</button>`:`<button class="btn c s gn" data-a="served" data-id="${o.id}">Отнёс</button>`}${telb(o)}</div></div>`]));
  s.bookings.filter(b=>b.status===0).forEach(b=>need.push([b.at,`<div class="box new"><div class="ln b" style="padding:0"><span>Бронь кабины</span><span class="mu">${hm(b.at)}</span></div><p style="margin-top:6px">${fd(b.day)}, ${esc(b.tm)} · ${b.guests} чел.<br>${esc(b.name)} · ${esc(b.phone)}</p><div class="btns"><a class="btn c s sf" href="tel:${esc(b.phone)}" style="text-decoration:none">Позвонить</a><button class="btn c s" data-a="book" data-id="${b.id}">Перезвонил</button></div></div>`]));
  need.sort((a,b)=>a[0]-b[0]);
  const cook=s.orders.filter(o=>o.status===1),ext=s.orders.filter(o=>o.kind&&o.kind!=='hall');
  let cells='';
  for(let n=1;n<=s.cafe.tables;n++){const os=s.orders.filter(o=>o.tbl===n),al=s.calls.some(c=>c.tbl===n)||os.some(o=>o.status===0||o.status===2),all=os.reduce((a,o)=>a+pay(o),0);
   cells+=os.length?`<button class="tbl busy ${al?'al':''}" data-a="tbl" data-id="${n}" aria-label="Стол ${n}"><b>${n}</b><span>${f(all)} сом</span></button>`:`<button class="tbl ${al?'al':''}" disabled><b>${n}</b><span>Свободен</span></button>`}
- return `<div class="ttl" style="font-size:20px">Нужно действие<span class="tag ${need.length?'':'g'}">${need.length||'нет'}</span></div>
+ const nm=me(X),ask=!nm||X.ui.whoed;
+ return `${ask?`<div class="box" id="whob"><b>Как вас зовут?</b><p class="mu">Владелец увидит, кто сколько заказов принял.</p><label class="fld"><span>Имя</span><input id="wn" maxlength="30" autocomplete="off" value="${esc(X.ui.wn!=null?X.ui.wn:nm)}"></label><button class="btn c s" style="margin-top:10px" data-a="whosave">Сохранить</button></div>`:''}<div class="ttl" style="font-size:20px">Нужно действие<span class="tag ${need.length?'':'g'}">${need.length||'нет'}</span></div>
  ${need.length?need.map(x=>x[1]).join(''):`<div class="box"><p class="mu">Пока тихо. Новые заказы и вызовы появятся здесь сами.</p></div>`}
  ${cook.length?`<h2 style="font-size:16px">На кухне<i>${cook.length}</i></h2><div class="box" style="padding:8px 16px">${cook.map(o=>`<div class="ln" style="color:var(--ink)"><span>${who(o)} · № ${o.no}</span><span class="${X.min(o.acc)>=20?'late':'mu'}">${X.min(o.acc)} мин</span></div>`).join('')}</div>`:''}
  <h2 style="font-size:16px">Столы</h2><div class="tbls">${cells}</div>
- <h2 style="font-size:16px">Самовывоз и доставка${ext.length?`<i>${ext.length}</i>`:''}</h2>${ext.length?`<div class="tbls">${ext.map(o=>`<button class="tbl busy ${o.status!==1?'al':''}" style="padding-left:11px;padding-right:9px" data-a="ord" data-id="${o.id}" aria-label="${who(o)} № ${o.no}"><b>№ ${o.no}</b><span>${who(o)}</span><span>${f(pay(o))} сом</span></button>`).join('')}</div>`:`<div class="box"><p class="mu">Заказов на самовывоз и доставку сейчас нет.</p></div>`}`}
+ <h2 style="font-size:16px">Самовывоз и доставка${ext.length?`<i>${ext.length}</i>`:''}</h2>${ext.length?`<div class="tbls">${ext.map(o=>`<button class="tbl busy ${o.status!==1?'al':''}" style="padding-left:11px;padding-right:9px" data-a="ord" data-id="${o.id}" aria-label="${who(o)} № ${o.no}"><b>№ ${o.no}</b><span>${who(o)}</span><span>${f(pay(o))} сом</span></button>`).join('')}</div>`:`<div class="box"><p class="mu">Заказов на самовывоз и доставку сейчас нет.</p></div>`}
+ ${ask?'':`<div class="ln" style="padding:16px 12px 0;color:var(--ink)" id="whol"><span>Смена: <b>${esc(nm)}</b></span><button class="tag x" data-a="whoed">Изменить</button></div>`}`}
 staff({page:'waiter',roles:['waiter','owner'],title:'Официант',
  attn:s=>[...s.calls.map(c=>'c'+c.id),...s.orders.filter(o=>o.status===0).map(o=>'n'+o.id),...s.orders.filter(o=>o.status===2).map(o=>'r'+o.id),...s.bookings.filter(b=>b.status===0).map(b=>'b'+b.id)],
  render:view,
+ input(el,X){if(el.id==='wn')X.ui.wn=el.value},
  act(a,id,X){const q={p_slug:X.slug,p_key:X.key};
-  if(a==='tbl'){X.ui.tbl=+id;scrollTo(0,0);return}
-  if(a==='ord'){X.ui.ord=+id;scrollTo(0,0);return}
-  if(a==='tback'){X.ui.tbl=0;X.ui.ord=0;return}
-  if(a==='accept'||a==='reject'||a==='served')return rpc('s_order',{...q,p_id:+id,p_act:a});
+  if(a==='tbl'){X.ui.tbl=+id;X.ui.pay='';scrollTo(0,0);return}
+  if(a==='ord'){X.ui.ord=+id;X.ui.pay='';scrollTo(0,0);return}
+  if(a==='tback'){X.ui.tbl=0;X.ui.ord=0;X.ui.pay='';return}
+  if(a==='pay'){X.ui.pay=id;return}
+  if(a==='whoed'){X.ui.whoed=1;X.ui.wn=null;scrollTo(0,0);return}
+  if(a==='whosave'){const v=String(X.ui.wn!=null?X.ui.wn:me(X)).replace(/\s+/g,' ').trim().slice(0,30);if(v.length<2){X.toastMsg('Напишите имя');return}try{localStorage.setItem('kafe-who:'+X.slug,v)}catch(e){}X.ui.me=v;X.ui.whoed=0;X.ui.wn=null;X.toastMsg('Смена: '+v);return}
+  if(a==='accept')return rpc('s_order',{...q,p_id:+id,p_act:a,p_who:me(X)||null});
+  if(a==='reject')return rpc('s_order',{...q,p_id:+id,p_act:a});
+  if(a==='served'){const o=X.s.orders.find(o=>o.id===+id),nh=!!(o&&o.kind&&o.kind!=='hall');if(nh&&!X.ui.pay){X.toastMsg('Отметьте, как оплатили');return}return rpc('s_order',{...q,p_id:+id,p_act:a,...(nh?{p_pay:X.ui.pay}:{})}).then(()=>{if(nh)X.ui.pay=''})}
   if(a==='call')return rpc('s_call',{...q,p_id:+id});
   if(a==='book')return rpc('s_book',{...q,p_id:+id});
-  if(a==='free')return rpc('s_free',{...q,p_table:+id}).then(()=>{X.ui.tbl=0})}});
+  if(a==='free'){if(!X.ui.pay){X.toastMsg('Отметьте, как оплатили');return}return rpc('s_free',{...q,p_table:+id,p_pay:X.ui.pay}).then(()=>{X.ui.tbl=0;X.ui.pay=''})}}});
 </script>
 </body>
 </html>
