@@ -17,6 +17,7 @@ const stars=n=>`<span class="sr" aria-label="${n} из 5">${[1,2,3,4,5].map(k=>S
 const setBrand=c=>document.documentElement.style.setProperty('--brand','#'+c.color);
 const logo=c=>c.logo?`<img class="logo" src="${esc(c.logo)}" alt="">`:`<div class="logo">${esc((c.name||'?').trim().charAt(0).toUpperCase())}</div>`;
 const th=d=>d.ph?`<img src="${esc(d.ph)}" alt="">`:esc(d.e||'');
+const plb=n=>{n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?'баллов':k===1?'балл':k>=2&&k<=4?'балла':'баллов'};
 const tgl=t=>(t.includes('s')?' · острое':'')+(t.includes('v')?' · без мяса':'');
 
 async function rpc(fn,args){
@@ -86,7 +87,7 @@ function staff(cfg){
     let p;try{p=cfg.act(a,id,X,el)}catch(err){p=null}
     if(p&&p.then){
       X.busy=true;el.disabled=true;
-      try{await p}catch(err){X.toastMsg({net:'Нет связи. Попробуйте ещё раз',busy:'На столе есть невыданные заказы',forbidden:'Нет доступа',bad_price:'Проверьте цену',bad_title:'Напишите заголовок: от 2 до 60 букв',bad_body:'Описание слишком длинное',too_many:'Уже 10 акций. Удалите лишнюю',bad_promo:'Акция уже удалена, обновляю'}[err.code]||(err.code==='bad_state'?'Уже изменено, обновляю':'Не получилось. Попробуйте ещё раз'))}
+      try{await p}catch(err){X.toastMsg({net:'Нет связи. Попробуйте ещё раз',busy:'На столе есть невыданные заказы',forbidden:'Нет доступа',bad_price:'Проверьте цену',bad_title:'Напишите заголовок: от 2 до 60 букв',bad_body:'Описание слишком длинное',too_many:'Уже 10 акций. Удалите лишнюю',bad_promo:'Акция уже удалена, обновляю',bad_hours:'Проверьте часы',bad_cb:'Процент: от 0 до 30',no_member:'Гость с таким номером не найден'}[err.code]||(err.code==='bad_state'?'Уже изменено, обновляю':'Не получилось. Попробуйте ещё раз'))}
       X.busy=false;await tick(true);
     }else draw(true);
   });
