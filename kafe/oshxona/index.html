@@ -8,11 +8,11 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../k.css?v=2">
+<link rel="stylesheet" href="../k.css?v=3">
 </head>
 <body>
 <div class="stage"><div class="pan" id="app"></div></div>
-<script src="../k.js?v=2"></script>
+<script src="../k.js?v=3"></script>
 <script>
 // Kitchen page: the queue of accepted orders and the stop list.
 function view(X){const s=X.s,tab=X.ui.tab||'q',n=s.dishes.filter(d=>d.stop).length,qu=s.orders.filter(o=>o.status===1).sort((a,b)=>(a.acc||a.at)-(b.acc||b.at));
