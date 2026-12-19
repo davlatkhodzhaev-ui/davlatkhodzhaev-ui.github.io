@@ -9,6 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../k.css?v=7">
+<style>
+/* owner dashboard */
+.dl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:6px;min-height:26px}.dl span:not(.tag){color:var(--mut)}.tag.r{background:#FDE3E3;color:#8A1C1C}
+.ch{display:flex;align-items:stretch;height:128px;border-bottom:1px solid var(--line);cursor:pointer;touch-action:pan-y;outline-offset:4px;-webkit-tap-highlight-color:transparent}
+.chc{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;padding:0 1px}.chc i{display:block;width:100%;max-width:30px;background:var(--brand);border-radius:4px 4px 0 0}.chc.on i{background:var(--ink)}
+.chx{display:flex;margin-top:4px;height:20px}.chx span{flex:1;min-width:0;display:flex;justify-content:center;white-space:nowrap;color:var(--mut)}.chx span.on{color:var(--ink);font-weight:700}
+.chr{margin-top:8px;font-weight:700;min-height:20px}
+.sh{font-style:normal;font-weight:500;color:var(--mut);margin-left:8px}.iv{color:var(--ink);white-space:nowrap}
+.rw{display:flex;align-items:center;gap:10px;min-height:26px}.rw span{flex:none;width:30px;white-space:nowrap}.rw .bar{flex:1;margin:0}.rw b{flex:none;width:26px;text-align:right}
+</style>
 </head>
 <body>
 <div class="stage"><div class="pan" id="app"></div></div>
@@ -17,14 +27,45 @@
 // Owner page: report, menu (stop list, price, marks), offers and the links for staff and stickers.
 const PER={today:'Сегодня',yesterday:'Вчера',week:'7 дней'};
 const dt=t=>{const d=new Date(t*1000),n=new Date();return (d.toDateString()===n.toDateString()?'':String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+' ')+hm(t)};
-function report(X){const s=X.s,k=X.ui.per||'today',r=s[k],nb=s.bookings.filter(b=>b.status===0).length;
+const PRV={today:'вчера к этому часу',yesterday:'позавчера',week:'прошлые 7 дней'},PRN={today:'сегодня',yesterday:'вчера',week:'7 дней'};
+const WD=['вс','пн','вт','ср','чт','пт','сб'],KN=[['hall','За столом'],['pickup','Самовывоз'],['delivery','Доставка']];
+const pl=(n,a)=>{n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?a[2]:k===1?a[0]:k>=2&&k<=4?a[1]:a[2]};
+const PO=['заказ','заказа','заказов'],PR=['оценка','оценки','оценок'];
+const dur=s=>s==null?'—':s<90?Math.round(s)+' сек':Math.round(s/60)+' мин';
+const n1=v=>Number(v).toFixed(1).replace('.',',');
+// change against the same stretch one period earlier: an arrow, the percent and the earlier figure in words, never colour alone
+const dlt=(cur,prev)=>{if(!prev)return '';const p=Math.round((cur-prev)/prev*100);return `<span class="tag ${p>0?'g':p<0?'r':'x'}">${p>0?'▲ +'+p:p<0?'▼ −'+(-p):'= 0'} %</span>`};
+const SEL={};
+// bars with a readout line: touch or move over the chart to read any bar (one big target, not one small button per bar)
+function chart(id,it,lead){const mx=Math.max(1,...it.map(x=>x.v));let s=SEL[id];if(!(s>=0&&s<it.length)){s=0;it.forEach((x,i)=>{if(x.v>it[s].v)s=i})}
+ return `<div class="ch" data-ch="${id}" tabindex="0" role="img" aria-label="${esc(lead+': '+it.filter(x=>x.v).map(x=>x.tip).join('; '))}">${it.map((x,i)=>`<div class="chc${i===s?' on':''}" data-tip="${esc(x.tip)}"><i style="height:${x.v?Math.max(3,x.v/mx*100):0}%"></i></div>`).join('')}</div>
+ <div class="chx" aria-hidden="true">${it.map((x,i)=>`<span class="${i===s?'on':''}">${x.lb||''}</span>`).join('')}</div><p class="chr" aria-hidden="true">${esc(it[s].tip)}</p>`}
+function pick(ch,cx){const cs=[...ch.children],r=ch.getBoundingClientRect(),i=Math.max(0,Math.min(cs.length-1,Math.floor((cx-r.left)/r.width*cs.length)));setSel(ch,i)}
+function setSel(ch,i){const cs=[...ch.children],xs=ch.nextElementSibling.children;SEL[ch.dataset.ch]=i;cs.forEach((c,k)=>{c.classList.toggle('on',k===i);xs[k].classList.toggle('on',k===i)});ch.nextElementSibling.nextElementSibling.textContent=cs[i].dataset.tip}
+addEventListener('pointerdown',e=>{const ch=e.target.closest&&e.target.closest('.ch');if(ch)pick(ch,e.clientX)});
+addEventListener('pointermove',e=>{const ch=e.target.closest&&e.target.closest('.ch');if(ch&&(e.pointerType==='mouse'||e.buttons||e.pressure>0))pick(ch,e.clientX)});
+addEventListener('keydown',e=>{const ch=document.activeElement;if(!ch||!ch.classList||!ch.classList.contains('ch')||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;const n=ch.children.length,c=[...ch.children].findIndex(c=>c.classList.contains('on'));setSel(ch,Math.max(0,Math.min(n-1,c+(e.key==='ArrowRight'?1:-1))));e.preventDefault()});
+function report(X){const s=X.s,k=X.ui.per||'today',r=s[k],nb=s.bookings.filter(b=>b.status===0).length,pv=r.prev||{sales:0,n:0},sp=r.speed||{},st=r.stars||{n:0,by:[0,0,0,0,0]},kn=r.kinds||{},c=s.cafe;
+ const avg=r.n?r.sales/r.n:0,pavg=pv.n?pv.sales/pv.n:0,td=(s.today.days||[{}])[0].d;
+ let cht='';
+ if(r.n){if(k==='week'){const it=r.days.map(d=>{const w=new Date(d.d+'T12:00:00');return {v:d.sales,lb:WD[w.getDay()],tip:(d.d===td?'Сегодня':WD[w.getDay()]+', '+fd(d.d))+' · '+f(d.sales)+' сом · '+d.n+' '+pl(d.n,PO)}});let b=0;it.forEach((x,i)=>{if(x.v>it[b].v)b=i});
+   cht=`<h2 style="font-size:16px">Выручка по дням<i>лучший день — ${it[b].lb}</i></h2><div class="box">${chart('week',it,'Выручка по дням')}</div>`}
+  else{const all=c.open===0&&c.close===24,o=all?0:c.open,len=all?24:((c.close-c.open+24)%24||24),by={};r.hours.forEach(h=>{by[h.h]=h});
+   let hs=[...Array(24)].map((_,i)=>(o+i)%24),last=len-1;hs.forEach((h,i)=>{if(by[h]&&i>last)last=i});hs=hs.slice(0,last+1);
+   const it=hs.map(h=>{const d=by[h]||{n:0,sales:0};return {v:d.n,lb:h%6===0?String(h).padStart(2,'0'):'',tip:hh(h)+'–'+hh(h+1)+' · '+d.n+' '+pl(d.n,PO)+' · '+f(d.sales)+' сом'}});let b=0;it.forEach((x,i)=>{if(x.v>it[b].v)b=i});
+   cht=`<h2 style="font-size:16px">Заказы по часам<i>час пик — ${hh(hs[b])}</i></h2><div class="box">${chart(k,it,'Заказы по часам')}</div>`}}
  return `<div class="seg" style="margin:8px 12px 0">${Object.keys(PER).map(p=>`<button class="${p===k?'on':''}" data-a="per" data-id="${p}">${PER[p]}</button>`).join('')}</div>
- ${s.cafe.slug==='demo'?`<p class="mu" style="padding:10px 12px 0" id="smpn">Пример: заказы и оценки на этой странице — демо-данные, не настоящие гости.</p>`:''}<div class="sts"><div class="stc w"><span>Выручка</span><b>${f(r.sales)} сом</b></div><div class="stc"><span>Заказов</span><b>${r.n}</b></div><div class="stc"><span>Средний чек</span><b>${r.n?f(r.sales/r.n):0} сом</b></div></div>
- ${r.used?`<p class="mu" style="padding:10px 12px 0" id="rused">Из выручки оплачено баллами: ${f(r.used)} сом</p>`:''}${r.rejected?`<p class="mu" style="padding:10px 12px 0">Отклонено заказов: ${r.rejected}</p>`:''}
- <h2 style="font-size:16px">Хиты продаж</h2><div class="box">${r.top.length?r.top.map(x=>`<div class="ln" style="color:var(--ink);padding-bottom:0"><span>${esc(x.n)}</span><b>${x.q} шт.</b></div><div class="bar" style="margin:6px 0 8px"><i style="width:${x.q/r.top[0].q*100}%"></i></div>`).join(''):`<p class="mu">За это время принятых заказов нет.</p>`}</div>
- <h2 style="font-size:16px">Оценки гостей${s.rating_avg?`<i>${Number(s.rating_avg).toFixed(1).replace('.',',')} из 5</i>`:''}</h2>${s.ratings.length?s.ratings.map(x=>`<div class="box"><div class="ln" style="padding:0">${stars(x.stars)}<span>${who(x)} · ${dt(x.at)}</span></div>${x.text?`<p style="margin-top:6px">«${esc(x.text)}»</p>`:''}</div>`).join(''):`<div class="box"><p class="mu">Оценок пока нет. Гость ставит оценку, когда заказ уже на столе.</p></div>`}
+ ${s.cafe.slug==='demo'?`<p class="mu" style="padding:10px 12px 0" id="smpn">Пример: заказы и оценки на этой странице — демо-данные, не настоящие гости.</p>`:''}<div class="sts"><div class="stc w"><span>Выручка</span><b>${f(r.sales)} сом</b>${pv.sales?`<p class="dl">${dlt(r.sales,pv.sales)}<span>${PRV[k]}: ${f(pv.sales)} сом</span></p>`:''}</div>
+ <div class="stc"><span>Заказов</span><b>${r.n}</b>${pv.n?`<p class="dl">${dlt(r.n,pv.n)}</p>`:''}</div><div class="stc"><span>Средний чек</span><b>${r.n?f(avg):0} сом</b>${r.n&&pavg?`<p class="dl">${dlt(Math.round(avg),Math.round(pavg))}</p>`:''}</div>
+ <div class="stc"><span>Оценка за ${PRN[k]}</span><b>${st.n?n1(st.avg)+' из 5':'—'}</b><p class="dl"><span>${st.n?st.n+' '+pl(st.n,PR):'оценок нет'}</span></p></div><div class="stc"><span>Отклонено</span><b>${r.rejected}</b><p class="dl"><span>${r.rejected?'из '+(r.n+r.rejected)+' '+((r.n+r.rejected)%10===1&&(r.n+r.rejected)%100!==11?'заказа':'заказов'):r.n?'все приняты':'заказов нет'}</span></p></div></div>
+ ${r.used?`<p class="mu" style="padding:10px 12px 0" id="rused">Из выручки оплачено баллами: ${f(r.used)} сом</p>`:''}
+ ${cht}
+ ${r.n?`<h2 style="font-size:16px">Как заказывали</h2><div class="box">${KN.map(([id,nm])=>{const d=kn[id]||{n:0,sales:0};return `<div class="ln" style="color:var(--ink);padding-bottom:0"><span>${nm}<i class="sh">${Math.round(d.n/r.n*100)} %</i></span><b>${d.n} · ${f(d.sales)} сом</b></div><div class="bar" style="margin:6px 0 8px"><i style="width:${d.n/r.n*100}%"></i></div>`}).join('')}</div>`:''}
+ ${sp.accept!=null||sp.total!=null?`<h2 style="font-size:16px">Скорость<i>в среднем</i></h2><div class="box" style="padding:10px 16px"><div class="ln"><span>Официант принимает заказ</span><b class="iv">${dur(sp.accept)}</b></div><div class="ln"><span>Кухня готовит</span><b class="iv">${dur(sp.cook)}</b></div><div class="ln"><span>От заказа до гостя</span><b class="iv">${dur(sp.total)}</b></div></div>`:''}
+ <h2 style="font-size:16px">Хиты продаж</h2><div class="box">${r.top.length?r.top.map(x=>`<div class="ln" style="color:var(--ink);padding-bottom:0"><span>${esc(x.n)}</span><b>${x.q} шт.${x.s?`<i class="sh">${f(x.s)} сом</i>`:''}</b></div><div class="bar" style="margin:6px 0 8px"><i style="width:${x.q/r.top[0].q*100}%"></i></div>`).join(''):`<p class="mu">За это время принятых заказов нет.</p>`}</div>
+ <h2 style="font-size:16px">Оценки гостей${s.rating_avg?`<i>${n1(s.rating_avg)} из 5 за 30 дней</i>`:''}</h2>${st.n?`<div class="box"><p class="mu" style="margin-bottom:6px">За ${PRN[k]}: ${st.n} ${pl(st.n,PR)}, в среднем ${n1(st.avg)}</p>${[5,4,3,2,1].map(v=>`<div class="rw"><span>${v} ★</span><div class="bar"><i style="width:${st.by[v-1]/Math.max(1,...st.by)*100}%"></i></div><b>${st.by[v-1]}</b></div>`).join('')}</div>`:''}${s.ratings.length?s.ratings.map(x=>`<div class="box"><div class="ln" style="padding:0">${stars(x.stars)}<span>${who(x)} · ${dt(x.at)}</span></div>${x.text?`<p style="margin-top:6px">«${esc(x.text)}»</p>`:''}</div>`).join(''):`<div class="box"><p class="mu">Оценок пока нет. Гость ставит оценку, когда заказ уже на столе.</p></div>`}
  ${s.cafe.cabins?`<h2 style="font-size:16px">Брони кабин${nb?`<i>новых: ${nb}</i>`:''}</h2>${s.bookings.length?s.bookings.map(b=>`<div class="box ${b.status?'':'new'}"><div class="ln b" style="padding:0"><span>${fd(b.day)}, ${esc(b.tm)} · ${b.guests} чел.</span><span class="tag ${b.status?'g':'y'}">${b.status?'Обработана':'Новая'}</span></div><p style="margin-top:6px">${esc(b.name)} · ${esc(b.phone)}</p>${b.status?'':`<div class="btns"><a class="btn c s sf" href="tel:${esc(b.phone)}" style="text-decoration:none">Позвонить</a><button class="btn c s" data-a="book" data-id="${b.id}">Перезвонил</button></div>`}</div>`).join(''):`<div class="box"><p class="mu">Броней пока нет.</p></div>`}`:''}
- <p class="note">Считаются заказы, которые гости отправили через приложение и официант принял</p>`}
+ <p class="note">Считаются заказы, которые гости отправили через приложение и официант принял. Стрелки сравнивают с тем же отрезком раньше.</p>`}
 function edit(X){const d=X.s.dishes.find(d=>d.id===X.ui.ed),m=X.ui.fm,yn=(k)=>`<button class="tag ${m.t.includes(k)?'g':'x'}" data-a="tg" data-id="${k}">${m.t.includes(k)?'Да':'Нет'}</button>`;
  if(!d){X.ui.ed=0;return menu(X)}
  return `<div class="hd"><button class="back" data-a="eback" aria-label="Назад к меню">←</button><h1 style="flex:1">${esc(d.n)}</h1></div>
