@@ -8,11 +8,11 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../k.css?v=3">
+<link rel="stylesheet" href="../k.css?v=5">
 </head>
 <body>
 <div class="stage"><div class="pan" id="app"></div></div>
-<script src="../k.js?v=3"></script>
+<script src="../k.js?v=5"></script>
 <script>
 // Owner page: report, menu (stop list, price, marks), offers and the links for staff and stickers.
 const PER={today:'Сегодня',yesterday:'Вчера',week:'7 дней'};
@@ -22,7 +22,7 @@ function report(X){const s=X.s,k=X.ui.per||'today',r=s[k],nb=s.bookings.filter(b
  ${s.cafe.slug==='demo'?`<p class="mu" style="padding:10px 12px 0" id="smpn">Пример: заказы и оценки на этой странице — демо-данные, не настоящие гости.</p>`:''}<div class="sts"><div class="stc w"><span>Выручка</span><b>${f(r.sales)} сом</b></div><div class="stc"><span>Заказов</span><b>${r.n}</b></div><div class="stc"><span>Средний чек</span><b>${r.n?f(r.sales/r.n):0} сом</b></div></div>
  ${r.used?`<p class="mu" style="padding:10px 12px 0" id="rused">Из выручки оплачено баллами: ${f(r.used)} сом</p>`:''}${r.rejected?`<p class="mu" style="padding:10px 12px 0">Отклонено заказов: ${r.rejected}</p>`:''}
  <h2 style="font-size:16px">Хиты продаж</h2><div class="box">${r.top.length?r.top.map(x=>`<div class="ln" style="color:var(--ink);padding-bottom:0"><span>${esc(x.n)}</span><b>${x.q} шт.</b></div><div class="bar" style="margin:6px 0 8px"><i style="width:${x.q/r.top[0].q*100}%"></i></div>`).join(''):`<p class="mu">За это время принятых заказов нет.</p>`}</div>
- <h2 style="font-size:16px">Оценки гостей${s.rating_avg?`<i>${Number(s.rating_avg).toFixed(1).replace('.',',')} из 5</i>`:''}</h2>${s.ratings.length?s.ratings.map(x=>`<div class="box"><div class="ln" style="padding:0">${stars(x.stars)}<span>Стол ${x.tbl} · ${dt(x.at)}</span></div>${x.text?`<p style="margin-top:6px">«${esc(x.text)}»</p>`:''}</div>`).join(''):`<div class="box"><p class="mu">Оценок пока нет. Гость ставит оценку, когда заказ уже на столе.</p></div>`}
+ <h2 style="font-size:16px">Оценки гостей${s.rating_avg?`<i>${Number(s.rating_avg).toFixed(1).replace('.',',')} из 5</i>`:''}</h2>${s.ratings.length?s.ratings.map(x=>`<div class="box"><div class="ln" style="padding:0">${stars(x.stars)}<span>${who(x)} · ${dt(x.at)}</span></div>${x.text?`<p style="margin-top:6px">«${esc(x.text)}»</p>`:''}</div>`).join(''):`<div class="box"><p class="mu">Оценок пока нет. Гость ставит оценку, когда заказ уже на столе.</p></div>`}
  ${s.cafe.cabins?`<h2 style="font-size:16px">Брони кабин${nb?`<i>новых: ${nb}</i>`:''}</h2>${s.bookings.length?s.bookings.map(b=>`<div class="box ${b.status?'':'new'}"><div class="ln b" style="padding:0"><span>${fd(b.day)}, ${esc(b.tm)} · ${b.guests} чел.</span><span class="tag ${b.status?'g':'y'}">${b.status?'Обработана':'Новая'}</span></div><p style="margin-top:6px">${esc(b.name)} · ${esc(b.phone)}</p>${b.status?'':`<div class="btns"><a class="btn c s sf" href="tel:${esc(b.phone)}" style="text-decoration:none">Позвонить</a><button class="btn c s" data-a="book" data-id="${b.id}">Перезвонил</button></div>`}</div>`).join(''):`<div class="box"><p class="mu">Броней пока нет.</p></div>`}`:''}
  <p class="note">Считаются заказы, которые гости отправили через приложение и официант принял</p>`}
 function edit(X){const d=X.s.dishes.find(d=>d.id===X.ui.ed),m=X.ui.fm,yn=(k)=>`<button class="tag ${m.t.includes(k)?'g':'x'}" data-a="tg" data-id="${k}">${m.t.includes(k)?'Да':'Нет'}</button>`;
