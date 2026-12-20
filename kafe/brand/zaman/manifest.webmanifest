@@ -1,0 +1,37 @@
+{
+ "name": "Zaman",
+ "short_name": "Zaman",
+ "description": "Меню и заказ",
+ "lang": "ru",
+ "start_url": "../index.html?c=demo",
+ "scope": "../index.html",
+ "display": "standalone",
+ "background_color": "#1A0C03",
+ "theme_color": "#F8F5EF",
+ "icons": [
+  {
+   "src": "../img/marakand-splash-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../img/marakand-splash-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../brand/zaman/192-mask.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "../brand/zaman/512-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

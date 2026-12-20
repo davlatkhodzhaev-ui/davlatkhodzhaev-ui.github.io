@@ -6,6 +6,8 @@
 //           «Ankara» is written, then «by» and the Kelechek badge.
 //   plate — Zaman: the gold crescent draws itself in the dark, the flower turns into place, ZAMAN rises, the knot, lines and
 //           «вкус времени» appear, then warm light reveals the carved plate with the mountains and the yurt, and a gold shine passes over.
+//   board — the five cafes of the «5 кафе белги анимацияси» board (Али-Баба, Asmo, Lazzat, Хурма, Аянт), each with its own
+//           motion from that board; brand/<key>/logo.json says which one.
 // Plays each time the guest opens the page, and every time they come back to it from another app or a locked screen.
 // A tap skips it. If the pictures are not loaded within 2.5 s it is skipped, so a slow phone never waits long on a blank screen.
 (function(){
@@ -143,7 +145,63 @@
      var s=pr(t,4.5,1.2);sh.style.backgroundPosition=(130-160*s)+'% 0';sh.style.opacity=s>0&&s<1?1:0}}}};
  }
 
- var A=S.type==='trace'?trace():S.type==='drops'?drops():S.type==='plate'?plate():bloom();
+ // ---------- board (Али-Баба, Asmo, Lazzat, Хурма, Аянт) ----------
+ function board(){
+  var data=null,imgs=[];
+  var bounce=function(x){var n=7.5625,d=2.75;return x<1/d?n*x*x:x<2/d?n*(x-=1.5/d)*x+.75:x<2.5/d?n*(x-=2.25/d)*x+.9375:n*(x-=2.625/d)*x+.984375};
+  var ENDS={alibaba:4.3,asmo:3.1,lazzat:2.85,hurma:2.9,ayant:2.6};
+  var R={ready:fetch(DIR+'logo.json').then(function(r){return r.json()}).then(function(d){data=d;R.END=ENDS[d.key]||3;
+   imgs=d.p.map(function(p){var im=new Image();im.decoding='async';im.src=DIR+p[0]+'.webp';return im});
+   var all=imgs.slice();if(d.shine){var m=new Image();m.src=DIR+'mask.webp';all.push(m)}return Promise.all(all.map(dec))}),END:3,HOLD:0.6,
+  build:function(lock){
+   var W=data.W,box=document.createElement('div');box.className='lg';lock.appendChild(box);var E={},L=1000;
+   var inner=document.createElement('div');inner.style.cssText='position:absolute;inset:0;transform:translateY('+(data.dy/W*100)+'%)';box.appendChild(inner);
+   data.p.forEach(function(p,i){var im=imgs[i].cloneNode();im.alt='';im.draggable=false;
+    im.style.left=p[1]/W*100+'%';im.style.top=p[2]/W*100+'%';im.style.width=p[3]/W*100+'%';
+    im.style.transformOrigin=((p[5]-p[1])/p[3]*100)+'% '+((p[6]-p[2])/p[4]*100)+'%';im.style.opacity=0;inner.appendChild(im);E[p[0]]={el:im,p:p}});
+   var sh=null;if(data.shine){sh=document.createElement('div');var mu='url('+DIR+'mask.webp) 0 0/100% 100%';
+    sh.style.cssText='position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 42%,rgba(255,250,225,.85) 50%,transparent 58%) no-repeat;background-size:300% 100%';
+    sh.style.webkitMask=mu;sh.style.mask=mu;inner.appendChild(sh)}
+   if(E.dome)E.dome.el.style.transformOrigin='50% 100%';
+   function set(n,dx,dy,r,s,o,clip,sx){var q=E[n],k=L/W;if(!q)return;var e=q.el;
+    e.style.transform='translate('+dx*k+'px,'+dy*k+'px) rotate('+r+'deg) scale('+(sx!=null?sx+','+s:s)+')';e.style.opacity=o;e.style.clipPath=clip||'none'}
+   function names(re){return Object.keys(E).filter(function(n){return re.test(n)}).sort(function(a,b){return E[a].p[1]-E[b].p[1]})}
+   var F={
+    alibaba:function(t){
+     var r=eo(pr(t,0,1.0));set('ring',0,0,-90*(1-r),0.7+0.3*r,r);
+     var b=eo(pr(t,0.5,0.9));set('bld',0,120*(1-b),0,1,cl(b*2),'inset(-5% -5% -5% -5%)');
+     var w=eio(pr(t,1.2,1.1));set('script',0,0,0,1,w>0?1:0,'inset(-10% '+(1-w)*100+'% -10% -5%)');
+     var e=eo(pr(t,2.1,0.6));set('rest',0,40*(1-e),0,1,e);
+     var o=back(pr(t,2.5,0.6),1.6);set('orn',0,0,0,Math.max(0,o),cl(pr(t,2.5,0.2)),null,Math.max(0,o));
+     if(sh){var s=pr(t,3.2,1.1);sh.style.backgroundPosition=(130-160*s)+'% 0';sh.style.opacity=s>0&&s<1?1:0}},
+    asmo:function(t){
+     var d=eo(pr(t,0,0.7));set('disc',0,0,0,0.8+0.2*back(pr(t,0,0.7),1.4),d);
+     var o=back(pr(t,0.4,0.9),1.3);set('orn',0,0,-90*(1-eo(pr(t,0.4,0.9))),Math.max(0,0.4+0.6*o),cl(pr(t,0.4,0.3)));
+     names(/^(A|s|m|o)$/).forEach(function(n,i){var e=back(pr(t,1.1+i*0.12,0.6),1.5);set(n,0,90*(1-e),0,1,cl(pr(t,1.1+i*0.12,0.25)))});
+     var g=eo(pr(t,1.9,0.7));set('tag',0,0,0,1,g,'inset(-20% '+(1-g)*50+'% -20% '+(1-g)*50+'%)');
+     var l=back(pr(t,2.4,0.5),2);set('lotus',0,0,0,Math.max(0,l),cl(pr(t,2.4,0.15)));
+     var ln=eio(pr(t,2.5,0.6));set('lineL',(1-ln)*80,0,0,1,ln,'inset(0 0 0 '+(1-ln)*100+'%)');set('lineR',-(1-ln)*80,0,0,1,ln,'inset(0 '+(1-ln)*100+'% 0 0)')},
+    lazzat:function(t){
+     var d=back(pr(t,0,0.8),1.2);set('dome',0,0,0,Math.max(0,d),cl(pr(t,0,0.2)),null,1);
+     names(/^z\d$/).forEach(function(n,i){var a=pr(t,0.7+i*0.1,0.7);set(n,0,-420*(1-bounce(a)),0,1,cl(a*4))});
+     var b=eio(pr(t,1.7,0.5));set('bar',0,0,0,1,cl(b*3),null,b);
+     var e1=eo(pr(t,2.1,0.6)),e2=eo(pr(t,2.25,0.6));set('besh',-300*(1-e1),0,0,1,e1);set('barm',300*(1-e2),0,0,1,e2)},
+    hurma:function(t){
+     var w=eio(pr(t,0,1.3));set('emb',0,0,0,1,w>0?1:0,'inset(-5% -5% '+(1-w)*105+'% -5%)');
+     names(/^L\d$/).forEach(function(n,i){var a=eo(pr(t,1.0+i*0.12,0.8)),cx=E[n].p[5]-500;set(n,cx*0.35*(1-a),0,0,1,a)});
+     var g=eo(pr(t,2.1,0.7));set('tag',0,25*(1-g),0,1,g)},
+    ayant:function(t){
+     var r=eio(pr(t,0,1.1)),q=E.ring;if(q){var m='conic-gradient(from 180deg,#000 '+(r*360)+'deg,transparent '+(r*360)+'deg)';q.el.style.webkitMaskImage=m;q.el.style.maskImage=m;q.el.style.opacity=1}
+     var a=back(pr(t,0.7,0.8),1.4);set('A',0,160*(1-a),0,1,cl(pr(t,0.7,0.25)),'inset(-30% -5% 0 -5%)');
+     names(/^L\d$/).forEach(function(n,i){var e=eo(pr(t,1.4+i*0.12,0.6));set(n,0,0,0,1,e,'inset(-5% '+(1-e)*100+'% -5% 0)')});
+     var l=eio(pr(t,2.0,0.6));set('line',0,0,0,1,cl(l*3),null,l)}
+   };
+   var f=F[data.key]||F.alibaba;
+   return {layout:function(){var w=Math.min(innerWidth*0.86,innerHeight*0.56);L=w;box.style.width=w+'px';box.style.height=w+'px';lock.style.transform='translate(-50%,-50%)'},frame:f}}};
+  return R;
+ }
+
+ var A=S.type==='trace'?trace():S.type==='drops'?drops():S.type==='plate'?plate():S.type==='board'?board():bloom();
  // test notes (temporary): if the pictures did not come in time, the guest page records it (see k_diag)
  var t00=performance.now(),dg=function(e,i){try{window.KafeDiag&&KafeDiag(e,i)}catch(x){}};
  A.ready.then(function(){dg('intro-ready',{type:S.type,ms:Math.round(performance.now()-t00)})},function(){dg('intro-fail',{type:S.type})});
