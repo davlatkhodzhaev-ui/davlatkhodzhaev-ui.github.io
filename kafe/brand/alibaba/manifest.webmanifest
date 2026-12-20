@@ -1,0 +1,37 @@
+{
+ "name": "Али-Баба",
+ "short_name": "Али-Баба",
+ "description": "Меню и заказ",
+ "lang": "ru",
+ "start_url": "../index.html?c=demo",
+ "scope": "../index.html",
+ "display": "standalone",
+ "background_color": "#FFFFFF",
+ "theme_color": "#F8F5EF",
+ "icons": [
+  {
+   "src": "../img/marakand-splash-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../img/marakand-splash-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../brand/alibaba/192-mask.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "../brand/alibaba/512-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
