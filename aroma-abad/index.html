@@ -201,7 +201,7 @@ return{gl,y0,y1,n:K.length,has:i=>!!X[i],add(i,c,d){if(X[i]){gl.deleteTexture(X[
   gl.drawArrays(gl.TRIANGLES,0,3);return true}}}
 
 const stage=$('.stage'),ent=$('#enter'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,END=.86; // после END камера уже у прилавка
-let cv=$('canvas'),set,G,C,Y,want=0,pos=0,last=-1,raf=0,t0=0,sc=1,slow=0;
+let cv=$('canvas'),set,G,C,Y,want=0,pos=0,last=-1,raf=0,t0=0,sc=1,acc=0,cnt=0,was=0,lock=0;
 const pick=()=>innerWidth<=700||innerWidth/innerHeight<=.8?'p':'d',cl=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a))),ez=v=>v*v*(3-2*v);
 // скорость: на улице быстрее, у порога и внутри ровный шаг, в конце мягкая остановка
 function plan(){const a=C.keys[0][0],b=C.keys[C.keys.length-1][0],T=[a];let y=a;while(y<b-1e-4&&T.length<20000){const v=(.3*(-y+Math.sqrt(y*y+.8))+1.02)*(.22+.78*ez(cl(b-y,0,1.1)))*(.45+.55*ez(cl(y-a,-.3,1.5)));y+=v*.004;T.push(Math.min(y,b))}const n=T.length-1;return u=>{u=cl(u,0,1)*n;const i=Math.min(n-1,u|0);return T[i]+(T[i+1]-T[i])*(u-i)}}
@@ -215,8 +215,10 @@ function fit(still){const w=stage.clientWidth,h=stage.clientHeight,r=Math.min(de
 function size(){if(pick()!==set)load(pick());last=-1;read();kick()}
 function show(e,o,y){e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden';if(y!=null)e.style.transform=`translateY(${y}px)`}
 function read(){const m=ent.offsetHeight-stage.offsetHeight;want=cl(scrollY/m,0,END);if(calm)want=want<.5?0:1}
+// качество снижаем, только если это правда ускоряет кадр
+function tune(ms){if(lock||ms>100)return;acc+=ms;if(++cnt<24)return;const a=acc/cnt;acc=cnt=0;if(was){if(a>was*.85){sc=Math.min(1,sc/.7);lock=1;return}was=0}if(a>25&&sc>.5){was=a;sc*=.7}}
 function tick(t){raf=0;const dt=Math.min(.05,(t-t0)/1000||.016);
- if(t-t0<200&&pos!==want){slow+=((t-t0)-slow)*.1;if(slow>30&&sc>.5){sc-=.125;slow=16}}t0=t;
+ if(pos!==want)tune(t-t0);t0=t;
  pos+=(want-pos)*(calm?1:1-Math.exp(-dt*8));const rest=Math.abs(want-pos)<2e-4;if(rest)pos=want;
  if(pos!==last||rest){if(G){fit(rest);if(G.draw(Y(pos),set==='p'?.5+.5*ez(pos):.5))cv.style.opacity=1}
   else stage.style.backgroundImage=`url(${set}/${String(Math.round(pos*(C.keys.length-1))).padStart(2,'0')}.webp)`;
