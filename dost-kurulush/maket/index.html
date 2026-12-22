@@ -51,7 +51,7 @@ document.documentElement.lang=l;document.title=t.doc;$('ti').textContent=t.ti;$(
 $('bk').href=t.home;$('bk').title=t.bk;$('bk').setAttribute('aria-label',t.bk);$('st').setAttribute('aria-label',t.ti+'. '+t.ar);
 var N=72,IW=960,IH=540,I=[],st=$('st'),cv=$('cv'),x=cv.getContext('2d'),p=0,v=0,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,d=null,shown=-1,dirty=true,t0=0,sel=0,hov=0,M={s:1,x:0,y:0};
 // the pictures come coarse first: every 8th, then every 4th, 2nd and the rest
-var order=[];[8,4,2].forEach(function(k){for(var i=0;i<N;i+=k)if(order.indexOf(i)<0)order.push(i)});
+var order=[];[8,4,2,1].forEach(function(k){for(var i=0;i<N;i+=k)if(order.indexOf(i)<0)order.push(i)});
 function load(k){if(k>=order.length)return;var n=order[k],i=new Image();i.decoding='async';i.onload=function(){I[n]=i;dirty=true;load(k+4)};i.onerror=function(){load(k+4)};i.src='360/'+(n<10?'0':'')+n+'.webp'}
 for(var q=0;q<4;q++)load(q);
 function near(n){for(var k=0;k<=N/2;k++){if(I[(n+k)%N])return (n+k)%N;if(I[(n-k+N)%N])return (n-k+N)%N}return -1}
