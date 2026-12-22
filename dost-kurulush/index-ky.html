@@ -10,7 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dost Курулуш — Манастагы курулуш компаниясы">
 <meta property="og:description" content="2016-жылдан бери Манаста турак үйлөр. Манас проспектиндеги 47а, «Аполлон» ТЖК: ашыкча төлөмсүз бөлүп төлөө менен батирлер.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:url" content="https://davlatkhodzhaev-ui.github.io/dost-kurulush/index-ky.html">
+<meta property="og:image" content="https://davlatkhodzhaev-ui.github.io/dost-kurulush/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -18,7 +19,7 @@
 <meta property="og:locale" content="ky_KG">
 <meta name="theme-color" content="#F6F5F1">
 <meta name="twitter:card" content="summary_large_image">
-<!-- canonical and absolute og:image are added when the domain is chosen -->
+<!-- og:url and og:image carry the demo address: change them, and add canonical, when the domain is chosen -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Dost Курулуш","legalName":"«Дост-Курулуш» ЖЧК","foundingDate":"2016","telephone":["+996772023333","+996552023333"],"address":{"@type":"PostalAddress","addressLocality":"Манас (Жалал-Абад)","addressCountry":"KG"},"sameAs":["https://www.instagram.com/dostkurulush/"]}</script>
 <link rel="preload" href="fonts/unbounded-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/unbounded-cyrillic-ext-300-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -47,7 +48,7 @@
    COLOUR+TYPE: palette 4, linen #F6F5F1, deep sea blue #1B2636, brass #8A6A2E (see the tokens below); Unbounded for headings and figures, Golos Text for text (both carry Kyrgyz letters).
    RULES: no gradients, one corner radius, touch targets 44 px, text 12 px and up, contrast 4.5:1, sentence-case labels.
    LAYOUT: one scrolling page. Hero = photo + glass panel on the left; on phones the panel follows the photo.
-   DATA: only facts from open catalogues and the company's Instagram; flats, prices and terms are samples marked «уточняется». */
+   DATA: only facts from open catalogues and the company's Instagram; flats, prices and terms are samples said once: a note under each list and one line in the footer. */
 /* COLOUR, palette 4 (linen, sea blue, brass): 60 % linen for the menu and most sections, 30 % deep sea blue for #company, #list, #pay, #build and the footer (class dk),
    10 % brass only on the main button, selected things and the monthly payment. Text greys are the text colour at an alpha; on linen every alpha is 1.22 times the dark one. */
 :root{--r:4px;--disp:'Golos Text',system-ui,sans-serif;color-scheme:light;
@@ -243,8 +244,6 @@ body.picked #panel .sub{display:none}
 .head .lead{margin:0}
 .head.stack{grid-template-columns:minmax(0,1fr);gap:20px}
 .head.stack .lead{max-width:60ch}
-.tbd{font-size:14px;color:var(--mut);white-space:nowrap;margin-left:4px}
-.tbd::before{content:"("}.tbd::after{content:")"}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 @media (min-width:1001px){.top .acts{gap:10px}.top .acts a{padding:0 16px}}
 .small{font-size:14px;color:var(--faint);margin-top:16px}
@@ -344,7 +343,6 @@ h3.t3{font-family:var(--disp);font-weight:300;font-size:22px;line-height:1.25;ma
 .mybook{font-size:14px;line-height:1.45;padding:10px 12px;border-radius:var(--r);border:1px solid var(--brass)}
 .mybook button{background:none;border:0;padding:0;margin-left:4px;min-height:24px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .facts.f2{margin-top:-2px}
-.facts.f2 b .tbd{margin-left:0;display:block;white-space:normal}
 .bfil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
 .bfil .bsep{width:1px;height:24px;background:var(--line);margin:0 4px}
 .brow figure[hidden]{display:none}
@@ -409,10 +407,10 @@ a.xs{text-decoration:none;box-sizing:border-box}
 .lform .err{font-size:14px;color:var(--err);min-height:20px}
 .map{position:relative;margin-top:96px;border-radius:var(--r);overflow:hidden}
 .map img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
-.pin{position:absolute;left:48.1%;top:16.9%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .pin span{padding:8px 12px;border-radius:var(--r);font-size:14px;white-space:nowrap;background:var(--over);border:1px solid var(--line)}
-.pin i{width:1px;height:48px;background:#D3B074}
-.pin s{width:8px;height:8px;border-radius:50%;background:#D3B074;margin-top:-4px;box-shadow:0 0 0 6px rgba(226,201,160,.25)}
+.pin i{width:2px;height:28px;background:#1B2636}
+.pin s{width:8px;height:8px;border-radius:50%;background:#8A6A2E;margin-top:-4px;box-shadow:0 0 0 5px #F6F5F1,0 0 0 7px #1B2636}
 .map .acts{position:absolute;left:24px;bottom:24px;margin:0}
 .map .ghost{background:var(--over)}
 
@@ -682,7 +680,6 @@ body:has(#modal.open) #fab,body:has(#sheet.open) #fab{display:none}
   .map{margin-top:64px}
   .map{overflow:visible}
   .map img{aspect-ratio:1/1;border-radius:var(--r)}
-  .pin{left:46.3%}
   .pin span{font-size:14px;padding:4px 8px}
   .pin i{height:16px}
   .map .acts{position:static;margin-top:16px}
@@ -836,6 +833,31 @@ body.athero #dots{opacity:0;visibility:hidden}
 /* 320-374 px phones: list status, footer links and calculator result each get their own line */
 @media (max-width:374px){.lrow{grid-template-areas:"id rm act" "fl ar act" "pr pr act" "st st act"}.foot{grid-template-columns:1fr}}
 @media (max-width:420px){.res{grid-template-columns:1fr}}
+/* 22 Dec 2026: construction stages, flat statuses, floating bar, map, shorter phone page */
+.steps .st{display:inline-block;margin:0 0 0 12px;font-size:14px;color:var(--brass-text)}
+.steps .now .st{padding:2px 8px;border-radius:var(--r);background:var(--brass);color:var(--bg)}
+.steps li.done::before,.steps li.now::before{background:var(--brass);border-color:var(--brass)}
+.steps i{display:flex;align-items:center;min-height:26px}
+.status::before{width:10px;height:10px}
+.status.booked::before,.legend .bk{background:none !important;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.dwg .booked .af{fill:rgba(27,38,54,.24)}
+.shleg .lg-book{background:#BFBFBF}
+#fab{flex-flow:row wrap;justify-content:flex-end;align-items:center;max-width:calc(100vw - 32px)}
+#fab .fab-menu{position:absolute;right:0;bottom:calc(100% + 8px)}
+body.kvpage #favbar{display:none}
+.map .osm{position:absolute;right:0;bottom:0;padding:4px 8px;background:var(--over);color:var(--ink);font-size:14px;text-decoration:none}
+.mMore{display:none}
+@media (max-width:760px){
+  .s{padding:56px 0}
+  .top .tfacts,.princ{display:none}
+  .pschemes:not(.all) .pscheme,.faq:not(.all) details:nth-of-type(n+6){display:none}
+  .pschemes:not(.all),.faq:not(.all){display:block}
+  .pschemes:not(.all) .mMore,.faq:not(.all) .mMore{display:inline-flex;margin-top:16px}
+  .pschemes{margin-top:16px}
+  .plz-item .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.plz-item .acts .ghost{padding:0 8px}
+  .steps li{padding-bottom:20px}
+  .map .osm{position:static;display:block;padding:8px 0 0;background:none;color:var(--mut)}
+}
 </style>
 </head>
 <body>
@@ -884,7 +906,7 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div><b>2016</b><span>негизделген жылы</span></div>
       <div><b>0&nbsp;%</b><span>бөлүп төлөөдө ашыкча төлөм</span></div>
       <div><b>9</b><span>кабат, «Аполлон» ТЖК</span></div>
-      <div><b>63</b><span>батир үйдө <span class="tbd">такталууда</span></span></div>
+      <div><b>63</b><span>батир үйдө</span></div>
     </div>
   </div>
 </section>
@@ -911,16 +933,16 @@ body.athero #dots{opacity:0;visibility:hidden}
 <aside id="panel" class="glass">
   <div>
     <div class="ptitle">«Аполлон» ТЖК</div>
-    <div class="sub">Комфорт-класс. Пландагы тапшыруу 2026-жылдын IV чейреги <span class="tbd">такталууда</span></div>
+    <div class="sub">Комфорт-класс. Шыптын бийиктиги 3 метр, монолит жана кыш</div>
   </div>
   <ol class="flow" id="flow" aria-label="Батир тандоо кадамдары"><li>1. Кабат</li><li>2. Батир</li><li>3. Өтүнмө</li></ol>
   <div><div class="cap">Кабат</div><div class="row" id="floors"></div></div>
   <div><div class="cap">Бөлмөлөр</div><div class="row" id="rooms"></div></div>
-  <div class="legend"><span><i style="background:var(--free)"></i>Бош</span><span><i style="background:var(--book)"></i>Брондолгон</span><span><i style="background:var(--sold)"></i>Сатылган</span></div>
+  <div class="legend"><span><i style="background:var(--free)"></i>Бош</span><span><i class="bk"></i>Брондолгон</span><span><i style="background:var(--sold)"></i>Сатылган</span></div>
   <div class="count" id="count"></div>
   <div id="floorSec"></div>
   <div id="card"></div>
-  <div class="note">Баалар, аянттар жана абалы — мисал, куруучудан такталат. 1–2 кабаттар — DOST PLAZA соода галереясы.</div>
+  <div class="note">Баалар, аянттар жана абалы мисал катары көрсөтүлгөн. 1–2 кабаттар — DOST PLAZA соода галереясы.</div>
 </aside>
 </div>
 </section>
@@ -937,9 +959,9 @@ body.athero #dots{opacity:0;visibility:hidden}
     </div>
     <div class="stats num">
       <div><b>9</b><span>кабат, анын 2си — DOST PLAZA</span></div>
-      <div><b>63</b><span>батир <span class="tbd">такталууда</span></span></div>
-      <div><b>кеминде <span data-som="70000"></span></b><span>1 чарчы метр үчүн <span class="tbd">такталууда</span></span></div>
-      <div><b>2026-ж. IV чейрек</b><span>пландагы тапшыруу <span class="tbd">такталууда</span></span></div>
+      <div><b>63</b><span>батир</span></div>
+      <div><b>кеминде <span data-som="70000"></span></b><span>1 чарчы метр үчүн</span></div>
+      <div><b>3 м</b><span>шыптын бийиктиги</span></div>
     </div>
   </div></div>
   <div class="scr"><div class="wrap">
@@ -950,7 +972,7 @@ body.athero #dots{opacity:0;visibility:hidden}
         <figure><div class="ph"><picture><source type="image/webp" srcset="img/kocha_kech-640.webp 640w, img/kocha_kech-960.webp 960w, img/kocha_kech-1600.webp 1600w" sizes="(max-width:1000px) calc(100vw - 40px), 460px"><img src="img/kocha_kech.jpg" width="1600" height="900" alt="«Аполлон» үйү кечинде, көчөдөн көрүнүшү" loading="lazy"></picture></div>
           <h3>Ылдыйда DOST PLAZA</h3><p>Үйдүн алгачкы эки кабатында дүкөндөр жана кеңселер: соода үчүн эч жакка барбайсыз.</p></figure>
         <ul>
-          <li><h3>Жер астындагы паркинг</h3><p>Унаа токтотуучу жай үйдүн дал астында. Орун сатып алуунун шарттары <span class="tbd">такталууда</span></p></li>
+          <li><h3>Жер астындагы паркинг</h3><p>Унаа токтотуучу жай үйдүн дал астында. Орун сатып алуунун шарттарын сатуу бөлүмү айтат.</p></li>
           <li><h3>Монолит жана кыш</h3><p>Монолиттүү темир-бетон каркас, кыш дубалдар, шыптын бийиктиги 3 метр.</p></li>
         </ul>
       </div>
@@ -980,14 +1002,14 @@ body.athero #dots{opacity:0;visibility:hidden}
   <div class="scr"><div class="wrap">
     <div class="head stack">
       <div><h2 class="h2">1, 2 жана 3 бөлмөлүү батирлер</h2></div>
-      <p class="lead">Үйдүн сүрөтүнөн батир тандап, анын кабаттагы ордун жана баасын көрүңүз. 2 бөлмөлүү батирди 3D форматта кыдырсаңыз болот.</p>
+      <p class="lead">Үйдүн сүрөтүнөн батир тандап, анын кабаттагы ордун жана баасын көрүңүз. Батирдин мисалын 3D форматта кыдырсаңыз болот.</p>
     </div>
     <div class="types" id="types"></div>
-    <p class="small">Аянттар жана баалар — мисал, куруучудан такталат.</p>
+    <p class="small">Аянттар жана баалар мисал катары көрсөтүлгөн.</p>
   </div></div>
   <div class="scr"><div class="wrap">
     <div class="galhead">
-      <div><h3 class="t3">2 бөлмөлүү батир ушундай көрүнүшү мүмкүн</h3></div>
+      <div><h3 class="t3">Мисал: кабинети бар 2 бөлмөлүү батир</h3></div>
       <div class="galnav"><button id="gPrev" aria-label="Артка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button id="gNext" aria-label="Алдыга"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </div>
@@ -1002,7 +1024,7 @@ body.athero #dots{opacity:0;visibility:hidden}
   </div>
   <div class="wrap">
     <div class="acts"><a class="cta" href="tur/index-ky.html">Батирди 3D форматта кыдыруу</a><a class="ghost" href="#choose">Үйдүн сүрөтүнөн батир тандоо</a><a class="ghost" href="docs/apollon_2k_planirovka_qr.pdf" download>Планировканы жүктөө, PDF</a></div>
-    <p class="small">Визуализация. Сатуудагы батирлердин оңдоосу <span class="tbd">такталууда</span></p>
+    <p class="small">Визуализация. Батирлердин оңдоосу тууралуу сатуу бөлүмү айтып берет.</p>
   </div>
   </div>
 </section>
@@ -1028,7 +1050,7 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div id="lBody" role="rowgroup"></div>
     </div>
     <div class="acts"><button type="button" class="ghost" id="lMore">Дагы көрсөтүү</button></div>
-    <p class="small">Батирлер, аянттар, баалар жана абалы — мисал, куруучудан такталат.</p>
+    <p class="small">Батирлер, аянттар, баалар жана абалы мисал катары көрсөтүлгөн.</p>
   </div>
 </section>
 
@@ -1043,17 +1065,18 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div class="plz-list">
         <div class="plz-item">
           <h3 class="t3">Коммерциялык жайлар</h3>
-          <p>Биринчи жана экинчи кабаттарда көчөгө караган витриналуу дүкөндөр жана кеңселер. Аянттар жана баалар <span class="tbd">такталууда</span></p>
+          <p>Биринчи жана экинчи кабаттарда көчөгө караган витриналуу дүкөндөр жана кеңселер. Аянттары жана баалары — сатуу бөлүмүндө.</p>
           <div class="acts"><button type="button" class="ghost" data-open="lead" data-what="DOST PLAZA: жай сатып алуу">Сатып алуу тууралуу билүү</button><button type="button" class="ghost" data-open="lead" data-what="DOST PLAZA: жай ижарасы">Ижара тууралуу билүү</button></div>
         </div>
         <div class="plz-item">
           <h3 class="t3">Жер астындагы паркингдеги орундар</h3>
-          <p>DOST PLAZA галереясындагы арка аркылуу кирүү. Сатуу жана ижара баалары <span class="tbd">такталууда</span></p>
+          <p>DOST PLAZA галереясындагы арка аркылуу кирүү. Сатуу жана ижара баалары — сатуу бөлүмүндө.</p>
           <div class="acts"><button type="button" class="ghost" data-open="lead" data-what="Паркинг: орун сатып алуу">Сатып алуу тууралуу билүү</button><button type="button" class="ghost" data-open="lead" data-what="Паркинг: орун ижарасы">Ижара тууралуу билүү</button></div>
         </div>
       </div>
     </div>
-    <div class="pschemes">
+    <div class="pschemes" id="pschemes">
+      <button type="button" class="ghost mMore" data-more="pschemes">Жайлардын жана паркингдин схемаларын көрсөтүү</button>
       <div class="pscheme"><div class="pcap"><span class="cap">Жайлардын схемасы · үлгү</span><div class="row" id="plzFl"><button type="button" class="chip on" data-f="1" aria-pressed="true">1-кабат</button><button type="button" class="chip" data-f="2" aria-pressed="false">2-кабат</button></div></div><div class="pbox" id="plzBox" tabindex="0"></div><p class="small" id="plzNote"></p></div>
       <div class="pscheme"><div class="pcap"><span class="cap">Паркингдин схемасы · үлгү</span></div><div class="pbox" id="pkBox" tabindex="0"></div><p class="small" id="pkNote"></p></div>
     </div>
@@ -1064,14 +1087,14 @@ body.athero #dots{opacity:0;visibility:hidden}
   <div class="wrap">
     <div class="head">
       <div><h2 class="h2">«Аполлон» кантип курулуп жатат</h2></div>
-      <p class="lead">Тапшыруу пландагыдай 2026-жылдын IV чейрегинде <span class="tbd">такталууда</span>. Курулуштан сүрөт-отчётторду куруучу Instagramга жарыялайт <a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">@dostkurulush</a>.</p>
+      <p class="lead">Бүткөн этаптар 2026-жылдын 11-июлундагы сүрөттөр боюнча белгиленди. Курулуштун жаңы сүрөттөрүн куруучу Instagramга жарыялайт <a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">@dostkurulush</a>.</p>
     </div>
     <ol class="steps">
-      <li><i class="num">01</i><b>Котлован жана жер астындагы паркинг</b></li>
-      <li><i class="num">02</i><b>Монолит каркас</b></li>
-      <li><i class="num">03</i><b>Кыш дубалдар жана чатыр</b></li>
-      <li><i class="num">04</i><b>Фасад, терезелер, инженердик тармактар</b></li>
-      <li><i class="num">05</i><b>Үйдү тапшыруу</b><em>2026-ж. IV чейрек, пландагыдай <span class="tbd">такталууда</span></em></li>
+      <li class="done"><i class="num">01<span class="st">даяр</span></i><b>Котлован жана жер астындагы паркинг</b></li>
+      <li class="done"><i class="num">02<span class="st">даяр</span></i><b>Монолит каркас</b></li>
+      <li class="now"><i class="num">03<span class="st">жүрүп жатат</span></i><b>Кыш дубалдар жана чатыр</b></li>
+      <li class="now"><i class="num">04<span class="st">жүрүп жатат</span></i><b>Фасад, терезелер, инженердик тармактар</b></li>
+      <li><i class="num">05</i><b>Үйдү тапшыруу</b><em>Мөөнөтүн сатуу бөлүмү айтат</em></li>
     </ol>
     <div class="bphotos">
       <h3 class="t3">Курулуштан сүрөттөр</h3>
@@ -1083,7 +1106,7 @@ body.athero #dots{opacity:0;visibility:hidden}
         <figure data-y="2026" data-m="1"><img loading="lazy" decoding="async" src="img/stroy_2.webp" width="720" height="900" alt="Кыш дубалдуу үйдүн каркасы, дрондон көрүнүш"><figcaption><b class="num">2026-жылдын 2-январы</b>Каркас жана кыш дубалдар</figcaption></figure>
         <figure data-y="2025" data-m="0"><img loading="lazy" decoding="async" src="img/stroy_1.webp" width="720" height="900" alt="Курулуш аянты: төмөнкү кабаттардын жабуусун арматуралоо"><figcaption><b class="num">2025-жыл</b>Каркастын башталышы</figcaption></figure>
       </div>
-      <p class="small">Кадрлар куруучунун Instagramдагы @dostkurulush видеолорунан алынган. Учурдагы этап <span class="tbd">такталууда</span></p>
+      <p class="small">Кадрлар куруучунун Instagramдагы @dostkurulush видеолорунан алынган.</p>
     </div>
     <div class="docs">
       <div><h3 class="t3">Документтер</h3><p class="lead" style="margin-top:14px;font-size:16px">Үйдүн документтерин сатуу бөлүмүндө көрсөтөбүз же сурам боюнча жөнөтөбүз.</p>
@@ -1114,14 +1137,13 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div><h3 class="cap">Курулуп жатат</h3><ul>
         <li><b><a href="#apollon">«Аполлон» ТЖК</a></b><span>Манас пр., 47а</span></li>
         <li><b>«Жаңы Көк-Арт» ТЖК</b><span>Көк-Арт мкр.</span></li>
-        <li><b>«Жетиген-2» ТЖК</b><span>дареги такталууда</span></li></ul></div>
+        <li><b>«Жетиген-2» ТЖК</b></li></ul></div>
       <div><h3 class="cap">Курулуп бүткөн</h3><ul>
         <li><b>«Гималай» ТЖК</b><span>Мамыр Баатыр көч., 19</span></li>
         <li><b>«Мурас» ТЖК</b><span>Токтогул көч., 18</span></li>
         <li><b>«Жаңы-Доор» ТЖК</b><span>Манас көч.</span></li>
         <li><b>«Голливуд 4» таунхаустары</b><span>Ленин көч., 189</span></li></ul></div>
     </div>
-      <p class="small">Башка үйлөрдүн сүрөттөрү жана маалыматы <span class="tbd">такталууда</span></p>
     </div>
   </div>
 </section>
@@ -1134,7 +1156,7 @@ body.athero #dots{opacity:0;visibility:hidden}
     </div>
     <ol class="steps buy">
       <li><i class="num">01</i><b>Батир тандаңыз</b><em>Үйдүн сүрөтүнөн, тизмеден же 3D-турдан.</em></li>
-      <li><i class="num">02</i><b>Брондоңуз</b><em>Өтүнмө калтырыңыз: менеджер кайра чалып, батирди сизге бекитет. Брондоонун шарттары <span class="tbd">такталууда</span></em></li>
+      <li><i class="num">02</i><b>Брондоңуз</b><em>Өтүнмө калтырыңыз: менеджер кайра чалып, батирди сизге бекитет.</em></li>
       <li><i class="num">03</i><b>Келишимге кол коюңуз</b><em>«Дост-Курулуш» ЖЧК менен түз, сатуу бөлүмүндө.</em></li>
       <li><i class="num">04</i><b>Төлөңүз</b><em>Дароо же бөлүп: алгачкы төлөм 30&nbsp;%-дан.</em></li>
     </ol>
@@ -1149,7 +1171,7 @@ body.athero #dots{opacity:0;visibility:hidden}
       <ul class="ticks">
         <li><b class="num">0&nbsp;%</b><span>ашыкча төлөм: батирдин баасын гана төлөйсүз</span></li>
         <li><b class="num">30&nbsp;%-дан</b><span>алгачкы төлөм</span></li>
-        <li><b class="num" data-term="# айга чейин">36 айга чейин</b><span>бөлүп төлөө мөөнөтү <span class="tbd">такталууда</span></span></li>
+        <li><b class="num" data-term="# айга чейин">36 айга чейин</b><span>бөлүп төлөө мөөнөтү</span></li>
         <li><b>Банксыз</b><span>келишим куруучу менен түз, ортомчусуз</span></li>
       </ul>
     </div>
@@ -1164,7 +1186,7 @@ body.athero #dots{opacity:0;visibility:hidden}
         <div>Батирдин баасы<b id="rTotal"></b></div>
         <div class="big">Айына<b id="rMonth"></b></div>
       </div>
-      <div class="small" style="margin:0">«Аполлон» ТЖКнын баасы боюнча эсеп — 1 м² үчүн кеминде <span data-som="70000"></span> <span class="tbd">такталууда</span>. Батирдин так баасын сатуу бөлүмү айтат.</div>
+      <div class="small" style="margin:0">Болжолдуу эсеп: 1 м² үчүн кеминде <span data-som="70000"></span>, мөөнөтү <span data-term="# айга чейин">36 айга чейин</span>. Так шарттарды сатуу бөлүмү айтат.</div>
       <button type="button" class="cta" data-open="lead" id="calcLead">Так эсеп алуу</button>
       <a class="wa" id="calcWa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.2l-.4-.3Z"/></svg>WhatsApp аркылуу жөнөтүү</a>
     </form>
@@ -1180,17 +1202,18 @@ body.athero #dots{opacity:0;visibility:hidden}
       <p class="lead">Жооп таппадыңызбы? Чалыңыз же жазыңыз, сатуу бөлүмү жооп берет.</p>
       <div class="acts"><button type="button" class="ghost" data-open="lead" data-what="«Аполлон» ТЖК боюнча суроо">Суроо берүү</button></div>
     </div>
-    <div class="faq">
-      <details><summary>Алгачкы төлөм жана бөлүп төлөө мөөнөтү кандай?</summary><p>Алгачкы төлөм — 30&nbsp;%-дан. Мөөнөтү — <span data-term="# айга чейин">36 айга чейин</span> <span class="tbd">такталууда</span>. Төлөмдү <a href="#pay">калькулятордо</a> эсептесеңиз болот.</p></details>
+    <div class="faq" id="faqList">
+      <details><summary>Алгачкы төлөм жана бөлүп төлөө мөөнөтү кандай?</summary><p>Алгачкы төлөм — 30&nbsp;%-дан. Мөөнөтү — <span data-term="# айга чейин">36 айга чейин</span>, так шарттарды сатуу бөлүмү айтат. Төлөмдү <a href="#pay">калькулятордо</a> эсептесеңиз болот.</p></details>
       <details><summary>Батирди ипотека менен сатып алса болобу?</summary><p>Жок. Батирди дароо же куруучудан бөлүп төлөө менен сатып алсаңыз болот.</p></details>
-      <details><summary>Үй качан тапшырылат?</summary><p>Пландагыдай — 2026-жылдын IV чейрегинде <span class="tbd">такталууда</span></p></details>
-      <details><summary>Батирлер оңдолгон абалда сатылабы?</summary><p>Оңдоо шарттары <span class="tbd">такталууда</span> Оңдолгон 2 бөлмөлүү батирдин мисалын 3D-турдан көрсөңүз болот.</p></details>
-      <details><summary>Унаа токтотуучу жай барбы?</summary><p>Ооба, үйдүн астында жер астындагы паркинг бар. Орундар сатылат жана ижарага берилет, баалары <span class="tbd">такталууда</span></p></details>
+      <details><summary>Үй качан тапшырылат?</summary><p>Тапшыруу мөөнөтүн сатуу бөлүмү айтат: +996 772 023 333. Кайсы этаптар бүткөнүн <a href="#build">курулуш бөлүмүнөн</a> көрсөңүз болот.</p></details>
+      <details><summary>Батирлер оңдолгон абалда сатылабы?</summary><p>Бул тууралуу сатуу бөлүмү айтып берет. Оңдолгон батирдин мисалын 3D-турдан көрсөңүз болот.</p></details>
+      <details><summary>Унаа токтотуучу жай барбы?</summary><p>Ооба, үйдүн астында жер астындагы паркинг бар. Орундар сатылат жана ижарага берилет, баалары — сатуу бөлүмүндө.</p></details>
       <details><summary>DOST PLAZAдан жай сатып алса же ижарага алса болобу?</summary><p>Ооба, алгачкы эки кабаттагы жайлар сатылат жана ижарага берилет. Аянттары жана баалары — сатуу бөлүмүндө.</p></details>
       <details><summary>Үйдүн кандай документтери бар?</summary><p>Курулушка уруксатты жана жер документтерин сатуу бөлүмүндө көрсөтөбүз же сурам боюнча жөнөтөбүз.</p></details>
       <details><summary>Баалар кайсы валютада?</summary><p>Бардык баалар сом менен көрсөтүлгөн. Кыргыз Республикасынын мыйзамы боюнча батирлер сом менен гана сатылат.</p></details>
       <details><summary>Үйдүн жанында эмнелер бар?</summary><p>Жөө барчу аралыкта супермаркет, № 9 мектеп, эки бала бакча, сутка бою иштеген дарыкана, парк, мечит жана университет бар. Толугураак — «Жакын жерде» бөлүмүндө.</p></details>
       <details><summary>Үйдү кантип көрсө болот?</summary><p>Объектке келиңиз: Манас проспекти, 47а. Келүү убактысын сатуу бөлүмү менен +996 772 023 333 телефону аркылуу макулдашыңыз.</p></details>
+      <button type="button" class="ghost mMore" data-more="faqList">Бардык суроолор</button>
     </div>
   </div>
 </section>
@@ -1204,8 +1227,7 @@ body.athero #dots{opacity:0;visibility:hidden}
           <div><dt>Телефондор</dt><dd class="num"><a href="tel:+996772023333">+996 772 023 333</a><br><a href="tel:+996552023333">+996 552 023 333</a></dd></div>
           <div><dt>WhatsApp</dt><dd class="num"><a href="https://wa.me/996772023333" target="_blank" rel="noopener">+996 772 023 333</a></dd></div>
           <div><dt>«Аполлон» ТЖК</dt><dd>Манас пр., 47а, Манас (Жалал-Абад)</dd></div>
-          <div><dt>Сатуу кеңсеси</dt><dd>Манас көч., 78 <span class="tbd">такталууда</span></dd></div>
-          <div><dt>Иш убактысы</dt><dd><span class="tbd" style="margin:0">такталууда</span></dd></div>
+          <div><dt>Сатуу кеңсеси</dt><dd>Манас көч., 78. Келерден мурда чалыңыз</dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">@dostkurulush</a></dd></div>
         </dl>
       </div>
@@ -1226,11 +1248,12 @@ body.athero #dots{opacity:0;visibility:hidden}
   </div></div>
   <div class="scr"><div class="wrap">
     <figure class="map" style="margin-left:0;margin-right:0">
-      <picture><source type="image/webp" srcset="img/rayon-640.webp 640w, img/rayon-960.webp 960w, img/rayon-1600.webp 1600w" sizes="(max-width:760px) 200vw, min(1160px, 100vw)"><img src="img/rayon.jpg" width="1600" height="800" alt="«Аполлон» үйү жана айланасы, жогорудан көрүнүшү" loading="lazy"></picture>
+      <picture><source type="image/webp" srcset="img/xarita-800.webp 800w, img/xarita-1600.webp 1600w" sizes="(max-width:760px) 200vw, min(1160px, 100vw)"><img src="img/xarita-1600.jpg" width="1600" height="800" alt="Карта: «Аполлон» ТЖК, Манас проспекти, 47а" loading="lazy"></picture>
+      <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Карта: © OpenStreetMap катышуучулары</a>
       <div class="pin"><span>«Аполлон» ТЖК, Манас пр., 47а</span><i></i><s></s></div>
       <div class="acts">
-        <a class="ghost" href="https://2gis.kg/dzhalal-abad/search/%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9C%D0%B0%D0%BD%D0%B0%D1%81%D0%B0%2047%D0%B0" target="_blank" rel="noopener">2GISте ачуу</a>
-        <a class="ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9C%D0%B0%D0%BD%D0%B0%D1%81%D0%B0%2047%D0%B0%2C%20%D0%94%D0%B6%D0%B0%D0%BB%D0%B0%D0%BB-%D0%90%D0%B1%D0%B0%D0%B4" target="_blank" rel="noopener">Google Карталар</a>
+        <a class="ghost" href="https://2gis.kg/dzhalal-abad/geo/70030076841542887" target="_blank" rel="noopener">2GISте ачуу</a>
+        <a class="ghost" href="https://www.google.com/maps/search/?api=1&amp;query=40.938031%2C72.962922" target="_blank" rel="noopener">Google Карталар</a>
       </div>
     </figure>
   </div></div>
@@ -1245,7 +1268,7 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div><h2>«Аполлон» ТЖК</h2><a href="#apollon">Батир тандоо</a><a href="#list">Бардык батирлер</a><a href="#about">Үй жөнүндө</a><a href="#pay">Бөлүп төлөө</a><a href="#plaza">DOST PLAZA жана паркинг</a><a href="#build">Курулуш жана документтер</a></div>
       <div><h2>Байланыш</h2><a class="num" href="tel:+996772023333">+996 772 023 333</a><a class="num" href="tel:+996552023333">+996 552 023 333</a><a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
-    <div class="copy"><span>© 2026 «Дост-Курулуш» ЖЧК</span><span>Демо-версия. «Аполлон» ТЖКнын батирлери, баалары жана мөөнөттөрү — мисал, такталат. Сүрөттөр — визуализация.</span></div>
+    <div class="copy"><span>© 2026 «Дост-Курулуш» ЖЧК</span><span>Демо-версия. «Аполлон» ТЖКнын батирлери, аянттары, баалары жана шарттары мисал катары көрсөтүлгөн. Сүрөттөр — визуализация.</span></div>
   </div>
 </footer>
 
@@ -1295,11 +1318,11 @@ const waShare = (text) => `https://wa.me/?text=${encodeURIComponent(text)}`;   /
 const pageLink = (hash) => /^https?:$/.test(location.protocol) ? location.origin + location.pathname + hash : '';
 const KV = +(new URLSearchParams(location.search).get('kv')) || 0;
 // ---- more of the site: strings for the flat page, the viewing request, the drawings of the premises and the parking ----
-const NX = { due: 'Тапшыруу', dueV: '2026-ж. IV чейрек', ceil: 'Шыптын бийиктиги', ceilV: '3 м', fin: 'Жасалгасы', tbd: 'такталууда',
+const NX = { due: 'Дубалдары', dueV: 'кыш', ceil: 'Шыптын бийиктиги', ceilV: '3 м', fin: 'Классы', finV: 'комфорт',
   yAll: 'Баары', mon: ['', 'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
   vH: 'Көрүүгө жазылуу', vNote: 'Жолугуша турган жерди жана күндү тандаңыз. Менеджер кайра чалып, убакытты ырастайт.', vWhere: 'Кайда жолугабыз', vOffice: 'Сатуу бөлүмүндө', vSite: 'Объектте, Манас пр., 47а', vDay: 'Күн', vTime: 'Ыңгайлуу убакыт', vT: ['Эртең менен', 'Күндүз', 'Кечинде'], vSend: 'Жазылуу', vWhat: 'Көрүү',
-  pkN: 'Орундардын саны жана жайгашуусу үлгү катары көрсөтүлгөн, куруучудан такталат. Орун тууралуу суроо үчүн аны басыңыз.', pkIn: 'Кирүү', pkSp: 'Орун', pkWhat: 'Паркинг: орун №', pkAria: 'Жер астындагы паркингдин схемасынын үлгүсү', drive: 'Өтмөк',
-  plN: 'Жайлар жана алардын аянты үлгү катары көрсөтүлгөн, куруучудан такталат. Жай тууралуу суроо үчүн аны басыңыз.', plU: 'Жай', plArch: ['Арка,', 'паркингге кирүү'], plLobby: ['Турак бөлүккө', 'кире бериш'], plStair: ['Тепкич', 'жана лифт'], plStreet: 'Көчө', plYard: 'Короо', plGal: 'Галерея', plWhat: 'DOST PLAZA: жай №', plAria: (f) => `DOST PLAZA жайларынын схемасынын үлгүсү, ${f}-кабат`, fl: 'кабат',
+  pkN: 'Орундардын саны жана жайгашуусу үлгү катары көрсөтүлгөн. Орун тууралуу суроо үчүн аны басыңыз.', pkIn: 'Кирүү', pkSp: 'Орун', pkWhat: 'Паркинг: орун №', pkAria: 'Жер астындагы паркингдин схемасынын үлгүсү', drive: 'Өтмөк',
+  plN: 'Жайлар жана алардын аянты үлгү катары көрсөтүлгөн. Жай тууралуу суроо үчүн аны басыңыз.', plU: 'Жай', plArch: ['Арка,', 'паркингге кирүү'], plLobby: ['Турак бөлүккө', 'кире бериш'], plStair: ['Тепкич', 'жана лифт'], plStreet: 'Көчө', plYard: 'Короо', plGal: 'Галерея', plWhat: 'DOST PLAZA: жай №', plAria: (f) => `DOST PLAZA жайларынын схемасынын үлгүсү, ${f}-кабат`, fl: 'кабат',
   kvH: (fl) => `${fl.rooms} бөлмөлүү батир, ${String(fl.area).replace('.', ',')} м²`, kvS: (fl) => `«Аполлон» ТК, Манас пр., 47а · ${fl.floor}-кабат · № ${fl.id}`, kvTitle: (fl) => `№ ${fl.id} батир, ${fl.rooms} бөлмө, ${String(fl.area).replace('.', ',')} м² — «Аполлон» ТК`, kvNo: 'Мындай батир жок', kvOpen: 'Батирдин барагын ачуу', kvPrint: 'Басып чыгаруу' };
 const flatLink = (fl) => { const b = pageLink(''); return b ? `${b}?kv=${fl.id}` : ''; };   // every flat has its own address: index.html?kv=12
 const waBtn = (text) => `<a class="wa" href="${waShare(text)}" target="_blank" rel="noopener">${WA_SVG}WhatsApp аркылуу жөнөтүү</a>`;
@@ -1653,9 +1676,9 @@ function renderFloor(){
   });
 }
 // ---- one flat as a drawing with room areas: a sample layout until the developer's plans arrive ----
-// the flat is drawn PL.R metres deep, as on the floor plan, and as wide as its area needs; 2-room flats show the top view of the 3D flat instead
-const FX = { h: 'Батирдин планировкасы · үлгү', note: 'Бөлмөлөр жана алардын аянты үлгү катары көрсөтүлгөн. Так планировканы куруучу берет.', balc: 'Балкон', store: 'Гардероб', aria: (fl) => `Планировканын үлгүсү: ${fl.rooms} бөлмөлүү батир, ${String(fl.area).replace('.', ',')} м²`, h2: '2 бөлмөлүү батирдин планировкасы · үлгү, 64,2 м², үстүнөн көрүнүш', alt2: '2 бөлмөлүү батирдин планировкасынын үлгүсү, үстүнөн көрүнүш' };
-const FSETS = { 1: { ext: ROOMSETS[1].ext, inn: [[0, 0.30, ROOMSETS[1].inn[0][2]], [0.30, 0.72, ROOMSETS[1].inn[1][2]], [0.72, 1, FX.store]] }, 3: ROOMSETS[3] };
+// the flat is drawn PL.R metres deep, as on the floor plan, and as wide as its area needs
+const FX = { h: 'Батирдин планировкасы · үлгү', note: 'Бөлмөлөр жана алардын аянты үлгү катары көрсөтүлгөн. Так планировканы куруучу берет.', balc: 'Балкон', store: 'Гардероб', aria: (fl) => `Планировканын үлгүсү: ${fl.rooms} бөлмөлүү батир, ${String(fl.area).replace('.', ',')} м²` };
+const FSETS = { 1: { ext: ROOMSETS[1].ext, inn: [[0, 0.30, ROOMSETS[1].inn[0][2]], [0.30, 0.72, ROOMSETS[1].inn[1][2]], [0.72, 1, FX.store]] }, 2: ROOMSETS[2], 3: ROOMSETS[3] };
 function flatSVG(fl, avail){
   const set = FSETS[fl.rooms]; if (!set) return '';
   const R = PL.R, E = PL.E, w = fl.area / R, BAL = 1.1, m = 10;
@@ -1691,11 +1714,9 @@ function flatSVG(fl, avail){
   return `<svg class="dwg full" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${FX.aria(fl)}"><rect class="paper" x="0" y="0" width="${W}" height="${H}" rx="4"/>${balc}
     <rect class="af" x="${f1(X(0))}" y="${f1(Y(0))}" width="${f1(w * s)}" height="${f1(R * s)}"/>${parts}<rect class="ow" fill="none" stroke-width="8" x="${f1(X(0))}" y="${f1(Y(0))}" width="${f1(w * s)}" height="${f1(R * s)}"/>${open}${labels}</svg>`;
 }
-const flatPlan = (fl, avail) => fl.rooms === 2
-  ? `<figure class="fplan"><figcaption class="cap">${FX.h2}</figcaption><img loading="lazy" decoding="async" src="img/kv_tepadan-960.webp" width="960" height="542" alt="${FX.alt2}"></figure>`
-  : `<figure class="fplan"><figcaption class="cap">${FX.h}</figcaption>${flatSVG(fl, avail)}<p class="small">${FX.note}</p></figure>`;
+const flatPlan = (fl, avail) => `<figure class="fplan"><figcaption class="cap">${FX.h}</figcaption>${flatSVG(fl, avail)}<p class="small">${FX.note}</p></figure>`;
 // ---- online booking: my requests are marked in this browser only; the status on the site changes after the manager confirms ----
-const BK = { loc: 'ru-RU', close: 'Жабуу', h: 'Батирди брондоо', step1: '1-кадам (2ден) · Батир жана төлөм', step2: '2-кадам (2ден) · Байланыш маалыматыңыз', pay_h: 'Кантип төлөйсүз', pay_i: 'Ашыкча төлөмсүз бөлүп төлөө', pay_i_d: (a, b) => `Биринчи төлөм ${a}, андан кийин айына ${b}`, pay_f: 'Толук сумманы дароо', terms: 'Брондун мөөнөтү жана шарттары куруучудан такталат.', next: 'Улантуу', back: 'Артка', send: 'Брондоо өтүнмөсүн жөнөтүү', ok_h: 'Брондоо өтүнмөсү жөнөтүлдү', ok_t: 'Менеджер кайра чалып, бронду ырастайт. Ырасталгандан кийин батир сайтта «Брондолгон» статусун алат.', demo_h: 'Брондоо өтүнмөсү даяр', demo_t: 'Сайттан өтүнмө кабыл алуу али туташтырылууда. Өтүнмөнү WhatsApp аркылуу жөнөтүңүз — тексти даяр. Менеджер бронду ырастайт, батир сайтта «Брондолгон» статусун алат.', what: 'Онлайн брондоо', payw: 'Төлөм', mine: (d) => `Бул батирди брондоого ${d} өтүнмө калтырдыңыз. Менеджер аны телефон аркылуу ырастайт.`, cancel: 'Белгини алып салуу' };
+const BK = { loc: 'ru-RU', close: 'Жабуу', h: 'Батирди брондоо', step1: '1-кадам (2ден) · Батир жана төлөм', step2: '2-кадам (2ден) · Байланыш маалыматыңыз', pay_h: 'Кантип төлөйсүз', pay_i: 'Ашыкча төлөмсүз бөлүп төлөө', pay_i_d: (a, b) => `Биринчи төлөм ${a}, андан кийин айына ${b}`, pay_f: 'Толук сумманы дароо', terms: 'Брондун мөөнөтүн жана шарттарын менеджер ырастайт.', next: 'Улантуу', back: 'Артка', send: 'Брондоо өтүнмөсүн жөнөтүү', ok_h: 'Брондоо өтүнмөсү жөнөтүлдү', ok_t: 'Менеджер кайра чалып, бронду ырастайт. Ырасталгандан кийин батир сайтта «Брондолгон» статусун алат.', demo_h: 'Брондоо өтүнмөсү даяр', demo_t: 'Сайттан өтүнмө кабыл алуу али туташтырылууда. Өтүнмөнү WhatsApp аркылуу жөнөтүңүз — тексти даяр. Менеджер бронду ырастайт, батир сайтта «Брондолгон» статусун алат.', what: 'Онлайн брондоо', payw: 'Төлөм', mine: (d) => `Бул батирди брондоого ${d} өтүнмө калтырдыңыз. Менеджер аны телефон аркылуу ырастайт.`, cancel: 'Белгини алып салуу' };
 let BOOK = {}; try { BOOK = JSON.parse(localStorage.getItem('book') || '{}') || {}; } catch (_) {}
 const saveBook = () => { try { localStorage.setItem('book', JSON.stringify(BOOK)); } catch (_) {} };
 // ---- flat card extras: a link to share and similar free flats (same rooms, nearest area) ----
@@ -1708,7 +1729,7 @@ function cardExtra(c, fl){
   if (b2 && BOOK[fl.id]) b2.insertAdjacentHTML('beforebegin', `<div class="mybook" role="status">${BK.mine(new Date(BOOK[fl.id]).toLocaleDateString(BK.loc))} <button type="button" data-unbook="${fl.id}">${BK.cancel}</button></div>`);
   const full = c.id !== 'card';   // the panel on the photo stays short: the layout and similar flats are in the floor-plan window
   const fa = full && c.querySelector('.facts');
-  if (fa) fa.insertAdjacentHTML('afterend', `<div class="facts f2"><div>${NX.due}<b>${NX.dueV}<span class="tbd">${NX.tbd}</span></b></div><div>${NX.ceil}<b class="num">${NX.ceilV}</b></div><div>${NX.fin}<b><span class="tbd">${NX.tbd}</span></b></div></div>`);
+  if (fa) fa.insertAdjacentHTML('afterend', `<div class="facts f2"><div>${NX.due}<b>${NX.dueV}</b></div><div>${NX.ceil}<b class="num">${NX.ceilV}</b></div><div>${NX.fin}<b>${NX.finV}</b></div></div>`);
   c.insertAdjacentHTML('beforeend', (full ? flatPlan(fl, c.clientWidth) : '') + (full && !KV && link ? `<a class="tlink" href="?kv=${fl.id}">${NX.kvOpen}</a>` : '') + (KV ? `<button type="button" class="ghost kvprint">${NX.kvPrint}</button>` : '') + (link ? `<button type="button" class="ghost xshare" data-share="${fl.id}">${XL.share}</button>` : '') +
     (full && sim.length ? `<div class="xsim"><div class="cap">${XL.similar}</div>${sim.map((x) => KV ? `<a class="xs" href="?kv=${x.id}"><span class="num">№ ${x.id}</span><span>${x.floor} ${XL.fl}</span><span class="num">${String(x.area).replace('.', ',')} м²</span><b class="num">${money(x.area * x.ppsm)}</b></a>` : `<button type="button" class="xs" data-plan="${x.id}"><span class="num">№ ${x.id}</span><span>${x.floor} ${XL.fl}</span><span class="num">${String(x.area).replace('.', ',')} м²</span><b class="num">${money(x.area * x.ppsm)}</b></button>`).join('')}</div>` : ''));
 }
@@ -1726,16 +1747,16 @@ function renderCard(){
     <div class="t"><h3><span class="num">№ ${fl.id}</span> батир</h3><span class="status ${fl.status}">${ST[fl.status]}</span></div>
     <div class="facts"><div>Кабат<b class="num">${fl.floor}</b></div><div>Бөлмө<b class="num">${fl.rooms}</b></div><div>Аянты<b class="num">${String(fl.area).replace('.', ',')} м²</b></div></div>
     <div class="price"><span class="cap">Баасы</span><b class="num">${money(total)}</b></div>
-    <div class="pay">м² үчүн ${money(fl.ppsm)}. Бөлүп төлөө: алгачкы төлөм ${FIRST} % — <b class="num">${money(first)}</b>, андан кийин ${TERM} айга чейин айына <b class="num">${money(month)}</b> <span class="tbd">такталууда</span>. Башка мөөнөт — <a href="#pay">калькулятордо</a></div>
+    <div class="pay">м² үчүн ${money(fl.ppsm)}. Бөлүп төлөө: алгачкы төлөм ${FIRST} % — <b class="num">${money(first)}</b>, андан кийин ${TERM} айга чейин айына <b class="num">${money(month)}</b>. Башка мөөнөт — <a href="#pay">калькулятордо</a></div>
     ${leadBtns(fl)}
     ${waBtn(waFlat(fl))}
-    ${fl.rooms === 2 ? `<a class="tlink" href="${TOUR}">Батирди 3D форматта көрүү</a>` : `<div class="soon">${fl.rooms} бөлмөлүү батирлердин 3D-туру даярдалууда. Азырынча 2 бөлмөлүүсүн көрсөңүз болот.</div>`}`;
+    <a class="tlink" href="${TOUR}">3D-тур: кабинети бар 2 бөлмөлүү батирдин мисалы</a>`;
   cardExtra(c, fl);
   rememberFlat(fl);
 }
 // the flat as a WhatsApp message: number, floor, area, price, payments and a link back to it
 const waFlat = (fl) => { const total = fl.area * fl.ppsm, first = total * FIRST / 100, month = (total - first) / TERM, link = flatLink(fl);
-  return `«Аполлон» ТЖК, № ${fl.id} батир: ${fl.floor}-кабат, ${fl.rooms} бөлмө, ${String(fl.area).replace('.', ',')} м². Баасы ${money(total)}. Бөлүп төлөө: алгачкы төлөм ${FIRST} % — ${money(first)}, андан кийин ${TERM} айга чейин айына ${money(month)} (мөөнөтү такталууда). Баалар — мисал, куруучудан такталат.${link ? '\n' + link : ''}`; };
+  return `«Аполлон» ТЖК, № ${fl.id} батир: ${fl.floor}-кабат, ${fl.rooms} бөлмө, ${String(fl.area).replace('.', ',')} м². Баасы ${money(total)}. Бөлүп төлөө: алгачкы төлөм ${FIRST} % — ${money(first)}, андан кийин ${TERM} айга чейин айына ${money(month)}. Баалар болжолдуу, так баасын сатуу бөлүмү айтат.${link ? '\n' + link : ''}`; };
 // booking and instalments are two different requests, so they get two buttons
 const flatText = (fl) => `№ ${fl.id} батир, ${fl.floor}-кабат, ${fl.rooms} бөлмө, ${String(fl.area).replace('.', ',')} м²`;
 function leadBtns(fl){ return `<div class="btn2">${fl.status === 'available' ? `<button class="cta" data-open="book" data-id="${fl.id}">Брондоо</button>` : `<button class="cta" data-open="lead" data-what="Брондоо: ${flatText(fl)}">Брондоо</button>`}<button class="ghost" data-open="lead" data-what="Бөлүп төлөө: ${flatText(fl)}">Бөлүп төлөө тууралуу билүү</button></div>`; }
@@ -1768,9 +1789,9 @@ function showPop(fl, x, y, pop = apop){
     <div class="t"><h3><span class="num">№ ${fl.id}</span> батир</h3><span class="status ${fl.status}">${ST[fl.status]}</span></div>
     <div class="meta num">${flatLine(fl)}</div>
     ${fl.status === 'sold' ? '' : `<div class="pr num">${money(total)}</div>`}
-    <div class="btns">${favBtn(fl.id)}<button class="cta" data-act="floor">Кабаттын планы</button><a class="ghost b3d" href="${TOUR}"${fl.rooms === 2 ? '' : ` aria-describedby="${nid}"`}>3D-тур</a></div>
+    <div class="btns">${favBtn(fl.id)}<button class="cta" data-act="floor">Кабаттын планы</button><a class="ghost b3d" href="${TOUR}" aria-describedby="${nid}">3D-тур</a></div>
     ${fl.status === 'sold' ? '' : waBtn(waFlat(fl))}
-    ${fl.rooms === 2 ? '' : `<p class="note" id="${nid}">Азырынча 3D-тур 2 бөлмөлүү батирде гана бар: ал оңдоонун мисалы катары ачылат.</p>`}`;
+    <p class="note" id="${nid}">3D-турда мисал көрсөтүлөт: кабинети бар 2 бөлмөлүү батир.</p>`;
   pop.hidden = false; rememberFlat(fl);
   const R = (pop === apop ? topSec : $('choose')).getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
   let px = x - R.left + 22, py = y - R.top - ph / 2;
@@ -1859,10 +1880,10 @@ function cardHTML(fl){
   return `<div class="t" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h4 style="margin:0;font-weight:400;font-size:22px"><span class="num">№ ${fl.id}</span> батир</h4><span style="display:flex;gap:8px;align-items:center"><span class="status ${fl.status}">${ST[fl.status]}</span>${favBtn(fl.id)}</span></div>
     <div class="facts"><div>Кабат<b class="num">${fl.floor}</b></div><div>Бөлмө<b class="num">${fl.rooms}</b></div><div>Аянты<b class="num">${String(fl.area).replace('.', ',')} м²</b></div></div>
     ${fl.status === 'sold' ? '' : `<div class="price"><span class="cap">Баасы</span><b class="num">${money(total)}</b></div>
-    <div class="pay">м² үчүн ${money(fl.ppsm)}. Бөлүп төлөө: алгачкы төлөм ${FIRST} % — <b class="num">${money(first)}</b>, андан кийин ${TERM} айга чейин айына <b class="num">${money(month)}</b> <span class="tbd">такталууда</span>. Башка мөөнөт — <a href="#pay">калькулятордо</a></div>
+    <div class="pay">м² үчүн ${money(fl.ppsm)}. Бөлүп төлөө: алгачкы төлөм ${FIRST} % — <b class="num">${money(first)}</b>, андан кийин ${TERM} айга чейин айына <b class="num">${money(month)}</b>. Башка мөөнөт — <a href="#pay">калькулятордо</a></div>
     ${leadBtns(fl)}
     ${waBtn(waFlat(fl))}`}
-    ${fl.rooms === 2 ? `<a class="tlink" href="${TOUR}">Батирди 3D форматта көрүү</a>` : `<a class="tlink" href="${TOUR}">3D-тур: 2 бөлмөлүү батирдин мисалы</a><div class="soon">${fl.rooms} бөлмөлүү батирлердин 3D-туру даярдалууда. Азырынча 2 бөлмөлүүсүн көрсөңүз болот.</div>`}`;
+    <a class="tlink" href="${TOUR}">3D-тур: кабинети бар 2 бөлмөлүү батирдин мисалы</a>`;
 }
 function drawSheet(){
   $('shTitle').textContent = `${shFloor}-кабат`;
@@ -2121,7 +2142,7 @@ function calc(){
   $('rTotal').textContent = `${money(total)}`;
   $('rMonth').textContent = p >= 100 ? '—' : `${money(month)}`;
   const cl = pageLink('#pay');
-  $('calcWa').href = waShare(`Бөлүп төлөө эсеби, «Аполлон» ТЖК: ${cFl ? `№ ${cFl.id} батир, ${cFl.floor}-кабат, ` : ''}${cRooms} бөлмө, ${String(area).replace('.', ',')} м². Баасы ${money(total)}, алгачкы төлөм ${p} % — ${money(first)}${p < 100 ? `, андан кийин ${term} ай бою айына ${money(month)}` : ''}. Эсеп болжолдуу, баалар куруучудан такталат.${cl ? '\n' + cl : ''}`);
+  $('calcWa').href = waShare(`Бөлүп төлөө эсеби, «Аполлон» ТЖК: ${cFl ? `№ ${cFl.id} батир, ${cFl.floor}-кабат, ` : ''}${cRooms} бөлмө, ${String(area).replace('.', ',')} м². Баасы ${money(total)}, алгачкы төлөм ${p} % — ${money(first)}${p < 100 ? `, андан кийин ${term} ай бою айына ${money(month)}` : ''}. Эсеп болжолдуу.${cl ? '\n' + cl : ''}`);
   const fabWa = document.querySelector('#fabMenu [data-ch="wa"]');
   if (fabWa) fabWa.href = cFl ? `https://wa.me/${WA}?text=${encodeURIComponent(`Саламатсызбы! «Аполлон» ТЖКдагы № ${cFl.id} батир кызыктырат: ${cFl.floor}-кабат, ${cFl.rooms} бөлмө, ${String(cFl.area).replace('.', ',')} м².`)}` : `https://wa.me/${WA}`;
   $('calcLead').dataset.what = `Бөлүп төлөө эсеби: ${cFl ? `№ ${cFl.id} батир, ` : ''}${cRooms} бөлмө, ${String(area).replace('.', ',')} м², алгачкы төлөм ${p} %${p < 100 ? `, ${term} ай` : ''}`;
@@ -2195,6 +2216,7 @@ function aOk(x){ const v = $('lArea').value; return v === '0' || (v === '1' ? x.
 $('lArea').addEventListener('change', () => { lShow = LSTEP(); renderList(); });
 $('lMore').addEventListener('click', () => { lShow += LSTEP(); renderList(); });
 $('nearMore').addEventListener('click', () => { document.querySelector('.near').classList.add('all'); });
+document.querySelectorAll('.mMore').forEach((b) => b.addEventListener('click', () => { const o = $(b.dataset.more); o.classList.add('all'); const n = o.querySelector('details:nth-of-type(6) summary, .pbox'); if (n) n.focus({ preventScroll: true }); }));
 function renderList(){
   const price = (x) => x.area * x.ppsm, k = $('lSort').value;
   const l = FLATS.filter((x) => (!lRooms || x.rooms === lRooms) && (!lFloor || x.floor === lFloor) && (!$('lFree').checked || x.status === 'available') && (!+$('lPrice').value || price(x) <= +$('lPrice').value) && aOk(x))

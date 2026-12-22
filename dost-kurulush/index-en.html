@@ -10,7 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dost Kurulush — construction company in Manas">
 <meta property="og:description" content="Homes in Manas since 2016. Apollon at 47a Manas Avenue: apartments on an interest-free instalment plan.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:url" content="https://davlatkhodzhaev-ui.github.io/dost-kurulush/index-en.html">
+<meta property="og:image" content="https://davlatkhodzhaev-ui.github.io/dost-kurulush/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -18,7 +19,7 @@
 <meta property="og:locale" content="en_GB">
 <meta name="theme-color" content="#F6F5F1">
 <meta name="twitter:card" content="summary_large_image">
-<!-- canonical and absolute og:image are added when the domain is chosen -->
+<!-- og:url and og:image carry the demo address: change them, and add canonical, when the domain is chosen -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Dost Kurulush","legalName":"Dost-Kurulush LLC","foundingDate":"2016","telephone":["+996772023333","+996552023333"],"address":{"@type":"PostalAddress","addressLocality":"Manas (Jalal-Abad)","addressCountry":"KG"},"sameAs":["https://www.instagram.com/dostkurulush/"]}</script>
 <link rel="preload" href="fonts/unbounded-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/golos-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -45,7 +46,7 @@
    COLOUR+TYPE: palette 4, linen #F6F5F1, deep sea blue #1B2636, brass #8A6A2E (see the tokens below); Unbounded for headings and figures, Golos Text for text (both carry Kyrgyz letters).
    RULES: no gradients, one corner radius, touch targets 44 px, text 12 px and up, contrast 4.5:1, sentence-case labels.
    LAYOUT: one scrolling page. Hero = photo + glass panel on the left; on phones the panel follows the photo.
-   DATA: only facts from open catalogues and the company's Instagram; flats, prices and terms are samples marked «уточняется». */
+   DATA: only facts from open catalogues and the company's Instagram; flats, prices and terms are samples said once: a note under each list and one line in the footer. */
 /* COLOUR, palette 4 (linen, sea blue, brass): 60 % linen for the menu and most sections, 30 % deep sea blue for #company, #list, #pay, #build and the footer (class dk),
    10 % brass only on the main button, selected things and the monthly payment. Text greys are the text colour at an alpha; on linen every alpha is 1.22 times the dark one. */
 :root{--r:4px;--disp:'Unbounded','Golos Text',system-ui,sans-serif;color-scheme:light;
@@ -241,8 +242,6 @@ body.picked #panel .sub{display:none}
 .head .lead{margin:0}
 .head.stack{grid-template-columns:minmax(0,1fr);gap:20px}
 .head.stack .lead{max-width:60ch}
-.tbd{font-size:14px;color:var(--mut);white-space:nowrap;margin-left:4px}
-.tbd::before{content:"("}.tbd::after{content:")"}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 @media (min-width:1001px){.top .acts{gap:10px}.top .acts a{padding:0 16px}}
 .small{font-size:14px;color:var(--faint);margin-top:16px}
@@ -342,7 +341,6 @@ h3.t3{font-family:var(--disp);font-weight:300;font-size:22px;line-height:1.25;ma
 .mybook{font-size:14px;line-height:1.45;padding:10px 12px;border-radius:var(--r);border:1px solid var(--brass)}
 .mybook button{background:none;border:0;padding:0;margin-left:4px;min-height:24px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .facts.f2{margin-top:-2px}
-.facts.f2 b .tbd{margin-left:0;display:block;white-space:normal}
 .bfil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
 .bfil .bsep{width:1px;height:24px;background:var(--line);margin:0 4px}
 .brow figure[hidden]{display:none}
@@ -407,10 +405,10 @@ a.xs{text-decoration:none;box-sizing:border-box}
 .lform .err{font-size:14px;color:var(--err);min-height:20px}
 .map{position:relative;margin-top:96px;border-radius:var(--r);overflow:hidden}
 .map img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
-.pin{position:absolute;left:48.1%;top:16.9%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .pin span{padding:8px 12px;border-radius:var(--r);font-size:14px;white-space:nowrap;background:var(--over);border:1px solid var(--line)}
-.pin i{width:1px;height:48px;background:#D3B074}
-.pin s{width:8px;height:8px;border-radius:50%;background:#D3B074;margin-top:-4px;box-shadow:0 0 0 6px rgba(226,201,160,.25)}
+.pin i{width:2px;height:28px;background:#1B2636}
+.pin s{width:8px;height:8px;border-radius:50%;background:#8A6A2E;margin-top:-4px;box-shadow:0 0 0 5px #F6F5F1,0 0 0 7px #1B2636}
 .map .acts{position:absolute;left:24px;bottom:24px;margin:0}
 .map .ghost{background:var(--over)}
 
@@ -680,7 +678,6 @@ body:has(#modal.open) #fab,body:has(#sheet.open) #fab{display:none}
   .map{margin-top:64px}
   .map{overflow:visible}
   .map img{aspect-ratio:1/1;border-radius:var(--r)}
-  .pin{left:46.3%}
   .pin span{font-size:14px;padding:4px 8px}
   .pin i{height:16px}
   .map .acts{position:static;margin-top:16px}
@@ -834,6 +831,31 @@ body.athero #dots{opacity:0;visibility:hidden}
 /* 320-374 px phones: list status, footer links and calculator result each get their own line */
 @media (max-width:374px){.lrow{grid-template-areas:"id rm act" "fl ar act" "pr pr act" "st st act"}.foot{grid-template-columns:1fr}}
 @media (max-width:420px){.res{grid-template-columns:1fr}}
+/* 22 Dec 2026: construction stages, flat statuses, floating bar, map, shorter phone page */
+.steps .st{display:inline-block;margin:0 0 0 12px;font-size:14px;color:var(--brass-text)}
+.steps .now .st{padding:2px 8px;border-radius:var(--r);background:var(--brass);color:var(--bg)}
+.steps li.done::before,.steps li.now::before{background:var(--brass);border-color:var(--brass)}
+.steps i{display:flex;align-items:center;min-height:26px}
+.status::before{width:10px;height:10px}
+.status.booked::before,.legend .bk{background:none !important;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.dwg .booked .af{fill:rgba(27,38,54,.24)}
+.shleg .lg-book{background:#BFBFBF}
+#fab{flex-flow:row wrap;justify-content:flex-end;align-items:center;max-width:calc(100vw - 32px)}
+#fab .fab-menu{position:absolute;right:0;bottom:calc(100% + 8px)}
+body.kvpage #favbar{display:none}
+.map .osm{position:absolute;right:0;bottom:0;padding:4px 8px;background:var(--over);color:var(--ink);font-size:14px;text-decoration:none}
+.mMore{display:none}
+@media (max-width:760px){
+  .s{padding:56px 0}
+  .top .tfacts,.princ{display:none}
+  .pschemes:not(.all) .pscheme,.faq:not(.all) details:nth-of-type(n+6){display:none}
+  .pschemes:not(.all),.faq:not(.all){display:block}
+  .pschemes:not(.all) .mMore,.faq:not(.all) .mMore{display:inline-flex;margin-top:16px}
+  .pschemes{margin-top:16px}
+  .plz-item .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.plz-item .acts .ghost{padding:0 8px}
+  .steps li{padding-bottom:20px}
+  .map .osm{position:static;display:block;padding:8px 0 0;background:none;color:var(--mut)}
+}
 </style>
 </head>
 <body>
@@ -882,7 +904,7 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div><b>2016</b><span>founded</span></div>
       <div><b>0%</b><span>extra charge for instalments</span></div>
       <div><b>9</b><span>floors in Apollon</span></div>
-      <div><b>63</b><span>apartments in the building <span class="tbd">to be confirmed</span></span></div>
+      <div><b>63</b><span>apartments in the building</span></div>
     </div>
   </div>
 </section>
@@ -909,16 +931,16 @@ body.athero #dots{opacity:0;visibility:hidden}
 <aside id="panel" class="glass">
   <div>
     <div class="ptitle">Apollon</div>
-    <div class="sub">Comfort class. Completion planned for Q4 2026 <span class="tbd">to be confirmed</span></div>
+    <div class="sub">Comfort class. 3-metre ceilings, concrete frame and brick</div>
   </div>
   <ol class="flow" id="flow" aria-label="Steps to choose an apartment"><li>1. Floor</li><li>2. Apartment</li><li>3. Request</li></ol>
   <div><div class="cap">Floor</div><div class="row" id="floors"></div></div>
   <div><div class="cap">Rooms</div><div class="row" id="rooms"></div></div>
-  <div class="legend"><span><i style="background:var(--free)"></i>Available</span><span><i style="background:var(--book)"></i>Reserved</span><span><i style="background:var(--sold)"></i>Sold</span></div>
+  <div class="legend"><span><i style="background:var(--free)"></i>Available</span><span><i class="bk"></i>Reserved</span><span><i style="background:var(--sold)"></i>Sold</span></div>
   <div class="count" id="count"></div>
   <div id="floorSec"></div>
   <div id="card"></div>
-  <div class="note">Prices, areas and availability are examples, to be confirmed by the developer. Floors 1 and 2 are the DOST PLAZA shopping gallery.</div>
+  <div class="note">Prices, areas and availability are examples. Floors 1 and 2 are the DOST PLAZA shopping gallery.</div>
 </aside>
 </div>
 </section>
@@ -935,9 +957,9 @@ body.athero #dots{opacity:0;visibility:hidden}
     </div>
     <div class="stats num">
       <div><b>9</b><span>floors, 2 of them DOST PLAZA</span></div>
-      <div><b>63</b><span>apartments <span class="tbd">to be confirmed</span></span></div>
-      <div><b>from <span data-som="70000"></span></b><span>per square metre <span class="tbd">to be confirmed</span></span></div>
-      <div><b>Q4 2026</b><span>planned completion <span class="tbd">to be confirmed</span></span></div>
+      <div><b>63</b><span>apartments</span></div>
+      <div><b>from <span data-som="70000"></span></b><span>per square metre</span></div>
+      <div><b>3 m</b><span>ceiling height</span></div>
     </div>
   </div></div>
   <div class="scr"><div class="wrap">
@@ -948,7 +970,7 @@ body.athero #dots{opacity:0;visibility:hidden}
         <figure><div class="ph"><picture><source type="image/webp" srcset="img/kocha_kech-640.webp 640w, img/kocha_kech-960.webp 960w, img/kocha_kech-1600.webp 1600w" sizes="(max-width:1000px) calc(100vw - 40px), 460px"><img src="img/kocha_kech.jpg" width="1600" height="900" alt="Apollon in the evening, street view" loading="lazy"></picture></div>
           <h3>DOST PLAZA downstairs</h3><p>Shops and offices on the first two floors: no need to drive anywhere for groceries.</p></figure>
         <ul>
-          <li><h3>Underground parking</h3><p>Parking right under the building. Terms for buying a space <span class="tbd">to be confirmed</span></p></li>
+          <li><h3>Underground parking</h3><p>Parking right under the building. Ask the sales office about buying a space.</p></li>
           <li><h3>Concrete and brick</h3><p>Monolithic reinforced concrete frame, brick walls, 3-metre ceilings.</p></li>
         </ul>
       </div>
@@ -978,14 +1000,14 @@ body.athero #dots{opacity:0;visibility:hidden}
   <div class="scr"><div class="wrap">
     <div class="head stack">
       <div><h2 class="h2">1-, 2- and 3-room apartments</h2></div>
-      <p class="lead">Choose an apartment on the photo, see where it is on the floor and its price. You can walk through the 2-room apartment in 3D.</p>
+      <p class="lead">Choose an apartment on the photo, see where it is on the floor and its price. You can walk through a sample apartment in 3D.</p>
     </div>
     <div class="types" id="types"></div>
-    <p class="small">Areas and prices are examples, to be confirmed by the developer.</p>
+    <p class="small">Areas and prices are examples.</p>
   </div></div>
   <div class="scr"><div class="wrap">
     <div class="galhead">
-      <div><h3 class="t3">What a 2-room apartment could look like</h3></div>
+      <div><h3 class="t3">Example: a 2-room apartment with a study</h3></div>
       <div class="galnav"><button id="gPrev" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button id="gNext" aria-label="Forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </div>
@@ -1000,7 +1022,7 @@ body.athero #dots{opacity:0;visibility:hidden}
   </div>
   <div class="wrap">
     <div class="acts"><a class="cta" href="tur/index-en.html">Walk through the apartment in 3D</a><a class="ghost" href="#choose">Choose an apartment on the photo</a><a class="ghost" href="docs/apollon_2k_planirovka_qr.pdf" download>Download the layout, PDF</a></div>
-    <p class="small">Rendering. Finishing of the apartments for sale <span class="tbd">to be confirmed</span></p>
+    <p class="small">Rendering. The sales office will tell you about the finishing of the apartments.</p>
   </div>
   </div>
 </section>
@@ -1026,7 +1048,7 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div id="lBody" role="rowgroup"></div>
     </div>
     <div class="acts"><button type="button" class="ghost" id="lMore">Show more</button></div>
-    <p class="small">Apartments, areas, prices and availability are examples, to be confirmed by the developer.</p>
+    <p class="small">Apartments, areas, prices and availability are examples.</p>
   </div>
 </section>
 
@@ -1041,17 +1063,18 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div class="plz-list">
         <div class="plz-item">
           <h3 class="t3">Commercial premises</h3>
-          <p>Shops and offices with street windows on the first and second floors. Areas and prices <span class="tbd">to be confirmed</span></p>
+          <p>Shops and offices with street windows on the first and second floors. Ask the sales office for areas and prices.</p>
           <div class="acts"><button type="button" class="ghost" data-open="lead" data-what="DOST PLAZA: buying premises">Ask about buying</button><button type="button" class="ghost" data-open="lead" data-what="DOST PLAZA: renting premises">Ask about renting</button></div>
         </div>
         <div class="plz-item">
           <h3 class="t3">Underground parking spaces</h3>
-          <p>Entry through the arch in the DOST PLAZA gallery. Sale and rent prices <span class="tbd">to be confirmed</span></p>
+          <p>Entry through the arch in the DOST PLAZA gallery. Ask the sales office for sale and rent prices.</p>
           <div class="acts"><button type="button" class="ghost" data-open="lead" data-what="Parking: buying a space">Ask about buying</button><button type="button" class="ghost" data-open="lead" data-what="Parking: renting a space">Ask about renting</button></div>
         </div>
       </div>
     </div>
-    <div class="pschemes">
+    <div class="pschemes" id="pschemes">
+      <button type="button" class="ghost mMore" data-more="pschemes">Show the plans of the premises and parking</button>
       <div class="pscheme"><div class="pcap"><span class="cap">Premises layout · sample</span><div class="row" id="plzFl"><button type="button" class="chip on" data-f="1" aria-pressed="true">Floor 1</button><button type="button" class="chip" data-f="2" aria-pressed="false">Floor 2</button></div></div><div class="pbox" id="plzBox" tabindex="0"></div><p class="small" id="plzNote"></p></div>
       <div class="pscheme"><div class="pcap"><span class="cap">Parking layout · sample</span></div><div class="pbox" id="pkBox" tabindex="0"></div><p class="small" id="pkNote"></p></div>
     </div>
@@ -1062,14 +1085,14 @@ body.athero #dots{opacity:0;visibility:hidden}
   <div class="wrap">
     <div class="head">
       <div><h2 class="h2">How Apollon is being built</h2></div>
-      <p class="lead">Completion is planned for Q4 2026 <span class="tbd">to be confirmed</span>. The developer posts photos from the site on Instagram <a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">@dostkurulush</a>.</p>
+      <p class="lead">Finished stages are marked from photos taken on 11 July 2026. The developer posts new photos from the site on Instagram <a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">@dostkurulush</a>.</p>
     </div>
     <ol class="steps">
-      <li><i class="num">01</i><b>Foundation pit and underground parking</b></li>
-      <li><i class="num">02</i><b>Concrete frame</b></li>
-      <li><i class="num">03</i><b>Brick walls and roof</b></li>
-      <li><i class="num">04</i><b>Facade, windows, utilities</b></li>
-      <li><i class="num">05</i><b>Completion</b><em>Q4 2026, planned <span class="tbd">to be confirmed</span></em></li>
+      <li class="done"><i class="num">01<span class="st">done</span></i><b>Foundation pit and underground parking</b></li>
+      <li class="done"><i class="num">02<span class="st">done</span></i><b>Concrete frame</b></li>
+      <li class="now"><i class="num">03<span class="st">under way</span></i><b>Brick walls and roof</b></li>
+      <li class="now"><i class="num">04<span class="st">under way</span></i><b>Facade, windows, utilities</b></li>
+      <li><i class="num">05</i><b>Completion</b><em>Ask the sales office for the date</em></li>
     </ol>
     <div class="bphotos">
       <h3 class="t3">Photos from the site</h3>
@@ -1081,7 +1104,7 @@ body.athero #dots{opacity:0;visibility:hidden}
         <figure data-y="2026" data-m="1"><img loading="lazy" decoding="async" src="img/stroy_2.webp" width="720" height="900" alt="Frame of the house with brick walls, drone view"><figcaption><b class="num">2 January 2026</b>Frame and brick walls</figcaption></figure>
         <figure data-y="2025" data-m="0"><img loading="lazy" decoding="async" src="img/stroy_1.webp" width="720" height="900" alt="Construction site: reinforcing a lower floor slab"><figcaption><b class="num">2025</b>Start of the frame</figcaption></figure>
       </div>
-      <p class="small">Frames from the developer’s videos on Instagram @dostkurulush. Current stage <span class="tbd">to be confirmed</span></p>
+      <p class="small">Frames from the developer’s videos on Instagram @dostkurulush.</p>
     </div>
     <div class="docs">
       <div><h3 class="t3">Documents</h3><p class="lead" style="margin-top:14px;font-size:16px">We will show the documents for the building at the sales office or send them on request.</p>
@@ -1112,14 +1135,13 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div><h3 class="cap">Under construction</h3><ul>
         <li><b><a href="#apollon">Apollon</a></b><span>47a Manas Ave.</span></li>
         <li><b>Zhany Kok-Art</b><span>Kok-Art district</span></li>
-        <li><b>Zhetigen-2</b><span>address to be confirmed</span></li></ul></div>
+        <li><b>Zhetigen-2</b></li></ul></div>
       <div><h3 class="cap">Completed</h3><ul>
         <li><b>Gimalai</b><span>19 Mamyr Baatyr St.</span></li>
         <li><b>Muras</b><span>18 Toktogul St.</span></li>
         <li><b>Zhany-Door</b><span>Manas St.</span></li>
         <li><b>Hollywood 4 townhouses</b><span>189 Lenin St.</span></li></ul></div>
     </div>
-      <p class="small">Photos and details of the other buildings <span class="tbd">to be confirmed</span></p>
     </div>
   </div>
 </section>
@@ -1132,7 +1154,7 @@ body.athero #dots{opacity:0;visibility:hidden}
     </div>
     <ol class="steps buy">
       <li><i class="num">01</i><b>Choose an apartment</b><em>On the photo, in the list or in the 3D tour.</em></li>
-      <li><i class="num">02</i><b>Reserve it</b><em>Send a request: a manager will call back and hold the apartment for you. Reservation terms <span class="tbd">to be confirmed</span></em></li>
+      <li><i class="num">02</i><b>Reserve it</b><em>Send a request: a manager will call back and hold the apartment for you.</em></li>
       <li><i class="num">03</i><b>Sign the contract</b><em>Directly with Dost-Kurulush LLC, at the sales office.</em></li>
       <li><i class="num">04</i><b>Pay</b><em>In full or in instalments: first payment from 30%.</em></li>
     </ol>
@@ -1147,7 +1169,7 @@ body.athero #dots{opacity:0;visibility:hidden}
       <ul class="ticks">
         <li><b class="num">0%</b><span>extra charge: you pay only the price of the apartment</span></li>
         <li><b class="num">from 30%</b><span>first payment</span></li>
-        <li><b class="num" data-term="up to # months">up to 36 months</b><span>instalment term <span class="tbd">to be confirmed</span></span></li>
+        <li><b class="num" data-term="up to # months">up to 36 months</b><span>instalment term</span></li>
         <li><b>No bank</b><span>contract directly with the developer, with no agents</span></li>
       </ul>
     </div>
@@ -1162,7 +1184,7 @@ body.athero #dots{opacity:0;visibility:hidden}
         <div>Apartment price<b id="rTotal"></b></div>
         <div class="big">Per month<b id="rMonth"></b></div>
       </div>
-      <div class="small" style="margin:0">Worked out at the Apollon price, from <span data-som="70000"></span> per m² <span class="tbd">to be confirmed</span>. The sales office will give the exact price of an apartment.</div>
+      <div class="small" style="margin:0">An estimate: from <span data-som="70000"></span> per m², term <span data-term="up to # months">up to 36 months</span>. The sales office will give you the exact terms.</div>
       <button type="button" class="cta" data-open="lead" id="calcLead">Get an exact calculation</button>
       <a class="wa" id="calcWa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.2l-.4-.3Z"/></svg>Send via WhatsApp</a>
     </form>
@@ -1178,17 +1200,18 @@ body.athero #dots{opacity:0;visibility:hidden}
       <p class="lead">No answer here? Call or write to us and the sales office will reply.</p>
       <div class="acts"><button type="button" class="ghost" data-open="lead" data-what="Question about Apollon">Ask a question</button></div>
     </div>
-    <div class="faq">
-      <details><summary>What are the first payment and the instalment term?</summary><p>The first payment is from 30%. The term is <span data-term="up to # months">up to 36 months</span> <span class="tbd">to be confirmed</span>. You can work out the payment in <a href="#pay">the calculator</a>.</p></details>
+    <div class="faq" id="faqList">
+      <details><summary>What are the first payment and the instalment term?</summary><p>The first payment is from 30%. The term is <span data-term="up to # months">up to 36 months</span>; the sales office will give you the exact terms. You can work out the payment in <a href="#pay">the calculator</a>.</p></details>
       <details><summary>Can I buy with a mortgage?</summary><p>No. You can buy an apartment outright or in instalments from the developer.</p></details>
-      <details><summary>When will the building be completed?</summary><p>Planned for Q4 2026 <span class="tbd">to be confirmed</span></p></details>
-      <details><summary>Are the apartments sold finished?</summary><p>Finishing terms <span class="tbd">to be confirmed</span> You can see a finished 2-room apartment in the 3D tour.</p></details>
-      <details><summary>Is there parking?</summary><p>Yes, there is underground parking under the building. Spaces are for sale and for rent, prices <span class="tbd">to be confirmed</span></p></details>
+      <details><summary>When will the building be completed?</summary><p>The sales office will tell you the completion date: +996 772 023 333. The stages already finished are shown in <a href="#build">the construction section</a>.</p></details>
+      <details><summary>Are the apartments sold finished?</summary><p>The sales office will tell you. You can see an example of a finished apartment in the 3D tour.</p></details>
+      <details><summary>Is there parking?</summary><p>Yes, there is underground parking under the building. Spaces are for sale and for rent; ask the sales office for prices.</p></details>
       <details><summary>Can I buy or rent premises in DOST PLAZA?</summary><p>Yes, the premises on the first two floors are for sale and for rent. Ask the sales office for areas and prices.</p></details>
       <details><summary>What documents does the building have?</summary><p>We will show the building permit and the land documents at the sales office or send them on request.</p></details>
       <details><summary>What currency are prices in?</summary><p>All prices are in Kyrgyz som. Under the law of the Kyrgyz Republic, apartments are sold only for som.</p></details>
       <details><summary>What is near the building?</summary><p>Within walking distance: a supermarket, School No. 9, two kindergartens, a 24-hour pharmacy, a park, a mosque and a university. More in the Nearby section.</p></details>
       <details><summary>How can I see the building?</summary><p>Come to the site at 47a Manas Avenue. Agree the time of your visit with the sales office by phone: +996 772 023 333.</p></details>
+      <button type="button" class="ghost mMore" data-more="faqList">All questions</button>
     </div>
   </div>
 </section>
@@ -1202,8 +1225,7 @@ body.athero #dots{opacity:0;visibility:hidden}
           <div><dt>Phone numbers</dt><dd class="num"><a href="tel:+996772023333">+996 772 023 333</a><br><a href="tel:+996552023333">+996 552 023 333</a></dd></div>
           <div><dt>WhatsApp</dt><dd class="num"><a href="https://wa.me/996772023333" target="_blank" rel="noopener">+996 772 023 333</a></dd></div>
           <div><dt>Apollon</dt><dd>47a Manas Ave., Manas (Jalal-Abad)</dd></div>
-          <div><dt>Sales office</dt><dd>78 Manas St. <span class="tbd">to be confirmed</span></dd></div>
-          <div><dt>Opening hours</dt><dd><span class="tbd" style="margin:0">to be confirmed</span></dd></div>
+          <div><dt>Sales office</dt><dd>78 Manas St. Please call before you visit</dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">@dostkurulush</a></dd></div>
         </dl>
       </div>
@@ -1224,11 +1246,12 @@ body.athero #dots{opacity:0;visibility:hidden}
   </div></div>
   <div class="scr"><div class="wrap">
     <figure class="map" style="margin-left:0;margin-right:0">
-      <picture><source type="image/webp" srcset="img/rayon-640.webp 640w, img/rayon-960.webp 960w, img/rayon-1600.webp 1600w" sizes="(max-width:760px) 200vw, min(1160px, 100vw)"><img src="img/rayon.jpg" width="1600" height="800" alt="Apollon and the neighbourhood, view from above" loading="lazy"></picture>
+      <picture><source type="image/webp" srcset="img/xarita-800.webp 800w, img/xarita-1600.webp 1600w" sizes="(max-width:760px) 200vw, min(1160px, 100vw)"><img src="img/xarita-1600.jpg" width="1600" height="800" alt="Map: Apollon, 47a Manas Avenue" loading="lazy"></picture>
+      <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map: © OpenStreetMap contributors</a>
       <div class="pin"><span>Apollon, 47a Manas Ave.</span><i></i><s></s></div>
       <div class="acts">
-        <a class="ghost" href="https://2gis.kg/dzhalal-abad/search/%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9C%D0%B0%D0%BD%D0%B0%D1%81%D0%B0%2047%D0%B0" target="_blank" rel="noopener">Open in 2GIS</a>
-        <a class="ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9C%D0%B0%D0%BD%D0%B0%D1%81%D0%B0%2047%D0%B0%2C%20%D0%94%D0%B6%D0%B0%D0%BB%D0%B0%D0%BB-%D0%90%D0%B1%D0%B0%D0%B4" target="_blank" rel="noopener">Google Maps</a>
+        <a class="ghost" href="https://2gis.kg/dzhalal-abad/geo/70030076841542887" target="_blank" rel="noopener">Open in 2GIS</a>
+        <a class="ghost" href="https://www.google.com/maps/search/?api=1&amp;query=40.938031%2C72.962922" target="_blank" rel="noopener">Google Maps</a>
       </div>
     </figure>
   </div></div>
@@ -1243,7 +1266,7 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div><h2>Apollon</h2><a href="#apollon">Choose an apartment</a><a href="#list">All apartments</a><a href="#about">About the building</a><a href="#pay">Instalments</a><a href="#plaza">DOST PLAZA and parking</a><a href="#build">Construction and documents</a></div>
       <div><h2>Contacts</h2><a class="num" href="tel:+996772023333">+996 772 023 333</a><a class="num" href="tel:+996552023333">+996 552 023 333</a><a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
-    <div class="copy"><span>© 2026 Dost-Kurulush LLC</span><span>Demo version. Apollon apartments, prices and dates are examples, to be confirmed. Images are renderings.</span></div>
+    <div class="copy"><span>© 2026 Dost-Kurulush LLC</span><span>Demo version. Apollon apartments, areas, prices and terms are examples. Images are renderings.</span></div>
   </div>
 </footer>
 
@@ -1293,11 +1316,11 @@ const waShare = (text) => `https://wa.me/?text=${encodeURIComponent(text)}`;   /
 const pageLink = (hash) => /^https?:$/.test(location.protocol) ? location.origin + location.pathname + hash : '';
 const KV = +(new URLSearchParams(location.search).get('kv')) || 0;
 // ---- more of the site: strings for the flat page, the viewing request, the drawings of the premises and the parking ----
-const NX = { due: 'Completion', dueV: 'Q4 2026', ceil: 'Ceilings', ceilV: '3 m', fin: 'Finish', tbd: 'to be confirmed',
+const NX = { due: 'Walls', dueV: 'brick', ceil: 'Ceilings', ceilV: '3 m', fin: 'Class', finV: 'comfort',
   yAll: 'All', mon: ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   vH: 'Book a viewing', vNote: 'Choose the place and the day. A manager will call you back to confirm the time.', vWhere: 'Where shall we meet', vOffice: 'At the sales office', vSite: 'At the building, 47a Manas Ave', vDay: 'Day', vTime: 'Convenient time', vT: ['Morning', 'Afternoon', 'Evening'], vSend: 'Book', vWhat: 'Viewing',
-  pkN: 'The number and position of the spaces are shown as a sample and are to be confirmed with the developer. Press a space to ask about it.', pkIn: 'Entry', pkSp: 'Space', pkWhat: 'Parking: space No.', pkAria: 'Sample layout of the underground parking', drive: 'Driveway',
-  plN: 'The premises and their areas are shown as a sample and are to be confirmed with the developer. Press a unit to ask about it.', plU: 'Unit', plArch: ['Arch,', 'parking entry'], plLobby: ['Residents’', 'entrance'], plStair: ['Stairs', 'and lift'], plStreet: 'Street', plYard: 'Courtyard', plGal: 'Gallery', plWhat: 'DOST PLAZA: unit No.', plAria: (f) => `Sample layout of the DOST PLAZA premises, floor ${f}`, fl: 'floor',
+  pkN: 'The number and position of the spaces are shown as a sample. Press a space to ask about it.', pkIn: 'Entry', pkSp: 'Space', pkWhat: 'Parking: space No.', pkAria: 'Sample layout of the underground parking', drive: 'Driveway',
+  plN: 'The premises and their areas are shown as a sample. Press a unit to ask about it.', plU: 'Unit', plArch: ['Arch,', 'parking entry'], plLobby: ['Residents’', 'entrance'], plStair: ['Stairs', 'and lift'], plStreet: 'Street', plYard: 'Courtyard', plGal: 'Gallery', plWhat: 'DOST PLAZA: unit No.', plAria: (f) => `Sample layout of the DOST PLAZA premises, floor ${f}`, fl: 'floor',
   kvH: (fl) => `${fl.rooms}-room apartment, ${fl.area} m²`, kvS: (fl) => `Apollon, 47a Manas Ave · floor ${fl.floor} · No. ${fl.id}`, kvTitle: (fl) => `Apartment No. ${fl.id}, ${fl.rooms}-room, ${fl.area} m² — Apollon`, kvNo: 'There is no such apartment', kvOpen: 'Open the apartment page', kvPrint: 'Print' };
 const flatLink = (fl) => { const b = pageLink(''); return b ? `${b}?kv=${fl.id}` : ''; };   // every flat has its own address: index.html?kv=12
 const waBtn = (text) => `<a class="wa" href="${waShare(text)}" target="_blank" rel="noopener">${WA_SVG}Send via WhatsApp</a>`;
@@ -1651,9 +1674,9 @@ function renderFloor(){
   });
 }
 // ---- one flat as a drawing with room areas: a sample layout until the developer's plans arrive ----
-// the flat is drawn PL.R metres deep, as on the floor plan, and as wide as its area needs; 2-room flats show the top view of the 3D flat instead
-const FX = { h: 'Apartment layout · sample', note: 'Rooms and their areas are shown as a sample. The developer will provide the exact layout.', balc: 'Balcony', store: 'Closet', aria: (fl) => `Sample layout: ${fl.rooms}-room apartment, ${fl.area} m²`, h2: 'Two-room layout · sample, 64.2 m², top view', alt2: 'Sample layout of a two-room apartment, top view' };
-const FSETS = { 1: { ext: ROOMSETS[1].ext, inn: [[0, 0.30, ROOMSETS[1].inn[0][2]], [0.30, 0.72, ROOMSETS[1].inn[1][2]], [0.72, 1, FX.store]] }, 3: ROOMSETS[3] };
+// the flat is drawn PL.R metres deep, as on the floor plan, and as wide as its area needs
+const FX = { h: 'Apartment layout · sample', note: 'Rooms and their areas are shown as a sample. The developer will provide the exact layout.', balc: 'Balcony', store: 'Closet', aria: (fl) => `Sample layout: ${fl.rooms}-room apartment, ${fl.area} m²` };
+const FSETS = { 1: { ext: ROOMSETS[1].ext, inn: [[0, 0.30, ROOMSETS[1].inn[0][2]], [0.30, 0.72, ROOMSETS[1].inn[1][2]], [0.72, 1, FX.store]] }, 2: ROOMSETS[2], 3: ROOMSETS[3] };
 function flatSVG(fl, avail){
   const set = FSETS[fl.rooms]; if (!set) return '';
   const R = PL.R, E = PL.E, w = fl.area / R, BAL = 1.1, m = 10;
@@ -1689,11 +1712,9 @@ function flatSVG(fl, avail){
   return `<svg class="dwg full" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${FX.aria(fl)}"><rect class="paper" x="0" y="0" width="${W}" height="${H}" rx="4"/>${balc}
     <rect class="af" x="${f1(X(0))}" y="${f1(Y(0))}" width="${f1(w * s)}" height="${f1(R * s)}"/>${parts}<rect class="ow" fill="none" stroke-width="8" x="${f1(X(0))}" y="${f1(Y(0))}" width="${f1(w * s)}" height="${f1(R * s)}"/>${open}${labels}</svg>`;
 }
-const flatPlan = (fl, avail) => fl.rooms === 2
-  ? `<figure class="fplan"><figcaption class="cap">${FX.h2}</figcaption><img loading="lazy" decoding="async" src="img/kv_tepadan-960.webp" width="960" height="542" alt="${FX.alt2}"></figure>`
-  : `<figure class="fplan"><figcaption class="cap">${FX.h}</figcaption>${flatSVG(fl, avail)}<p class="small">${FX.note}</p></figure>`;
+const flatPlan = (fl, avail) => `<figure class="fplan"><figcaption class="cap">${FX.h}</figcaption>${flatSVG(fl, avail)}<p class="small">${FX.note}</p></figure>`;
 // ---- online booking: my requests are marked in this browser only; the status on the site changes after the manager confirms ----
-const BK = { loc: 'en-GB', close: 'Close', h: 'Reserve apartment', step1: 'Step 1 of 2 · Apartment and payment', step2: 'Step 2 of 2 · Your contacts', pay_h: 'How do you plan to pay', pay_i: 'In instalments, no overpayment', pay_i_d: (a, b) => `First payment ${a}, then ${b} a month`, pay_f: 'The full amount at once', terms: 'The reservation period and terms are to be confirmed with the developer.', next: 'Next', back: 'Back', send: 'Send reservation request', ok_h: 'Reservation request sent', ok_t: 'A manager will call you back and confirm the reservation. After that the apartment will show as “Reserved” on the site.', demo_h: 'Reservation request is ready', demo_t: 'Requests from the site are still being connected. Send the request via WhatsApp: the text is ready. A manager will confirm the reservation, and the apartment will show as “Reserved” on the site.', what: 'Online reservation', payw: 'Payment', mine: (d) => `You made a reservation request for this apartment on ${d}. A manager will confirm it by phone.`, cancel: 'Remove the mark' };
+const BK = { loc: 'en-GB', close: 'Close', h: 'Reserve apartment', step1: 'Step 1 of 2 · Apartment and payment', step2: 'Step 2 of 2 · Your contacts', pay_h: 'How do you plan to pay', pay_i: 'In instalments, no overpayment', pay_i_d: (a, b) => `First payment ${a}, then ${b} a month`, pay_f: 'The full amount at once', terms: 'A manager will confirm the reservation period and terms.', next: 'Next', back: 'Back', send: 'Send reservation request', ok_h: 'Reservation request sent', ok_t: 'A manager will call you back and confirm the reservation. After that the apartment will show as “Reserved” on the site.', demo_h: 'Reservation request is ready', demo_t: 'Requests from the site are still being connected. Send the request via WhatsApp: the text is ready. A manager will confirm the reservation, and the apartment will show as “Reserved” on the site.', what: 'Online reservation', payw: 'Payment', mine: (d) => `You made a reservation request for this apartment on ${d}. A manager will confirm it by phone.`, cancel: 'Remove the mark' };
 let BOOK = {}; try { BOOK = JSON.parse(localStorage.getItem('book') || '{}') || {}; } catch (_) {}
 const saveBook = () => { try { localStorage.setItem('book', JSON.stringify(BOOK)); } catch (_) {} };
 // ---- flat card extras: a link to share and similar free flats (same rooms, nearest area) ----
@@ -1706,7 +1727,7 @@ function cardExtra(c, fl){
   if (b2 && BOOK[fl.id]) b2.insertAdjacentHTML('beforebegin', `<div class="mybook" role="status">${BK.mine(new Date(BOOK[fl.id]).toLocaleDateString(BK.loc))} <button type="button" data-unbook="${fl.id}">${BK.cancel}</button></div>`);
   const full = c.id !== 'card';   // the panel on the photo stays short: the layout and similar flats are in the floor-plan window
   const fa = full && c.querySelector('.facts');
-  if (fa) fa.insertAdjacentHTML('afterend', `<div class="facts f2"><div>${NX.due}<b>${NX.dueV}<span class="tbd">${NX.tbd}</span></b></div><div>${NX.ceil}<b class="num">${NX.ceilV}</b></div><div>${NX.fin}<b><span class="tbd">${NX.tbd}</span></b></div></div>`);
+  if (fa) fa.insertAdjacentHTML('afterend', `<div class="facts f2"><div>${NX.due}<b>${NX.dueV}</b></div><div>${NX.ceil}<b class="num">${NX.ceilV}</b></div><div>${NX.fin}<b>${NX.finV}</b></div></div>`);
   c.insertAdjacentHTML('beforeend', (full ? flatPlan(fl, c.clientWidth) : '') + (full && !KV && link ? `<a class="tlink" href="?kv=${fl.id}">${NX.kvOpen}</a>` : '') + (KV ? `<button type="button" class="ghost kvprint">${NX.kvPrint}</button>` : '') + (link ? `<button type="button" class="ghost xshare" data-share="${fl.id}">${XL.share}</button>` : '') +
     (full && sim.length ? `<div class="xsim"><div class="cap">${XL.similar}</div>${sim.map((x) => KV ? `<a class="xs" href="?kv=${x.id}"><span class="num">No. ${x.id}</span><span>${XL.fl} ${x.floor}</span><span class="num">${x.area} m²</span><b class="num">${money(x.area * x.ppsm)}</b></a>` : `<button type="button" class="xs" data-plan="${x.id}"><span class="num">No. ${x.id}</span><span>${XL.fl} ${x.floor}</span><span class="num">${x.area} m²</span><b class="num">${money(x.area * x.ppsm)}</b></button>`).join('')}</div>` : ''));
 }
@@ -1724,16 +1745,16 @@ function renderCard(){
     <div class="t"><h3>Apartment <span class="num">No. ${fl.id}</span></h3><span class="status ${fl.status}">${ST[fl.status]}</span></div>
     <div class="facts"><div>Floor<b class="num">${fl.floor}</b></div><div>Rooms<b class="num">${fl.rooms}</b></div><div>Area<b class="num">${String(fl.area)} m²</b></div></div>
     <div class="price"><span class="cap">Price</span><b class="num">${money(total)}</b></div>
-    <div class="pay">${money(fl.ppsm)} per m². Instalments: first payment ${FIRST}%, <b class="num">${money(first)}</b>, then <b class="num">${money(month)}</b> a month for up to ${TERM} months <span class="tbd">to be confirmed</span>. For another term, use <a href="#pay">the calculator</a></div>
+    <div class="pay">${money(fl.ppsm)} per m². Instalments: first payment ${FIRST}%, <b class="num">${money(first)}</b>, then <b class="num">${money(month)}</b> a month for up to ${TERM} months. For another term, use <a href="#pay">the calculator</a></div>
     ${leadBtns(fl)}
     ${waBtn(waFlat(fl))}
-    ${fl.rooms === 2 ? `<a class="tlink" href="${TOUR}">See the apartment in 3D</a>` : `<div class="soon">A 3D tour of ${fl.rooms}-room apartments is in preparation. For now you can see the 2-room one.</div>`}`;
+    <a class="tlink" href="${TOUR}">3D tour: sample 2-room apartment with a study</a>`;
   cardExtra(c, fl);
   rememberFlat(fl);
 }
 // the flat as a WhatsApp message: number, floor, area, price, payments and a link back to it
 const waFlat = (fl) => { const total = fl.area * fl.ppsm, first = total * FIRST / 100, month = (total - first) / TERM, link = flatLink(fl);
-  return `Apollon, apartment No. ${fl.id}: floor ${fl.floor}, ${fl.rooms} room${fl.rooms > 1 ? 's' : ''}, ${fl.area} m². Price ${money(total)}. Instalments: first payment ${FIRST}%, ${money(first)}, then ${money(month)} a month for up to ${TERM} months (term to be confirmed). Prices are examples, to be confirmed by the developer.${link ? '\n' + link : ''}`; };
+  return `Apollon, apartment No. ${fl.id}: floor ${fl.floor}, ${fl.rooms} room${fl.rooms > 1 ? 's' : ''}, ${fl.area} m². Price ${money(total)}. Instalments: first payment ${FIRST}%, ${money(first)}, then ${money(month)} a month for up to ${TERM} months. Prices are examples; the sales office will give the exact ones.${link ? '\n' + link : ''}`; };
 // booking and instalments are two different requests, so they get two buttons
 const flatText = (fl) => `Apartment No. ${fl.id}, floor ${fl.floor}, ${fl.rooms} room${fl.rooms > 1 ? 's' : ''}, ${String(fl.area)} m²`;
 function leadBtns(fl){ return `<div class="btn2">${fl.status === 'available' ? `<button class="cta" data-open="book" data-id="${fl.id}">Reserve</button>` : `<button class="cta" data-open="lead" data-what="Reservation: ${flatText(fl)}">Reserve</button>`}<button class="ghost" data-open="lead" data-what="Instalments: ${flatText(fl)}">Ask about instalments</button></div>`; }
@@ -1766,9 +1787,9 @@ function showPop(fl, x, y, pop = apop){
     <div class="t"><h3>Apartment <span class="num">No. ${fl.id}</span></h3><span class="status ${fl.status}">${ST[fl.status]}</span></div>
     <div class="meta num">${flatLine(fl)}</div>
     ${fl.status === 'sold' ? '' : `<div class="pr num">${money(total)}</div>`}
-    <div class="btns">${favBtn(fl.id)}<button class="cta" data-act="floor">Floor plan</button><a class="ghost b3d" href="${TOUR}"${fl.rooms === 2 ? '' : ` aria-describedby="${nid}"`}>3D tour</a></div>
+    <div class="btns">${favBtn(fl.id)}<button class="cta" data-act="floor">Floor plan</button><a class="ghost b3d" href="${TOUR}" aria-describedby="${nid}">3D tour</a></div>
     ${fl.status === 'sold' ? '' : waBtn(waFlat(fl))}
-    ${fl.rooms === 2 ? '' : `<p class="note" id="${nid}">For now, only the 2-room apartment has a 3D tour; it opens as an example of the finish.</p>`}`;
+    <p class="note" id="${nid}">The 3D tour shows an example: a 2-room apartment with a study.</p>`;
   pop.hidden = false; rememberFlat(fl);
   const R = (pop === apop ? topSec : $('choose')).getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
   let px = x - R.left + 22, py = y - R.top - ph / 2;
@@ -1857,10 +1878,10 @@ function cardHTML(fl){
   return `<div class="t" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h4 style="margin:0;font-weight:400;font-size:22px">Apartment <span class="num">No. ${fl.id}</span></h4><span style="display:flex;gap:8px;align-items:center"><span class="status ${fl.status}">${ST[fl.status]}</span>${favBtn(fl.id)}</span></div>
     <div class="facts"><div>Floor<b class="num">${fl.floor}</b></div><div>Rooms<b class="num">${fl.rooms}</b></div><div>Area<b class="num">${String(fl.area)} m²</b></div></div>
     ${fl.status === 'sold' ? '' : `<div class="price"><span class="cap">Price</span><b class="num">${money(total)}</b></div>
-    <div class="pay">${money(fl.ppsm)} per m². Instalments: first payment ${FIRST}%, <b class="num">${money(first)}</b>, then <b class="num">${money(month)}</b> a month for up to ${TERM} months <span class="tbd">to be confirmed</span>. For another term, use <a href="#pay">the calculator</a></div>
+    <div class="pay">${money(fl.ppsm)} per m². Instalments: first payment ${FIRST}%, <b class="num">${money(first)}</b>, then <b class="num">${money(month)}</b> a month for up to ${TERM} months. For another term, use <a href="#pay">the calculator</a></div>
     ${leadBtns(fl)}
     ${waBtn(waFlat(fl))}`}
-    ${fl.rooms === 2 ? `<a class="tlink" href="${TOUR}">See the apartment in 3D</a>` : `<a class="tlink" href="${TOUR}">3D tour: sample 2-room apartment</a><div class="soon">A 3D tour of ${fl.rooms}-room apartments is in preparation. For now you can see the 2-room one.</div>`}`;
+    <a class="tlink" href="${TOUR}">3D tour: sample 2-room apartment with a study</a>`;
 }
 function drawSheet(){
   $('shTitle').textContent = `Floor ${shFloor}`;
@@ -2119,7 +2140,7 @@ function calc(){
   $('rTotal').textContent = `${money(total)}`;
   $('rMonth').textContent = p >= 100 ? '—' : `${money(month)}`;
   const cl = pageLink('#pay');
-  $('calcWa').href = waShare(`Instalment calculation, Apollon: ${cFl ? `apartment No. ${cFl.id}, floor ${cFl.floor}, ` : ''}${cRooms} room${cRooms > 1 ? 's' : ''}, ${area} m². Price ${money(total)}, first payment ${p}%, ${money(first)}${p < 100 ? `, then ${money(month)} a month for ${term} months` : ''}. An estimate: prices to be confirmed by the developer.${cl ? '\n' + cl : ''}`);
+  $('calcWa').href = waShare(`Instalment calculation, Apollon: ${cFl ? `apartment No. ${cFl.id}, floor ${cFl.floor}, ` : ''}${cRooms} room${cRooms > 1 ? 's' : ''}, ${area} m². Price ${money(total)}, first payment ${p}%, ${money(first)}${p < 100 ? `, then ${money(month)} a month for ${term} months` : ''}. This is an estimate.${cl ? '\n' + cl : ''}`);
   const fabWa = document.querySelector('#fabMenu [data-ch="wa"]');
   if (fabWa) fabWa.href = cFl ? `https://wa.me/${WA}?text=${encodeURIComponent(`Hello! I am interested in apartment No. ${cFl.id} in Apollon: floor ${cFl.floor}, ${cFl.rooms} room${cFl.rooms > 1 ? 's' : ''}, ${cFl.area} m².`)}` : `https://wa.me/${WA}`;
   $('calcLead').dataset.what = `Instalment calculation: ${cFl ? `apartment No. ${cFl.id}, ` : ''}${cRooms} room${cRooms > 1 ? 's' : ''}, ${String(area)} m², first payment ${p}%${p < 100 ? `, ${term} months` : ''}`;
@@ -2193,6 +2214,7 @@ function aOk(x){ const v = $('lArea').value; return v === '0' || (v === '1' ? x.
 $('lArea').addEventListener('change', () => { lShow = LSTEP(); renderList(); });
 $('lMore').addEventListener('click', () => { lShow += LSTEP(); renderList(); });
 $('nearMore').addEventListener('click', () => { document.querySelector('.near').classList.add('all'); });
+document.querySelectorAll('.mMore').forEach((b) => b.addEventListener('click', () => { const o = $(b.dataset.more); o.classList.add('all'); const n = o.querySelector('details:nth-of-type(6) summary, .pbox'); if (n) n.focus({ preventScroll: true }); }));
 function renderList(){
   const price = (x) => x.area * x.ppsm, k = $('lSort').value;
   const l = FLATS.filter((x) => (!lRooms || x.rooms === lRooms) && (!lFloor || x.floor === lFloor) && (!$('lFree').checked || x.status === 'available') && (!+$('lPrice').value || price(x) <= +$('lPrice').value) && aOk(x))

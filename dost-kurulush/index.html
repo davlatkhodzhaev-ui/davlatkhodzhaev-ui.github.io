@@ -10,7 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dost Курулуш — строительная компания в Манасе">
 <meta property="og:description" content="Жилые дома в Манасе с 2016 года. ЖК «Аполлон» на проспекте Манаса, 47а: квартиры в рассрочку без переплаты.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:url" content="https://davlatkhodzhaev-ui.github.io/dost-kurulush/">
+<meta property="og:image" content="https://davlatkhodzhaev-ui.github.io/dost-kurulush/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -18,7 +19,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta name="theme-color" content="#F6F5F1">
 <meta name="twitter:card" content="summary_large_image">
-<!-- canonical and absolute og:image are added when the domain is chosen -->
+<!-- og:url and og:image carry the demo address: change them, and add canonical, when the domain is chosen -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Dost Курулуш","legalName":"ОсОО «Дост-Курулуш»","foundingDate":"2016","telephone":["+996772023333","+996552023333"],"address":{"@type":"PostalAddress","addressLocality":"Манас (Джалал-Абад)","addressCountry":"KG"},"sameAs":["https://www.instagram.com/dostkurulush/"]}</script>
 <link rel="preload" href="fonts/unbounded-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -45,7 +46,7 @@
    COLOUR+TYPE: palette 4, linen #F6F5F1, deep sea blue #1B2636, brass #8A6A2E (see the tokens below); Unbounded for headings and figures, Golos Text for text (both carry Kyrgyz letters).
    RULES: no gradients, one corner radius, touch targets 44 px, text 12 px and up, contrast 4.5:1, sentence-case labels.
    LAYOUT: one scrolling page. Hero = photo + glass panel on the left; on phones the panel follows the photo.
-   DATA: only facts from open catalogues and the company's Instagram; flats, prices and terms are samples marked «уточняется». */
+   DATA: only facts from open catalogues and the company's Instagram; flats, prices and terms are samples said once: a note under each list and one line in the footer. */
 /* COLOUR, palette 4 (linen, sea blue, brass): 60 % linen for the menu and most sections, 30 % deep sea blue for #company, #list, #pay, #build and the footer (class dk),
    10 % brass only on the main button, selected things and the monthly payment. Text greys are the text colour at an alpha; on linen every alpha is 1.22 times the dark one. */
 :root{--r:4px;--disp:'Unbounded','Golos Text',system-ui,sans-serif;color-scheme:light;
@@ -241,8 +242,6 @@ body.picked #panel .sub{display:none}
 .head .lead{margin:0}
 .head.stack{grid-template-columns:minmax(0,1fr);gap:20px}
 .head.stack .lead{max-width:60ch}
-.tbd{font-size:14px;color:var(--mut);white-space:nowrap;margin-left:4px}
-.tbd::before{content:"("}.tbd::after{content:")"}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 @media (min-width:1001px){.top .acts{gap:10px}.top .acts a{padding:0 16px}}
 .small{font-size:14px;color:var(--faint);margin-top:16px}
@@ -342,7 +341,6 @@ h3.t3{font-family:var(--disp);font-weight:300;font-size:22px;line-height:1.25;ma
 .mybook{font-size:14px;line-height:1.45;padding:10px 12px;border-radius:var(--r);border:1px solid var(--brass)}
 .mybook button{background:none;border:0;padding:0;margin-left:4px;min-height:24px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .facts.f2{margin-top:-2px}
-.facts.f2 b .tbd{margin-left:0;display:block;white-space:normal}
 .bfil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
 .bfil .bsep{width:1px;height:24px;background:var(--line);margin:0 4px}
 .brow figure[hidden]{display:none}
@@ -407,10 +405,10 @@ a.xs{text-decoration:none;box-sizing:border-box}
 .lform .err{font-size:14px;color:var(--err);min-height:20px}
 .map{position:relative;margin-top:96px;border-radius:var(--r);overflow:hidden}
 .map img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
-.pin{position:absolute;left:48.1%;top:16.9%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .pin span{padding:8px 12px;border-radius:var(--r);font-size:14px;white-space:nowrap;background:var(--over);border:1px solid var(--line)}
-.pin i{width:1px;height:48px;background:#D3B074}
-.pin s{width:8px;height:8px;border-radius:50%;background:#D3B074;margin-top:-4px;box-shadow:0 0 0 6px rgba(226,201,160,.25)}
+.pin i{width:2px;height:28px;background:#1B2636}
+.pin s{width:8px;height:8px;border-radius:50%;background:#8A6A2E;margin-top:-4px;box-shadow:0 0 0 5px #F6F5F1,0 0 0 7px #1B2636}
 .map .acts{position:absolute;left:24px;bottom:24px;margin:0}
 .map .ghost{background:var(--over)}
 
@@ -680,7 +678,6 @@ body:has(#modal.open) #fab,body:has(#sheet.open) #fab{display:none}
   .map{margin-top:64px}
   .map{overflow:visible}
   .map img{aspect-ratio:1/1;border-radius:var(--r)}
-  .pin{left:46.3%}
   .pin span{font-size:14px;padding:4px 8px}
   .pin i{height:16px}
   .map .acts{position:static;margin-top:16px}
@@ -834,6 +831,31 @@ body.athero #dots{opacity:0;visibility:hidden}
 /* 320-374 px phones: list status, footer links and calculator result each get their own line */
 @media (max-width:374px){.lrow{grid-template-areas:"id rm act" "fl ar act" "pr pr act" "st st act"}.foot{grid-template-columns:1fr}}
 @media (max-width:420px){.res{grid-template-columns:1fr}}
+/* 22 Dec 2026: construction stages, flat statuses, floating bar, map, shorter phone page */
+.steps .st{display:inline-block;margin:0 0 0 12px;font-size:14px;color:var(--brass-text)}
+.steps .now .st{padding:2px 8px;border-radius:var(--r);background:var(--brass);color:var(--bg)}
+.steps li.done::before,.steps li.now::before{background:var(--brass);border-color:var(--brass)}
+.steps i{display:flex;align-items:center;min-height:26px}
+.status::before{width:10px;height:10px}
+.status.booked::before,.legend .bk{background:none !important;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.dwg .booked .af{fill:rgba(27,38,54,.24)}
+.shleg .lg-book{background:#BFBFBF}
+#fab{flex-flow:row wrap;justify-content:flex-end;align-items:center;max-width:calc(100vw - 32px)}
+#fab .fab-menu{position:absolute;right:0;bottom:calc(100% + 8px)}
+body.kvpage #favbar{display:none}
+.map .osm{position:absolute;right:0;bottom:0;padding:4px 8px;background:var(--over);color:var(--ink);font-size:14px;text-decoration:none}
+.mMore{display:none}
+@media (max-width:760px){
+  .s{padding:56px 0}
+  .top .tfacts,.princ{display:none}
+  .pschemes:not(.all) .pscheme,.faq:not(.all) details:nth-of-type(n+6){display:none}
+  .pschemes:not(.all),.faq:not(.all){display:block}
+  .pschemes:not(.all) .mMore,.faq:not(.all) .mMore{display:inline-flex;margin-top:16px}
+  .pschemes{margin-top:16px}
+  .plz-item .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.plz-item .acts .ghost{padding:0 8px}
+  .steps li{padding-bottom:20px}
+  .map .osm{position:static;display:block;padding:8px 0 0;background:none;color:var(--mut)}
+}
 </style>
 </head>
 <body>
@@ -882,7 +904,7 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div><b>2016</b><span>год основания</span></div>
       <div><b>0&nbsp;%</b><span>переплата в рассрочку</span></div>
       <div><b>9</b><span>этажей в ЖК «Аполлон»</span></div>
-      <div><b>63</b><span>квартиры в доме <span class="tbd">уточняется</span></span></div>
+      <div><b>63</b><span>квартиры в доме</span></div>
     </div>
   </div>
 </section>
@@ -909,16 +931,16 @@ body.athero #dots{opacity:0;visibility:hidden}
 <aside id="panel" class="glass">
   <div>
     <div class="ptitle">ЖК «Аполлон»</div>
-    <div class="sub">Комфорт-класс. Сдача по плану в IV квартале 2026 года <span class="tbd">уточняется</span></div>
+    <div class="sub">Комфорт-класс. Потолки 3 метра, монолит и кирпич</div>
   </div>
   <ol class="flow" id="flow" aria-label="Шаги выбора квартиры"><li>1. Этаж</li><li>2. Квартира</li><li>3. Заявка</li></ol>
   <div><div class="cap">Этаж</div><div class="row" id="floors"></div></div>
   <div><div class="cap">Комнат</div><div class="row" id="rooms"></div></div>
-  <div class="legend"><span><i style="background:var(--free)"></i>Свободна</span><span><i style="background:var(--book)"></i>Бронь</span><span><i style="background:var(--sold)"></i>Продана</span></div>
+  <div class="legend"><span><i style="background:var(--free)"></i>Свободна</span><span><i class="bk"></i>Бронь</span><span><i style="background:var(--sold)"></i>Продана</span></div>
   <div class="count" id="count"></div>
   <div id="floorSec"></div>
   <div id="card"></div>
-  <div class="note">Цены, площади и статусы квартир — пример, уточняются у застройщика. 1–2 этажи — торговая галерея DOST PLAZA.</div>
+  <div class="note">Цены, площади и статусы квартир показаны для примера. 1–2 этажи — торговая галерея DOST PLAZA.</div>
 </aside>
 </div>
 </section>
@@ -935,9 +957,9 @@ body.athero #dots{opacity:0;visibility:hidden}
     </div>
     <div class="stats num">
       <div><b>9</b><span>этажей, из них 2 — DOST PLAZA</span></div>
-      <div><b>63</b><span>квартиры <span class="tbd">уточняется</span></span></div>
-      <div><b>от <span data-som="70000"></span></b><span>за квадратный метр <span class="tbd">уточняется</span></span></div>
-      <div><b>IV кв. 2026</b><span>сдача по плану <span class="tbd">уточняется</span></span></div>
+      <div><b>63</b><span>квартиры</span></div>
+      <div><b>от <span data-som="70000"></span></b><span>за квадратный метр</span></div>
+      <div><b>3 м</b><span>высота потолков</span></div>
     </div>
   </div></div>
   <div class="scr"><div class="wrap">
@@ -948,7 +970,7 @@ body.athero #dots{opacity:0;visibility:hidden}
         <figure><div class="ph"><picture><source type="image/webp" srcset="img/kocha_kech-640.webp 640w, img/kocha_kech-960.webp 960w, img/kocha_kech-1600.webp 1600w" sizes="(max-width:1000px) calc(100vw - 40px), 460px"><img src="img/kocha_kech.jpg" width="1600" height="900" alt="Дом «Аполлон» вечером, вид с улицы" loading="lazy"></picture></div>
           <h3>DOST PLAZA внизу</h3><p>Магазины и офисы на первых двух этажах дома: за покупками не нужно никуда ехать.</p></figure>
         <ul>
-          <li><h3>Подземный паркинг</h3><p>Парковка прямо под домом. Условия покупки мест <span class="tbd">уточняются</span></p></li>
+          <li><h3>Подземный паркинг</h3><p>Парковка прямо под домом. Условия покупки мест — в отделе продаж.</p></li>
           <li><h3>Монолит и кирпич</h3><p>Монолитный железобетонный каркас, кирпичные стены, потолки 3 метра.</p></li>
         </ul>
       </div>
@@ -978,14 +1000,14 @@ body.athero #dots{opacity:0;visibility:hidden}
   <div class="scr"><div class="wrap">
     <div class="head stack">
       <div><h2 class="h2">1-, 2- и 3‑комнатные квартиры</h2></div>
-      <p class="lead">Выберите квартиру на фото дома, посмотрите её место на этаже и цену. 2‑комнатную можно обойти в 3D.</p>
+      <p class="lead">Выберите квартиру на фото дома, посмотрите её место на этаже и цену. Пример квартиры можно обойти в 3D.</p>
     </div>
     <div class="types" id="types"></div>
-    <p class="small">Площади и цены — пример, уточняются у застройщика.</p>
+    <p class="small">Площади и цены показаны для примера.</p>
   </div></div>
   <div class="scr"><div class="wrap">
     <div class="galhead">
-      <div><h3 class="t3">Так может выглядеть 2‑комнатная квартира</h3></div>
+      <div><h3 class="t3">Пример: 2‑комнатная квартира с кабинетом</h3></div>
       <div class="galnav"><button id="gPrev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button id="gNext" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </div>
@@ -1000,7 +1022,7 @@ body.athero #dots{opacity:0;visibility:hidden}
   </div>
   <div class="wrap">
     <div class="acts"><a class="cta" href="tur/index.html">Пройтись по квартире в 3D</a><a class="ghost" href="#choose">Выбрать квартиру на фото дома</a><a class="ghost" href="docs/apollon_2k_planirovka_qr.pdf" download>Скачать планировку, PDF</a></div>
-    <p class="small">Визуализация. Отделка квартир при продаже <span class="tbd">уточняется</span></p>
+    <p class="small">Визуализация. Об отделке квартир расскажет отдел продаж.</p>
   </div>
   </div>
 </section>
@@ -1026,7 +1048,7 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div id="lBody" role="rowgroup"></div>
     </div>
     <div class="acts"><button type="button" class="ghost" id="lMore">Показать ещё</button></div>
-    <p class="small">Квартиры, площади, цены и статусы — пример, уточняются у застройщика.</p>
+    <p class="small">Квартиры, площади, цены и статусы показаны для примера.</p>
   </div>
 </section>
 
@@ -1041,17 +1063,18 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div class="plz-list">
         <div class="plz-item">
           <h3 class="t3">Коммерческие помещения</h3>
-          <p>Магазины и офисы с витринами на улицу, на первом и втором этажах дома. Площади и цены <span class="tbd">уточняются</span></p>
+          <p>Магазины и офисы с витринами на улицу, на первом и втором этажах дома. Площади и цены — в отделе продаж.</p>
           <div class="acts"><button type="button" class="ghost" data-open="lead" data-what="DOST PLAZA: покупка помещения">Узнать о покупке</button><button type="button" class="ghost" data-open="lead" data-what="DOST PLAZA: аренда помещения">Узнать об аренде</button></div>
         </div>
         <div class="plz-item">
           <h3 class="t3">Места в подземном паркинге</h3>
-          <p>Въезд через арку в галерее DOST PLAZA. Цены продажи и аренды <span class="tbd">уточняются</span></p>
+          <p>Въезд через арку в галерее DOST PLAZA. Цены продажи и аренды — в отделе продаж.</p>
           <div class="acts"><button type="button" class="ghost" data-open="lead" data-what="Паркинг: покупка места">Узнать о покупке</button><button type="button" class="ghost" data-open="lead" data-what="Паркинг: аренда места">Узнать об аренде</button></div>
         </div>
       </div>
     </div>
-    <div class="pschemes">
+    <div class="pschemes" id="pschemes">
+      <button type="button" class="ghost mMore" data-more="pschemes">Показать схемы помещений и паркинга</button>
       <div class="pscheme"><div class="pcap"><span class="cap">Схема помещений · пример</span><div class="row" id="plzFl"><button type="button" class="chip on" data-f="1" aria-pressed="true">1 этаж</button><button type="button" class="chip" data-f="2" aria-pressed="false">2 этаж</button></div></div><div class="pbox" id="plzBox" tabindex="0"></div><p class="small" id="plzNote"></p></div>
       <div class="pscheme"><div class="pcap"><span class="cap">Схема паркинга · пример</span></div><div class="pbox" id="pkBox" tabindex="0"></div><p class="small" id="pkNote"></p></div>
     </div>
@@ -1062,14 +1085,14 @@ body.athero #dots{opacity:0;visibility:hidden}
   <div class="wrap">
     <div class="head">
       <div><h2 class="h2">Как строится «Аполлон»</h2></div>
-      <p class="lead">Сдача — по плану в IV квартале 2026 года <span class="tbd">уточняется</span>. Фотоотчёты со стройки застройщик публикует в Instagram <a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">@dostkurulush</a>.</p>
+      <p class="lead">Готовые этапы отмечены по фото от 11 июля 2026 года. Свежие фото со стройки застройщик публикует в Instagram <a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">@dostkurulush</a>.</p>
     </div>
     <ol class="steps">
-      <li><i class="num">01</i><b>Котлован и подземный паркинг</b></li>
-      <li><i class="num">02</i><b>Монолитный каркас</b></li>
-      <li><i class="num">03</i><b>Кирпичные стены и кровля</b></li>
-      <li><i class="num">04</i><b>Фасад, окна, инженерные сети</b></li>
-      <li><i class="num">05</i><b>Сдача дома</b><em>IV кв. 2026, по плану <span class="tbd">уточняется</span></em></li>
+      <li class="done"><i class="num">01<span class="st">готово</span></i><b>Котлован и подземный паркинг</b></li>
+      <li class="done"><i class="num">02<span class="st">готово</span></i><b>Монолитный каркас</b></li>
+      <li class="now"><i class="num">03<span class="st">идёт</span></i><b>Кирпичные стены и кровля</b></li>
+      <li class="now"><i class="num">04<span class="st">идёт</span></i><b>Фасад, окна, инженерные сети</b></li>
+      <li><i class="num">05</i><b>Сдача дома</b><em>Срок — в отделе продаж</em></li>
     </ol>
     <div class="bphotos">
       <h3 class="t3">Фото со стройки</h3>
@@ -1081,7 +1104,7 @@ body.athero #dots{opacity:0;visibility:hidden}
         <figure data-y="2026" data-m="1"><img loading="lazy" decoding="async" src="img/stroy_2.webp" width="720" height="900" alt="Каркас дома с кирпичными стенами, вид с дрона"><figcaption><b class="num">2 января 2026</b>Каркас и кирпичные стены</figcaption></figure>
         <figure data-y="2025" data-m="0"><img loading="lazy" decoding="async" src="img/stroy_1.webp" width="720" height="900" alt="Стройплощадка: армирование перекрытия нижних этажей"><figcaption><b class="num">2025 год</b>Начало каркаса</figcaption></figure>
       </div>
-      <p class="small">Кадры из видео застройщика в Instagram @dostkurulush. Текущий этап <span class="tbd">уточняется</span></p>
+      <p class="small">Кадры из видео застройщика в Instagram @dostkurulush.</p>
     </div>
     <div class="docs">
       <div><h3 class="t3">Документы</h3><p class="lead" style="margin-top:14px;font-size:16px">Покажем документы на дом в отделе продаж или пришлём по запросу.</p>
@@ -1112,14 +1135,13 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div><h3 class="cap">Строятся</h3><ul>
         <li><b><a href="#apollon">ЖК «Аполлон»</a></b><span>пр. Манаса, 47а</span></li>
         <li><b>ЖК «Жаңы Көк-Арт»</b><span>мкр. Көк-Арт</span></li>
-        <li><b>ЖК «Жетиген-2»</b><span>адрес уточняется</span></li></ul></div>
+        <li><b>ЖК «Жетиген-2»</b></li></ul></div>
       <div><h3 class="cap">Построены</h3><ul>
         <li><b>ЖК «Гималай»</b><span>ул. Мамыр Баатыра, 19</span></li>
         <li><b>ЖК «Мурас»</b><span>ул. Токтогула, 18</span></li>
-        <li><b>ЖК «Жаны-Доор»</b><span>ул. Манаса</span></li>
+        <li><b>ЖК «Жаңы-Доор»</b><span>ул. Манаса</span></li>
         <li><b>Таунхаусы «Голливуд 4»</b><span>ул. Ленина, 189</span></li></ul></div>
     </div>
-      <p class="small">Фото и подробности о других домах <span class="tbd">уточняются</span></p>
     </div>
   </div>
 </section>
@@ -1132,7 +1154,7 @@ body.athero #dots{opacity:0;visibility:hidden}
     </div>
     <ol class="steps buy">
       <li><i class="num">01</i><b>Выберите квартиру</b><em>На фото дома, в списке или в 3D-туре.</em></li>
-      <li><i class="num">02</i><b>Забронируйте</b><em>Оставьте заявку: менеджер перезвонит и закрепит квартиру за вами. Условия брони <span class="tbd">уточняются</span></em></li>
+      <li><i class="num">02</i><b>Забронируйте</b><em>Оставьте заявку: менеджер перезвонит и закрепит квартиру за вами.</em></li>
       <li><i class="num">03</i><b>Подпишите договор</b><em>С ОсОО «Дост-Курулуш» напрямую, в отделе продаж.</em></li>
       <li><i class="num">04</i><b>Оплатите</b><em>Сразу или в рассрочку: первый взнос от 30&nbsp;%.</em></li>
     </ol>
@@ -1147,7 +1169,7 @@ body.athero #dots{opacity:0;visibility:hidden}
       <ul class="ticks">
         <li><b class="num">0&nbsp;%</b><span>переплаты: вы платите только цену квартиры</span></li>
         <li><b class="num">от 30&nbsp;%</b><span>первый взнос</span></li>
-        <li><b class="num" data-term="до # мес.">до 36 мес.</b><span>срок рассрочки <span class="tbd">уточняется</span></span></li>
+        <li><b class="num" data-term="до # мес.">до 36 мес.</b><span>срок рассрочки</span></li>
         <li><b>Без банка</b><span>договор напрямую с застройщиком, без посредников</span></li>
       </ul>
     </div>
@@ -1162,7 +1184,7 @@ body.athero #dots{opacity:0;visibility:hidden}
         <div>Стоимость квартиры<b id="rTotal"></b></div>
         <div class="big">В месяц<b id="rMonth"></b></div>
       </div>
-      <div class="small" style="margin:0">Расчёт по цене ЖК «Аполлон» — от <span data-som="70000"></span> за м² <span class="tbd">уточняется</span>. Точную цену квартиры назовёт отдел продаж.</div>
+      <div class="small" style="margin:0">Расчёт примерный: от <span data-som="70000"></span> за м², срок <span data-term="до # месяцев">до 36 месяцев</span>. Точные условия назовёт отдел продаж.</div>
       <button type="button" class="cta" data-open="lead" id="calcLead">Получить точный расчёт</button>
       <a class="wa" id="calcWa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.2l-.4-.3Z"/></svg>Отправить в WhatsApp</a>
     </form>
@@ -1178,17 +1200,18 @@ body.athero #dots{opacity:0;visibility:hidden}
       <p class="lead">Не нашли ответ? Позвоните или напишите, отдел продаж ответит.</p>
       <div class="acts"><button type="button" class="ghost" data-open="lead" data-what="Вопрос по ЖК «Аполлон»">Задать вопрос</button></div>
     </div>
-    <div class="faq">
-      <details><summary>Какой первый взнос и срок рассрочки?</summary><p>Первый взнос — от 30&nbsp;%. Срок — <span data-term="до # месяцев">до 36 месяцев</span> <span class="tbd">уточняется</span>. Платёж можно посчитать в <a href="#pay">калькуляторе</a>.</p></details>
+    <div class="faq" id="faqList">
+      <details><summary>Какой первый взнос и срок рассрочки?</summary><p>Первый взнос — от 30&nbsp;%. Срок — <span data-term="до # месяцев">до 36 месяцев</span>, точные условия назовёт отдел продаж. Платёж можно посчитать в <a href="#pay">калькуляторе</a>.</p></details>
       <details><summary>Можно ли купить квартиру в ипотеку?</summary><p>Нет. Квартиру можно купить сразу или в рассрочку от застройщика.</p></details>
-      <details><summary>Когда сдача дома?</summary><p>По плану — в IV квартале 2026 года <span class="tbd">уточняется</span></p></details>
-      <details><summary>Квартиры продаются с ремонтом?</summary><p>Условия отделки <span class="tbd">уточняются</span> Пример 2-комнатной квартиры с ремонтом можно посмотреть в 3D-туре.</p></details>
-      <details><summary>Есть ли парковка?</summary><p>Да, под домом подземный паркинг. Места продаются и сдаются в аренду, цены <span class="tbd">уточняются</span></p></details>
+      <details><summary>Когда сдача дома?</summary><p>Срок сдачи назовёт отдел продаж: +996 772 023 333. Какие этапы уже готовы, видно в разделе <a href="#build">«Как строится „Аполлон“»</a>.</p></details>
+      <details><summary>Квартиры продаются с ремонтом?</summary><p>Об этом расскажет отдел продаж. Пример квартиры с ремонтом можно посмотреть в 3D-туре.</p></details>
+      <details><summary>Есть ли парковка?</summary><p>Да, под домом подземный паркинг. Места продаются и сдаются в аренду, цены — в отделе продаж.</p></details>
       <details><summary>Можно ли купить или арендовать помещение в DOST PLAZA?</summary><p>Да, помещения на первых двух этажах продаются и сдаются в аренду. Площади и цены — в отделе продаж.</p></details>
       <details><summary>Какие документы есть у дома?</summary><p>Разрешение на строительство и документы на землю покажем в отделе продаж или пришлём по запросу.</p></details>
       <details><summary>В какой валюте цены?</summary><p>Все цены указаны в сомах. По закону Кыргызской Республики квартиры продаются только за сомы.</p></details>
       <details><summary>Что есть рядом с домом?</summary><p>В шаговой доступности супермаркет, школа № 9, два детских сада, круглосуточная аптека, парк, мечеть и университет. Подробнее — в разделе «Что рядом».</p></details>
       <details><summary>Как посмотреть дом?</summary><p>Приезжайте на объект: проспект Манаса, 47а. Время визита согласуйте с отделом продаж по телефону +996 772 023 333.</p></details>
+      <button type="button" class="ghost mMore" data-more="faqList">Все вопросы</button>
     </div>
   </div>
 </section>
@@ -1202,8 +1225,7 @@ body.athero #dots{opacity:0;visibility:hidden}
           <div><dt>Телефоны</dt><dd class="num"><a href="tel:+996772023333">+996 772 023 333</a><br><a href="tel:+996552023333">+996 552 023 333</a></dd></div>
           <div><dt>WhatsApp</dt><dd class="num"><a href="https://wa.me/996772023333" target="_blank" rel="noopener">+996 772 023 333</a></dd></div>
           <div><dt>ЖК «Аполлон»</dt><dd>пр. Манаса, 47а, Манас (Джалал-Абад)</dd></div>
-          <div><dt>Офис продаж</dt><dd>ул. Манаса, 78 <span class="tbd">уточняется</span></dd></div>
-          <div><dt>Часы работы</dt><dd><span class="tbd" style="margin:0">уточняется</span></dd></div>
+          <div><dt>Офис продаж</dt><dd>ул. Манаса, 78. Перед визитом позвоните</dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">@dostkurulush</a></dd></div>
         </dl>
       </div>
@@ -1224,11 +1246,12 @@ body.athero #dots{opacity:0;visibility:hidden}
   </div></div>
   <div class="scr"><div class="wrap">
     <figure class="map" style="margin-left:0;margin-right:0">
-      <picture><source type="image/webp" srcset="img/rayon-640.webp 640w, img/rayon-960.webp 960w, img/rayon-1600.webp 1600w" sizes="(max-width:760px) 200vw, min(1160px, 100vw)"><img src="img/rayon.jpg" width="1600" height="800" alt="Дом «Аполлон» и район вокруг, вид сверху" loading="lazy"></picture>
+      <picture><source type="image/webp" srcset="img/xarita-800.webp 800w, img/xarita-1600.webp 1600w" sizes="(max-width:760px) 200vw, min(1160px, 100vw)"><img src="img/xarita-1600.jpg" width="1600" height="800" alt="Карта: ЖК «Аполлон» на проспекте Манаса, 47а" loading="lazy"></picture>
+      <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Карта: © участники OpenStreetMap</a>
       <div class="pin"><span>ЖК «Аполлон», пр. Манаса, 47а</span><i></i><s></s></div>
       <div class="acts">
-        <a class="ghost" href="https://2gis.kg/dzhalal-abad/search/%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9C%D0%B0%D0%BD%D0%B0%D1%81%D0%B0%2047%D0%B0" target="_blank" rel="noopener">Открыть в 2GIS</a>
-        <a class="ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9C%D0%B0%D0%BD%D0%B0%D1%81%D0%B0%2047%D0%B0%2C%20%D0%94%D0%B6%D0%B0%D0%BB%D0%B0%D0%BB-%D0%90%D0%B1%D0%B0%D0%B4" target="_blank" rel="noopener">Google Карты</a>
+        <a class="ghost" href="https://2gis.kg/dzhalal-abad/geo/70030076841542887" target="_blank" rel="noopener">Открыть в 2GIS</a>
+        <a class="ghost" href="https://www.google.com/maps/search/?api=1&amp;query=40.938031%2C72.962922" target="_blank" rel="noopener">Google Карты</a>
       </div>
     </figure>
   </div></div>
@@ -1243,7 +1266,7 @@ body.athero #dots{opacity:0;visibility:hidden}
       <div><h2>ЖК «Аполлон»</h2><a href="#apollon">Выбор квартиры</a><a href="#list">Все квартиры</a><a href="#about">О доме</a><a href="#pay">Рассрочка</a><a href="#plaza">DOST PLAZA и паркинг</a><a href="#build">Стройка и документы</a></div>
       <div><h2>Контакты</h2><a class="num" href="tel:+996772023333">+996 772 023 333</a><a class="num" href="tel:+996552023333">+996 552 023 333</a><a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
-    <div class="copy"><span>© 2026 ОсОО «Дост-Курулуш»</span><span>Демо-версия. Квартиры, цены и сроки ЖК «Аполлон» — пример, уточняются. Изображения — визуализации.</span></div>
+    <div class="copy"><span>© 2026 ОсОО «Дост-Курулуш»</span><span>Демо-версия. Квартиры, площади, цены и условия ЖК «Аполлон» показаны для примера. Изображения — визуализации.</span></div>
   </div>
 </footer>
 
@@ -1264,7 +1287,7 @@ body.athero #dots{opacity:0;visibility:hidden}
   <div class="row" id="shFloors"></div>
   <div class="plan" id="shPlan"></div>
   <div class="legend shleg"><span><i class="lg-free"></i>Свободна</span><span><i class="lg-book"></i>Бронь</span><span><i class="lg-sold"></i>Продана</span></div>
-  <p class="note" id="shHint">Нажмите на квартиру, чтобы увидеть цену и 3D-тур. Схема для примера: точные планировки уточняйте в отделе продаж.</p>
+  <p class="note" id="shHint">Нажмите на квартиру, чтобы увидеть цену и 3D-тур. Схема показана для примера.</p>
   <div id="shCard"></div>
 </aside>
 <div id="modal"><form class="glass" novalidate style="position:relative" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -1293,11 +1316,11 @@ const waShare = (text) => `https://wa.me/?text=${encodeURIComponent(text)}`;   /
 const pageLink = (hash) => /^https?:$/.test(location.protocol) ? location.origin + location.pathname + hash : '';
 const KV = +(new URLSearchParams(location.search).get('kv')) || 0;
 // ---- more of the site: strings for the flat page, the viewing request, the drawings of the premises and the parking ----
-const NX = { due: 'Сдача', dueV: 'IV кв. 2026', ceil: 'Потолки', ceilV: '3 м', fin: 'Отделка', tbd: 'уточняется',
+const NX = { due: 'Стены', dueV: 'кирпич', ceil: 'Потолки', ceilV: '3 м', fin: 'Класс', finV: 'комфорт',
   yAll: 'Все', mon: ['', 'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
   vH: 'Запись на просмотр', vNote: 'Выберите место и день. Менеджер перезвонит и подтвердит время.', vWhere: 'Где встретимся', vOffice: 'В офисе продаж', vSite: 'На объекте, пр. Манаса, 47а', vDay: 'День', vTime: 'Удобное время', vT: ['Утро', 'День', 'Вечер'], vSend: 'Записаться', vWhat: 'Просмотр',
-  pkN: 'Число и расположение мест показаны для примера, уточняются у застройщика. Нажмите на место, чтобы спросить о нём.', pkIn: 'Въезд', pkSp: 'Место', pkWhat: 'Паркинг: место №', pkAria: 'Пример схемы подземного паркинга', drive: 'Проезд',
-  plN: 'Помещения и площади показаны для примера, уточняются у застройщика. Нажмите на помещение, чтобы спросить о нём.', plU: 'Помещение', plArch: ['Арка,', 'въезд в паркинг'], plLobby: ['Вход', 'в жилую часть'], plStair: ['Лестница', 'и лифт'], plStreet: 'Улица', plYard: 'Двор', plGal: 'Галерея', plWhat: 'DOST PLAZA: помещение №', plAria: (f) => `Пример схемы помещений DOST PLAZA, ${f} этаж`, fl: 'этаж',
+  pkN: 'Число и расположение мест показаны для примера. Нажмите на место, чтобы спросить о нём.', pkIn: 'Въезд', pkSp: 'Место', pkWhat: 'Паркинг: место №', pkAria: 'Пример схемы подземного паркинга', drive: 'Проезд',
+  plN: 'Помещения и площади показаны для примера. Нажмите на помещение, чтобы спросить о нём.', plU: 'Помещение', plArch: ['Арка,', 'въезд в паркинг'], plLobby: ['Вход', 'в жилую часть'], plStair: ['Лестница', 'и лифт'], plStreet: 'Улица', plYard: 'Двор', plGal: 'Галерея', plWhat: 'DOST PLAZA: помещение №', plAria: (f) => `Пример схемы помещений DOST PLAZA, ${f} этаж`, fl: 'этаж',
   kvH: (fl) => `${fl.rooms}-комнатная квартира, ${String(fl.area).replace('.', ',')} м²`, kvS: (fl) => `ЖК «Аполлон», пр. Манаса, 47а · ${fl.floor} этаж · № ${fl.id}`, kvTitle: (fl) => `Квартира № ${fl.id}, ${fl.rooms}-комн., ${String(fl.area).replace('.', ',')} м² — ЖК «Аполлон»`, kvNo: 'Такой квартиры нет', kvOpen: 'Открыть страницу квартиры', kvPrint: 'Распечатать' };
 const flatLink = (fl) => { const b = pageLink(''); return b ? `${b}?kv=${fl.id}` : ''; };   // every flat has its own address: index.html?kv=12
 const waBtn = (text) => `<a class="wa" href="${waShare(text)}" target="_blank" rel="noopener">${WA_SVG}Отправить в WhatsApp</a>`;
@@ -1651,9 +1674,9 @@ function renderFloor(){
   });
 }
 // ---- one flat as a drawing with room areas: a sample layout until the developer's plans arrive ----
-// the flat is drawn PL.R metres deep, as on the floor plan, and as wide as its area needs; 2-room flats show the top view of the 3D flat instead
-const FX = { h: 'Планировка квартиры · пример', note: 'Комнаты и их площади показаны для примера. Точную планировку даст застройщик.', balc: 'Балкон', store: 'Гардероб', aria: (fl) => `Пример планировки: ${fl.rooms}-комнатная квартира, ${String(fl.area).replace('.', ',')} м²`, h2: 'Планировка 2-комнатной · пример, 64,2 м², вид сверху', alt2: 'Пример планировки 2-комнатной квартиры, вид сверху' };
-const FSETS = { 1: { ext: ROOMSETS[1].ext, inn: [[0, 0.30, ROOMSETS[1].inn[0][2]], [0.30, 0.72, ROOMSETS[1].inn[1][2]], [0.72, 1, FX.store]] }, 3: ROOMSETS[3] };
+// the flat is drawn PL.R metres deep, as on the floor plan, and as wide as its area needs
+const FX = { h: 'Планировка квартиры · пример', note: 'Комнаты и их площади показаны для примера. Точную планировку даст застройщик.', balc: 'Балкон', store: 'Гардероб', aria: (fl) => `Пример планировки: ${fl.rooms}-комнатная квартира, ${String(fl.area).replace('.', ',')} м²` };
+const FSETS = { 1: { ext: ROOMSETS[1].ext, inn: [[0, 0.30, ROOMSETS[1].inn[0][2]], [0.30, 0.72, ROOMSETS[1].inn[1][2]], [0.72, 1, FX.store]] }, 2: ROOMSETS[2], 3: ROOMSETS[3] };
 function flatSVG(fl, avail){
   const set = FSETS[fl.rooms]; if (!set) return '';
   const R = PL.R, E = PL.E, w = fl.area / R, BAL = 1.1, m = 10;
@@ -1689,11 +1712,9 @@ function flatSVG(fl, avail){
   return `<svg class="dwg full" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${FX.aria(fl)}"><rect class="paper" x="0" y="0" width="${W}" height="${H}" rx="4"/>${balc}
     <rect class="af" x="${f1(X(0))}" y="${f1(Y(0))}" width="${f1(w * s)}" height="${f1(R * s)}"/>${parts}<rect class="ow" fill="none" stroke-width="8" x="${f1(X(0))}" y="${f1(Y(0))}" width="${f1(w * s)}" height="${f1(R * s)}"/>${open}${labels}</svg>`;
 }
-const flatPlan = (fl, avail) => fl.rooms === 2
-  ? `<figure class="fplan"><figcaption class="cap">${FX.h2}</figcaption><img loading="lazy" decoding="async" src="img/kv_tepadan-960.webp" width="960" height="542" alt="${FX.alt2}"></figure>`
-  : `<figure class="fplan"><figcaption class="cap">${FX.h}</figcaption>${flatSVG(fl, avail)}<p class="small">${FX.note}</p></figure>`;
+const flatPlan = (fl, avail) => `<figure class="fplan"><figcaption class="cap">${FX.h}</figcaption>${flatSVG(fl, avail)}<p class="small">${FX.note}</p></figure>`;
 // ---- online booking: my requests are marked in this browser only; the status on the site changes after the manager confirms ----
-const BK = { loc: 'ru-RU', close: 'Закрыть', h: 'Бронь квартиры', step1: 'Шаг 1 из 2 · Квартира и оплата', step2: 'Шаг 2 из 2 · Ваши контакты', pay_h: 'Как планируете платить', pay_i: 'В рассрочку без переплаты', pay_i_d: (a, b) => `Первый взнос ${a}, далее ${b} в месяц`, pay_f: 'Сразу всю сумму', terms: 'Срок и условия брони уточняются у застройщика.', next: 'Далее', back: 'Назад', send: 'Отправить заявку на бронь', ok_h: 'Заявка на бронь отправлена', ok_t: 'Менеджер перезвонит и подтвердит бронь. После подтверждения квартира получит на сайте статус «Бронь».', demo_h: 'Заявка на бронь готова', demo_t: 'Приём заявок с сайта ещё подключается. Отправьте заявку в WhatsApp — текст уже готов. Менеджер подтвердит бронь, и квартира получит на сайте статус «Бронь».', what: 'Бронь онлайн', payw: 'Оплата', mine: (d) => `Вы оформили заявку на бронь этой квартиры ${d}. Менеджер подтвердит её по телефону.`, cancel: 'Убрать отметку' };
+const BK = { loc: 'ru-RU', close: 'Закрыть', h: 'Бронь квартиры', step1: 'Шаг 1 из 2 · Квартира и оплата', step2: 'Шаг 2 из 2 · Ваши контакты', pay_h: 'Как планируете платить', pay_i: 'В рассрочку без переплаты', pay_i_d: (a, b) => `Первый взнос ${a}, далее ${b} в месяц`, pay_f: 'Сразу всю сумму', terms: 'Срок и условия брони подтвердит менеджер.', next: 'Далее', back: 'Назад', send: 'Отправить заявку на бронь', ok_h: 'Заявка на бронь отправлена', ok_t: 'Менеджер перезвонит и подтвердит бронь. После подтверждения квартира получит на сайте статус «Бронь».', demo_h: 'Заявка на бронь готова', demo_t: 'Приём заявок с сайта ещё подключается. Отправьте заявку в WhatsApp — текст уже готов. Менеджер подтвердит бронь, и квартира получит на сайте статус «Бронь».', what: 'Бронь онлайн', payw: 'Оплата', mine: (d) => `Вы оформили заявку на бронь этой квартиры ${d}. Менеджер подтвердит её по телефону.`, cancel: 'Убрать отметку' };
 let BOOK = {}; try { BOOK = JSON.parse(localStorage.getItem('book') || '{}') || {}; } catch (_) {}
 const saveBook = () => { try { localStorage.setItem('book', JSON.stringify(BOOK)); } catch (_) {} };
 // ---- flat card extras: a link to share and similar free flats (same rooms, nearest area) ----
@@ -1706,7 +1727,7 @@ function cardExtra(c, fl){
   if (b2 && BOOK[fl.id]) b2.insertAdjacentHTML('beforebegin', `<div class="mybook" role="status">${BK.mine(new Date(BOOK[fl.id]).toLocaleDateString(BK.loc))} <button type="button" data-unbook="${fl.id}">${BK.cancel}</button></div>`);
   const full = c.id !== 'card';   // the panel on the photo stays short: the layout and similar flats are in the floor-plan window
   const fa = full && c.querySelector('.facts');
-  if (fa) fa.insertAdjacentHTML('afterend', `<div class="facts f2"><div>${NX.due}<b>${NX.dueV}<span class="tbd">${NX.tbd}</span></b></div><div>${NX.ceil}<b class="num">${NX.ceilV}</b></div><div>${NX.fin}<b><span class="tbd">${NX.tbd}</span></b></div></div>`);
+  if (fa) fa.insertAdjacentHTML('afterend', `<div class="facts f2"><div>${NX.due}<b>${NX.dueV}</b></div><div>${NX.ceil}<b class="num">${NX.ceilV}</b></div><div>${NX.fin}<b>${NX.finV}</b></div></div>`);
   c.insertAdjacentHTML('beforeend', (full ? flatPlan(fl, c.clientWidth) : '') + (full && !KV && link ? `<a class="tlink" href="?kv=${fl.id}">${NX.kvOpen}</a>` : '') + (KV ? `<button type="button" class="ghost kvprint">${NX.kvPrint}</button>` : '') + (link ? `<button type="button" class="ghost xshare" data-share="${fl.id}">${XL.share}</button>` : '') +
     (full && sim.length ? `<div class="xsim"><div class="cap">${XL.similar}</div>${sim.map((x) => KV ? `<a class="xs" href="?kv=${x.id}"><span class="num">№ ${x.id}</span><span>${x.floor} ${XL.fl}</span><span class="num">${String(x.area).replace('.', ',')} м²</span><b class="num">${money(x.area * x.ppsm)}</b></a>` : `<button type="button" class="xs" data-plan="${x.id}"><span class="num">№ ${x.id}</span><span>${x.floor} ${XL.fl}</span><span class="num">${String(x.area).replace('.', ',')} м²</span><b class="num">${money(x.area * x.ppsm)}</b></button>`).join('')}</div>` : ''));
 }
@@ -1724,16 +1745,16 @@ function renderCard(){
     <div class="t"><h3>Квартира <span class="num">№ ${fl.id}</span></h3><span class="status ${fl.status}">${ST[fl.status]}</span></div>
     <div class="facts"><div>Этаж<b class="num">${fl.floor}</b></div><div>Комнат<b class="num">${fl.rooms}</b></div><div>Площадь<b class="num">${String(fl.area).replace('.', ',')} м²</b></div></div>
     <div class="price"><span class="cap">Цена</span><b class="num">${money(total)}</b></div>
-    <div class="pay">${money(fl.ppsm)} за м². Рассрочка: первый взнос ${FIRST} % — <b class="num">${money(first)}</b>, далее <b class="num">${money(month)}</b> в месяц при сроке до ${TERM} мес. <span class="tbd">уточняется</span>. Другой срок — <a href="#pay">в калькуляторе</a></div>
+    <div class="pay">${money(fl.ppsm)} за м². Рассрочка: первый взнос ${FIRST} % — <b class="num">${money(first)}</b>, далее <b class="num">${money(month)}</b> в месяц при сроке до ${TERM} мес. Другой срок — <a href="#pay">в калькуляторе</a></div>
     ${leadBtns(fl)}
     ${waBtn(waFlat(fl))}
-    ${fl.rooms === 2 ? `<a class="tlink" href="${TOUR}">Осмотреть квартиру в 3D</a>` : `<div class="soon">3D-тур для ${fl.rooms}-комнатных квартир готовится. Сейчас можно посмотреть 2-комнатную.</div>`}`;
+    <a class="tlink" href="${TOUR}">3D-тур: пример 2-комнатной с кабинетом</a>`;
   cardExtra(c, fl);
   rememberFlat(fl);
 }
 // the flat as a WhatsApp message: number, floor, area, price, payments and a link back to it
 const waFlat = (fl) => { const total = fl.area * fl.ppsm, first = total * FIRST / 100, month = (total - first) / TERM, link = flatLink(fl);
-  return `ЖК «Аполлон», квартира № ${fl.id}: ${fl.floor} этаж, ${fl.rooms}-комн., ${String(fl.area).replace('.', ',')} м². Цена ${money(total)}. Рассрочка: первый взнос ${FIRST} % — ${money(first)}, далее ${money(month)} в месяц, до ${TERM} мес. (срок уточняется). Цены — пример, уточняются у застройщика.${link ? '\n' + link : ''}`; };
+  return `ЖК «Аполлон», квартира № ${fl.id}: ${fl.floor} этаж, ${fl.rooms}-комн., ${String(fl.area).replace('.', ',')} м². Цена ${money(total)}. Рассрочка: первый взнос ${FIRST} % — ${money(first)}, далее ${money(month)} в месяц, до ${TERM} мес. Цены примерные, точные назовёт отдел продаж.${link ? '\n' + link : ''}`; };
 // booking and instalments are two different requests, so they get two buttons
 const flatText = (fl) => `Квартира № ${fl.id}, ${fl.floor} этаж, ${fl.rooms}-комн., ${String(fl.area).replace('.', ',')} м²`;
 function leadBtns(fl){ return `<div class="btn2">${fl.status === 'available' ? `<button class="cta" data-open="book" data-id="${fl.id}">Забронировать</button>` : `<button class="cta" data-open="lead" data-what="Бронь: ${flatText(fl)}">Забронировать</button>`}<button class="ghost" data-open="lead" data-what="Рассрочка: ${flatText(fl)}">Узнать о рассрочке</button></div>`; }
@@ -1766,9 +1787,9 @@ function showPop(fl, x, y, pop = apop){
     <div class="t"><h3>Квартира <span class="num">№ ${fl.id}</span></h3><span class="status ${fl.status}">${ST[fl.status]}</span></div>
     <div class="meta num">${flatLine(fl)}</div>
     ${fl.status === 'sold' ? '' : `<div class="pr num">${money(total)}</div>`}
-    <div class="btns">${favBtn(fl.id)}<button class="cta" data-act="floor">План этажа</button><a class="ghost b3d" href="${TOUR}"${fl.rooms === 2 ? '' : ` aria-describedby="${nid}"`}>3D-тур</a></div>
+    <div class="btns">${favBtn(fl.id)}<button class="cta" data-act="floor">План этажа</button><a class="ghost b3d" href="${TOUR}" aria-describedby="${nid}">3D-тур</a></div>
     ${fl.status === 'sold' ? '' : waBtn(waFlat(fl))}
-    ${fl.rooms === 2 ? '' : `<p class="note" id="${nid}">3D-тур пока есть только у 2-комнатной квартиры — она откроется как пример отделки.</p>`}`;
+    <p class="note" id="${nid}">3D-тур показывает пример: 2-комнатную квартиру с кабинетом.</p>`;
   pop.hidden = false; rememberFlat(fl);
   const R = (pop === apop ? topSec : $('choose')).getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
   let px = x - R.left + 22, py = y - R.top - ph / 2;
@@ -1857,10 +1878,10 @@ function cardHTML(fl){
   return `<div class="t" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h4 style="margin:0;font-weight:400;font-size:22px">Квартира <span class="num">№ ${fl.id}</span></h4><span style="display:flex;gap:8px;align-items:center"><span class="status ${fl.status}">${ST[fl.status]}</span>${favBtn(fl.id)}</span></div>
     <div class="facts"><div>Этаж<b class="num">${fl.floor}</b></div><div>Комнат<b class="num">${fl.rooms}</b></div><div>Площадь<b class="num">${String(fl.area).replace('.', ',')} м²</b></div></div>
     ${fl.status === 'sold' ? '' : `<div class="price"><span class="cap">Цена</span><b class="num">${money(total)}</b></div>
-    <div class="pay">${money(fl.ppsm)} за м². Рассрочка: первый взнос ${FIRST} % — <b class="num">${money(first)}</b>, далее <b class="num">${money(month)}</b> в месяц при сроке до ${TERM} мес. <span class="tbd">уточняется</span>. Другой срок — <a href="#pay">в калькуляторе</a></div>
+    <div class="pay">${money(fl.ppsm)} за м². Рассрочка: первый взнос ${FIRST} % — <b class="num">${money(first)}</b>, далее <b class="num">${money(month)}</b> в месяц при сроке до ${TERM} мес. Другой срок — <a href="#pay">в калькуляторе</a></div>
     ${leadBtns(fl)}
     ${waBtn(waFlat(fl))}`}
-    ${fl.rooms === 2 ? `<a class="tlink" href="${TOUR}">Осмотреть квартиру в 3D</a>` : `<a class="tlink" href="${TOUR}">3D-тур: пример 2-комнатной</a><div class="soon">3D-тур для ${fl.rooms}-комнатных квартир готовится. Сейчас можно посмотреть 2-комнатную.</div>`}`;
+    <a class="tlink" href="${TOUR}">3D-тур: пример 2-комнатной с кабинетом</a>`;
 }
 function drawSheet(){
   $('shTitle').textContent = `${shFloor} этаж`;
@@ -2119,7 +2140,7 @@ function calc(){
   $('rTotal').textContent = `${money(total)}`;
   $('rMonth').textContent = p >= 100 ? '—' : `${money(month)}`;
   const cl = pageLink('#pay');
-  $('calcWa').href = waShare(`Расчёт рассрочки, ЖК «Аполлон»: ${cFl ? `квартира № ${cFl.id}, ${cFl.floor} этаж, ` : ''}${cRooms}-комн., ${String(area).replace('.', ',')} м². Стоимость ${money(total)}, первый взнос ${p} % — ${money(first)}${p < 100 ? `, далее ${money(month)} в месяц на ${term} мес` : ''}. Расчёт примерный, цены уточняются у застройщика.${cl ? '\n' + cl : ''}`);
+  $('calcWa').href = waShare(`Расчёт рассрочки, ЖК «Аполлон»: ${cFl ? `квартира № ${cFl.id}, ${cFl.floor} этаж, ` : ''}${cRooms}-комн., ${String(area).replace('.', ',')} м². Стоимость ${money(total)}, первый взнос ${p} % — ${money(first)}${p < 100 ? `, далее ${money(month)} в месяц на ${term} мес` : ''}. Расчёт примерный.${cl ? '\n' + cl : ''}`);
   const fabWa = document.querySelector('#fabMenu [data-ch="wa"]');
   if (fabWa) fabWa.href = cFl ? `https://wa.me/${WA}?text=${encodeURIComponent(`Здравствуйте! Интересует квартира № ${cFl.id} в ЖК «Аполлон»: ${cFl.floor} этаж, ${cFl.rooms}-комн., ${String(cFl.area).replace('.', ',')} м².`)}` : `https://wa.me/${WA}`;
   $('calcLead').dataset.what = `Расчёт рассрочки: ${cFl ? `квартира № ${cFl.id}, ` : ''}${cRooms}-комн., ${String(area).replace('.', ',')} м², первый взнос ${p} %${p < 100 ? `, ${term} мес.` : ''}`;
@@ -2193,6 +2214,7 @@ function aOk(x){ const v = $('lArea').value; return v === '0' || (v === '1' ? x.
 $('lArea').addEventListener('change', () => { lShow = LSTEP(); renderList(); });
 $('lMore').addEventListener('click', () => { lShow += LSTEP(); renderList(); });
 $('nearMore').addEventListener('click', () => { document.querySelector('.near').classList.add('all'); });
+document.querySelectorAll('.mMore').forEach((b) => b.addEventListener('click', () => { const o = $(b.dataset.more); o.classList.add('all'); const n = o.querySelector('details:nth-of-type(6) summary, .pbox'); if (n) n.focus({ preventScroll: true }); }));
 function renderList(){
   const price = (x) => x.area * x.ppsm, k = $('lSort').value;
   const l = FLATS.filter((x) => (!lRooms || x.rooms === lRooms) && (!lFloor || x.floor === lFloor) && (!$('lFree').checked || x.status === 'available') && (!+$('lPrice').value || price(x) <= +$('lPrice').value) && aOk(x))
