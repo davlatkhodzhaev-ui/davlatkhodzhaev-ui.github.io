@@ -856,6 +856,42 @@ body.kvpage #favbar{display:none}
   .steps li{padding-bottom:20px}
   .map .osm{position:static;display:block;padding:8px 0 0;background:none;color:var(--mut)}
 }
+
+/* 23 Dec 2026: photo cards of the houses, October photos, shorter phone page */
+.cohead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
+.cohead .lead{margin:0}
+#company .princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:48px;border-bottom:1px solid var(--line)}
+#company .princ li{padding:24px 0;border:0}
+.houses{margin-top:72px}
+.hgrid{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 20px}
+.hgrid li{position:relative;min-width:0}
+.hgrid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--r)}
+.hgrid .tag{display:inline-block;margin:14px 0 8px;padding:3px 10px;border-radius:var(--r);font-size:14px;line-height:1.45;background:var(--ink);color:var(--bg)}
+.hgrid .on .tag{background:var(--cta,#856425)}
+.hgrid .ph .tag{background:none;color:var(--mut);box-shadow:inset 0 0 0 1px var(--ctl,var(--line))}
+.hgrid b{display:block;font-weight:500;font-size:17px;line-height:1.35}
+.hgrid b a{color:inherit;text-underline-offset:4px}
+.hgrid b a::after{content:"";position:absolute;inset:0}
+.hgrid span.ad,.hgrid span.fa{display:block;margin-top:4px;color:var(--mut);font-size:14px;line-height:1.45}
+.houses>.small{margin-top:24px}
+@media (min-width:761px) and (max-width:1000px){.cohead{grid-template-columns:1fr;gap:20px}.hgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){
+  .cohead{grid-template-columns:1fr;gap:20px}
+  #company .princ{display:none}
+  .houses{margin-top:40px}
+  .hgrid,.feat .side,.feat{scrollbar-width:none}
+  .hgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;margin-right:-20px;padding-right:20px}
+  .hgrid li{scroll-snap-align:start}
+  .feat{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:14px;margin-top:40px;margin-right:-20px;padding-right:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity}.feat>*{scroll-snap-align:start}.feat h3{margin-top:16px}.feat ul{display:none}.feat img,.feat .side img{aspect-ratio:16/10}
+  .near{margin-top:56px}.near:not(.all) li:nth-child(n+5){display:none}
+  .steps.buy{display:grid;grid-template-columns:1fr 1fr;gap:24px 20px}.steps.buy em{display:none}.steps.buy li{padding-bottom:0}
+  .ticks{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:28px}.ticks li{align-content:start}
+  .steps.buy{border-left:0;margin-left:0}.steps.buy li{padding-left:0}.steps.buy li::before{display:none}
+  .docs{gap:24px}.docs ul{display:none}
+  .cont div{grid-template-columns:112px 1fr;gap:12px;padding:10px 0}.cont{margin-top:28px}.cont dd{font-size:16px}
+  footer{padding:48px 0 104px}
+  .bphotos{margin-top:48px}
+}
 </style>
 </head>
 <body>
@@ -953,7 +989,7 @@ body.kvpage #favbar{display:none}
   <div class="scr"><div class="wrap">
     <div class="head">
       <div><h2 class="h2">Девять этажей на проспекте Манаса</h2></div>
-      <p class="lead">Внизу — торговая галерея DOST PLAZA, на её крыше — двор с детской площадкой, под домом — подземный паркинг. <a class="tlink" href="docs/apollon_buklet.pdf" download>Скачать буклет, PDF</a></p>
+      <p class="lead">Внизу — торговая галерея DOST PLAZA, на её крыше — двор с детской площадкой, под домом — подземный паркинг, над девятым этажом — мансарда. <a class="tlink" href="docs/apollon_buklet.pdf" download>Скачать буклет, PDF</a></p>
     </div>
     <div class="stats num">
       <div><b>9</b><span>этажей, из них 2 — DOST PLAZA</span></div>
@@ -1085,7 +1121,7 @@ body.kvpage #favbar{display:none}
   <div class="wrap">
     <div class="head">
       <div><h2 class="h2">Как строится «Аполлон»</h2></div>
-      <p class="lead">Готовые этапы отмечены по фото от 11 июля 2026 года. Свежие фото со стройки застройщик публикует в Instagram <a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">@dostkurulush</a>.</p>
+      <p class="lead">Этапы отмечены по видео компании от 8 октября 2026 года: окна стоят, фасад облицовывают, в подъезде установлены двери квартир. Свежие фото со стройки застройщик публикует в Instagram <a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">@dostkurulush</a>.</p>
     </div>
     <ol class="steps">
       <li class="done"><i class="num">01<span class="st">готово</span></i><b>Котлован и подземный паркинг</b></li>
@@ -1098,6 +1134,11 @@ body.kvpage #favbar{display:none}
       <h3 class="t3">Фото со стройки</h3>
       <div class="bfil" id="bFil"></div>
       <div class="brow" tabindex="0" role="group" aria-label="Фото со стройки по датам">
+        <figure data-y="0" data-m="0"><img loading="lazy" decoding="async" src="img/loyiha-4x5.webp" width="720" height="900" alt="Проект дома «Аполлон», визуализация"><figcaption><b class="num">Проект</b>Визуализация, цвета дома могут отличаться</figcaption></figure>
+        <figure data-y="2026" data-m="10"><img loading="lazy" decoding="async" src="img/stroy_6.webp" width="720" height="900" alt="Дом «Аполлон» с дрона: светлый фасад и тёмная мансарда"><figcaption><b class="num">8 октября 2026</b>Светлый фасад и мансарда</figcaption></figure>
+        <figure data-y="2026" data-m="10"><img loading="lazy" decoding="async" src="img/stroy_7.webp" width="720" height="900" alt="Дом «Аполлон» с дрона: терраса на крыше DOST PLAZA"><figcaption><b class="num">8 октября 2026</b>Крыша DOST PLAZA, здесь будет двор</figcaption></figure>
+        <figure data-y="2026" data-m="10"><img loading="lazy" decoding="async" src="img/stroy_8.webp" width="720" height="900" alt="Верхние этажи и окна мансарды"><figcaption><b class="num">8 октября 2026</b>Окна и лоджии стоят</figcaption></figure>
+        <figure data-y="2026" data-m="10"><img loading="lazy" decoding="async" src="img/stroy_9.webp" width="720" height="900" alt="Двери квартир в подъезде дома"><figcaption><b class="num">8 октября 2026</b>Двери квартир установлены</figcaption></figure>
         <figure data-y="2026" data-m="7"><img loading="lazy" decoding="async" src="img/stroy_5.webp" width="720" height="900" alt="Кирпичный фасад и мансардный этаж"><figcaption><b class="num">11 июля 2026</b>Фасад и мансардный этаж</figcaption></figure>
         <figure data-y="2026" data-m="7"><img loading="lazy" decoding="async" src="img/stroy_4.webp" width="720" height="900" alt="Кирпичный фасад дома, вид с улицы"><figcaption><b class="num">11 июля 2026</b>Дом с улицы</figcaption></figure>
         <figure data-y="2026" data-m="1"><img loading="lazy" decoding="async" src="img/stroy_3.webp" width="720" height="900" alt="Бетонирование верхнего перекрытия"><figcaption><b class="num">8 января 2026</b>Бетонирование перекрытия</figcaption></figure>
@@ -1119,29 +1160,28 @@ body.kvpage #favbar{display:none}
 </section>
 
 <section class="s" id="company">
-  <div class="wrap two cmp">
-    <div>
-      <h2 class="h2">Десять лет строим в Манасе</h2>
-      <p class="lead">Строительная компания из Манаса (Джалал-Абад). С 2016 года строим жилые дома — от таунхаусов до девятиэтажных домов с магазинами и подземным паркингом.</p>
+  <div class="wrap">
+    <div class="cohead"><div><h2 class="h2">Десять лет строим в Манасе</h2></div><p class="lead">Строительная компания из Манаса (Джалал-Абад). С 2016 года строим частные дома, таунхаусы и многоэтажные дома. Первый дом, «Дост Үйү», сдали в 2018 году, а к июлю 2025 года построили 16 домов.</p></div>
     <ul class="princ">
       <li><b>Монолит и кирпич</b><span>Каркас из монолитного железобетона, стены из кирпича.</span></li>
       <li><b>Рассрочка без банка</b><span>Первый взнос от 30&nbsp;%, договор напрямую с застройщиком.</span></li>
       <li><b>Продажа напрямую</b><span>Квартиры продаёт сама компания, без посредников.</span></li>
     </ul>
-    </div>
     <div class="houses" id="houses">
       <h3 class="h3">Наши дома</h3>
-      <div class="plist">
-      <div><h3 class="cap">Строятся</h3><ul>
-        <li><b><a href="#apollon">ЖК «Аполлон»</a></b><span>пр. Манаса, 47а</span></li>
-        <li><b>ЖК «Жаңы Көк-Арт»</b><span>мкр. Көк-Арт</span></li>
-        <li><b>ЖК «Жетиген-2»</b></li></ul></div>
-      <div><h3 class="cap">Построены</h3><ul>
-        <li><b>ЖК «Гималай»</b><span>ул. Мамыр Баатыра, 19</span></li>
-        <li><b>ЖК «Мурас»</b><span>ул. Токтогула, 18</span></li>
-        <li><b>ЖК «Жаңы-Доор»</b><span>ул. Манаса</span></li>
-        <li><b>Таунхаусы «Голливуд 4»</b><span>ул. Ленина, 189</span></li></ul></div>
-    </div>
+      <ul class="hgrid" tabindex="0" aria-label="Наши дома">
+        <li class="on"><img src="img/uy-apollon.webp" width="640" height="640" alt="ЖК «Аполлон», октябрь 2026" loading="lazy" decoding="async"><i class="tag" style="font-style:normal">Строится</i><b><a href="#apollon">ЖК «Аполлон»</a></b><span class=ad>пр. Манаса, 47а</span><span class="fa">9 этажей, 63 квартиры</span></li>
+        <li class="on"><img src="img/uy-kok-art.webp" width="640" height="640" alt="ЖК «Жаңы Көк-Арт», октябрь 2026" loading="lazy" decoding="async"><i class="tag" style="font-style:normal">Строится</i><b>ЖК «Жаңы Көк-Арт»</b><span class=ad>мкр. Көк-Арт, ул. К. Айтакулова</span><span class="fa">9 этажей, 192 квартиры</span></li>
+        <li class="on"><img src="img/uy-jetigen2.webp" width="640" height="640" alt="ЖК «Жетиген-2», август 2026" loading="lazy" decoding="async"><i class="tag" style="font-style:normal">Строится</i><b>ЖК «Жетиген-2»</b><span class="fa">Идёт облицовка фасада</span></li>
+        <li class="off"><img src="img/uy-muras.webp" width="640" height="640" alt="ЖК «Мурас», 2025 год" loading="lazy" decoding="async"><i class="tag" style="font-style:normal">Построен</i><b>ЖК «Мурас»</b><span class=ad>ул. Токтогула, 18</span><span class="fa">99 квартир</span></li>
+        <li class="off"><img src="img/uy-jany-door.webp" width="640" height="640" alt="ЖК «Жаңы-Доор»" loading="lazy" decoding="async"><i class="tag" style="font-style:normal">Построен</i><b>ЖК «Жаңы-Доор»</b><span class=ad>ул. Манаса</span><span class="fa">6 этажей, 60 квартир</span></li>
+        <li class="off"><img src="img/uy-house16.webp" width="640" height="640" alt="Таунхаусы «16 House», 2023 год" loading="lazy" decoding="async"><i class="tag" style="font-style:normal">Построен</i><b>Таунхаусы «16 House»</b><span class=ad>мкр. Көк-Арт</span><span class="fa">2 этажа, по 98 м²</span></li>
+        <li class="off"><img src="img/uy-gollivud4.webp" width="640" height="640" alt="Таунхаусы «Голливуд 4»" loading="lazy" decoding="async"><i class="tag" style="font-style:normal">Построен</i><b>Таунхаусы «Голливуд 4»</b><span class=ad>ул. Ленина, 189</span><span class="fa">2 этажа</span></li>
+        <li class="off"><img src="img/uy-aitmatov.webp" width="640" height="640" alt="«Чынгыз Айтматов ордосу»" loading="lazy" decoding="async"><i class="tag" style="font-style:normal">Построен</i><b>«Чынгыз Айтматов ордосу»</b><span class=ad>мкр. Көк-Арт, ул. Жаштык, 23</span><span class="fa">5 этажей, 60 квартир, 2019 год</span></li>
+        <li class="off"><img src="img/uy-dost-uyu.webp" width="640" height="640" alt="«Дост Үйү»" loading="lazy" decoding="async"><i class="tag" style="font-style:normal">Построен</i><b>«Дост Үйү»</b><span class=ad>мкр. Көк-Арт, ул. Жамашева, 154</span><span class="fa">5 этажей, 60 квартир, 2018 год</span></li>
+        <li class="ph"><img src="img/uy-gimalay.webp" width="640" height="640" alt="ЖК «Гималай», январь 2021" loading="lazy" decoding="async"><i class="tag" style="font-style:normal">Фото: январь 2021</i><b>ЖК «Гималай»</b><span class=ad>ул. Мамыр Баатыра, 19</span><span class="fa">9 этажей, 270 квартир</span></li>
+      </ul>
+      <p class="small">Фото — кадры из видео компании в Instagram @dostkurulush. Этажи и квартиры — из её постов и каталога elitka.kg.</p>
     </div>
   </div>
 </section>
@@ -1225,7 +1265,8 @@ body.kvpage #favbar{display:none}
           <div><dt>Телефоны</dt><dd class="num"><a href="tel:+996772023333">+996 772 023 333</a><br><a href="tel:+996552023333">+996 552 023 333</a></dd></div>
           <div><dt>WhatsApp</dt><dd class="num"><a href="https://wa.me/996772023333" target="_blank" rel="noopener">+996 772 023 333</a></dd></div>
           <div><dt>ЖК «Аполлон»</dt><dd>пр. Манаса, 47а, Манас (Джалал-Абад)</dd></div>
-          <div><dt>Офис продаж</dt><dd>ул. Манаса, 78. Перед визитом позвоните</dd></div>
+          <div><dt>Офис продаж</dt><dd>ул. Менделеева, 1</dd></div>
+          <div><dt>Часы работы</dt><dd>Пн–пт 9:00–18:00, сб 10:00–16:00. Перед визитом позвоните</dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">@dostkurulush</a></dd></div>
         </dl>
       </div>
@@ -1266,7 +1307,7 @@ body.kvpage #favbar{display:none}
       <div><h2>ЖК «Аполлон»</h2><a href="#apollon">Выбор квартиры</a><a href="#list">Все квартиры</a><a href="#about">О доме</a><a href="#pay">Рассрочка</a><a href="#plaza">DOST PLAZA и паркинг</a><a href="#build">Стройка и документы</a></div>
       <div><h2>Контакты</h2><a class="num" href="tel:+996772023333">+996 772 023 333</a><a class="num" href="tel:+996552023333">+996 552 023 333</a><a href="https://www.instagram.com/dostkurulush/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
-    <div class="copy"><span>© 2026 ОсОО «Дост-Курулуш»</span><span>Демо-версия. Квартиры, площади, цены и условия ЖК «Аполлон» показаны для примера. Изображения — визуализации.</span></div>
+    <div class="copy"><span>© 2026 ОсОО «Дост-Курулуш»</span><span>Демо-версия. Квартиры, площади, цены и условия ЖК «Аполлон» показаны для примера. Изображения дома и квартир — визуализации, фото — кадры из видео компании.</span></div>
   </div>
 </footer>
 
@@ -1317,7 +1358,7 @@ const pageLink = (hash) => /^https?:$/.test(location.protocol) ? location.origin
 const KV = +(new URLSearchParams(location.search).get('kv')) || 0;
 // ---- more of the site: strings for the flat page, the viewing request, the drawings of the premises and the parking ----
 const NX = { due: 'Стены', dueV: 'кирпич', ceil: 'Потолки', ceilV: '3 м', fin: 'Класс', finV: 'комфорт',
-  yAll: 'Все', mon: ['', 'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+  yAll: 'Новые', mon: ['', 'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
   vH: 'Запись на просмотр', vNote: 'Выберите место и день. Менеджер перезвонит и подтвердит время.', vWhere: 'Где встретимся', vOffice: 'В офисе продаж', vSite: 'На объекте, пр. Манаса, 47а', vDay: 'День', vTime: 'Удобное время', vT: ['Утро', 'День', 'Вечер'], vSend: 'Записаться', vWhat: 'Просмотр',
   pkN: 'Число и расположение мест показаны для примера. Нажмите на место, чтобы спросить о нём.', pkIn: 'Въезд', pkSp: 'Место', pkWhat: 'Паркинг: место №', pkAria: 'Пример схемы подземного паркинга', drive: 'Проезд',
   plN: 'Помещения и площади показаны для примера. Нажмите на помещение, чтобы спросить о нём.', plU: 'Помещение', plArch: ['Арка,', 'въезд в паркинг'], plLobby: ['Вход', 'в жилую часть'], plStair: ['Лестница', 'и лифт'], plStreet: 'Улица', plYard: 'Двор', plGal: 'Галерея', plWhat: 'DOST PLAZA: помещение №', plAria: (f) => `Пример схемы помещений DOST PLAZA, ${f} этаж`, fl: 'этаж',
@@ -2196,7 +2237,7 @@ function paintFavbar(){
 $('favShow').addEventListener('click', () => { $('lSort').value = 'fav'; $('lFree').checked = false; lShow = 63; renderList(); $('list').scrollIntoView({ behavior: SMOOTH }); });
 
 // ---- all flats as a list: filters, sorting, "show more" ----
-const LSTEP = () => (innerWidth <= 760 || matchMedia('(min-width:1001px) and (min-height:600px) and (pointer:fine)').matches ? 6 : 12);   // rows at a time: fewer on phones and on screen-by-screen computers
+const LSTEP = () => innerWidth <= 760 ? 4 : ( matchMedia('(min-width:1001px) and (min-height:600px) and (pointer:fine)').matches ? 6 : 12);   // rows at a time: fewer on phones and on screen-by-screen computers
 let lRooms = 0, lFloor = 0, lShow = LSTEP();
 $('lRooms').innerHTML = [[0, 'Все'], [1, '1-комн.'], [2, '2-комн.'], [3, '3-комн.']].map(([v, t]) => `<button type="button" class="chip${v ? '' : ' on'}" data-v="${v}" aria-pressed="${!v}">${t}</button>`).join('');
 $('lFloors').innerHTML = [0, ...FLOORS].map((f) => `<button type="button" class="chip num${f ? '' : ' on'}" data-v="${f}" aria-pressed="${!f}">${f || 'Все'}</button>`).join('');
@@ -2298,11 +2339,11 @@ document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key ==
 // ---- construction photos by year and month ----
 (() => { const row = document.querySelector('.brow'), fil = $('bFil'); if (!row || !fil) return;
   const figs = [...row.querySelectorAll('figure')]; let y = 0, m = 0;
-  const years = [...new Set(figs.map((f) => +f.dataset.y))].sort((a, b) => b - a);
+  const years = [...new Set(figs.map((f) => +f.dataset.y))].filter(Boolean).sort((a, b) => b - a);
   const chip = (k, v, t, on) => `<button type="button" class="chip${on ? ' on' : ''}" data-${k}="${v}" aria-pressed="${on}">${t}</button>`;
   function paint(){ const ms = y ? [...new Set(figs.filter((f) => +f.dataset.y === y && +f.dataset.m).map((f) => +f.dataset.m))].sort((a, b) => b - a) : [];
     fil.innerHTML = chip('y', 0, NX.yAll, !y) + years.map((v) => chip('y', v, v, y === v)).join('') + (ms.length > 1 ? '<i class="bsep"></i>' + ms.map((v) => chip('m', v, NX.mon[v], m === v)).join('') : '');
-    figs.forEach((f) => { f.hidden = !!((y && +f.dataset.y !== y) || (m && +f.dataset.m !== m)); }); row.scrollLeft = 0; }
+    figs.forEach((f, i) => { f.hidden = y ? !!(+f.dataset.y !== y || (m ? +f.dataset.m !== m : false)) : i > 4; }); row.scrollLeft = 0; }
   fil.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.y !== undefined ? 'y' : 'm', v = +b.dataset[k];
     if (k === 'y') { y = v; m = 0; } else m = m === v ? 0 : v; paint(); const nb = fil.querySelector(`[data-${k}="${v}"]`); if (nb) nb.focus(); });
   paint(); })();
