@@ -112,7 +112,23 @@ input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webk
  .sheet{top:64px;left:8px;right:8px;bottom:8px}
 }
 @media(max-width:600px) and (max-height:720px){.turn{display:none}}
-@media(max-width:380px){.acts.b .btn{font-size:16px}.acts.b .o{padding:0 12px}}
+/* стекло: дом виден сквозь карточку */
+.turn{border-radius:10px;padding:7px 15px 8px 13px}
+.card,.vis,.turn{background:#12100e99;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+.in .card,.in .turn,.in .vis{background:#12100ec7}
+.card{--mute:#ded4c4;--line:#f4ebdb33;--field:#f4ebdb21;--edge:#f4ebdb73;width:404px;padding:12px 16px 14px;font-size:14.5px;box-shadow:0 0 0 1px #f4ebdb1a}
+.h{gap:10px;padding-bottom:7px;margin-bottom:9px}.h h1{font-size:28px}h1.long{font-size:24px!important}.h i{font-size:16.5px;white-space:nowrap}.h span{font-size:13px}
+.lead{font-size:14.5px;margin:0 0 4px}dl{margin-bottom:10px}dt{font-size:12.5px}dd{font-size:15px}
+.btn,.o{height:40px;font-size:15px}.btn{background:#f4ebdbf0}.o{padding:0 11px}.acts,.acts.b{gap:7px}#a3 .btn{padding:0 6px}#a3 .o{flex:none;padding:0 10px;font-size:14.5px}#back{width:40px;padding:0!important}#back svg{display:block;margin:auto}
+.seg{gap:5px}.seg button,.seg select{height:36px;font-size:14px}.tabs button{height:36px;padding:0 9px}.in1{color:var(--mute)}.in1 input::placeholder{color:#cfc4b2}
+.sheet{background:#12100ef2}
+@media(max-width:900px){.turn{left:0;right:0;top:auto;bottom:calc(var(--ch,170px) + 40px);width:max-content;margin-inline:auto;font-size:15px}.vis{left:auto;right:16px;top:78px;bottom:auto;font-size:12px;padding:4px 9px;max-width:none}.vis u{display:none}.vis .m{display:inline}}
+@media(max-width:600px){
+ .card{left:50%;right:auto;transform:translateX(-50%);width:min(100% - 36px,352px);bottom:14px;padding:10px 13px 12px}
+ .h h1,#s1 h1{font-size:25px}.h i,#s1 i{font-size:16px}.lead{font-size:14px}.btn,.o{height:42px;font-size:15px}#a3{flex-wrap:nowrap}#a3 .btn{flex:1;font-size:14.5px}#a3 .o{height:42px;padding:0 9px;font-size:14px}
+ .seg button,.seg select{height:39px;font-size:14px}.lg{background:#12100e99;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}.vis{top:64px;right:8px}
+}
+@media(max-width:380px){#a3 .o{padding:0 7px;font-size:13.5px}#a3 .btn{font-size:13.5px}#back{width:36px}.acts.b .btn{font-size:16px}.acts.b .o{padding:0 12px}}
 @media(max-height:560px) and (min-width:601px){.card{left:auto;right:16px;bottom:16px;transform:none;width:400px;padding:14px 16px}.h{flex-wrap:wrap;gap:2px 12px;padding-bottom:8px;margin-bottom:10px}.h h1{font-size:34px}.h i{font-size:19px}.h span,.vis,.turn{display:none}.seg{grid-template-columns:repeat(4,1fr)}.seg select{grid-column:1/-1}.seg button,.seg select{height:44px;font-size:15px;padding:0 2px}.btn,.o{height:46px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -131,7 +147,7 @@ input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webk
 <section class="card" id="card">
  <div id="s1">
   <div class="h"><h1 tabindex="-1">Строим дома</h1><i>в Манасе</i><span>С 2016 года</span></div>
-  <p class="lead">Квартиры продаём сами. Рассрочка без банка и переплаты.</p>
+  <p class="lead">Продаём сами. Рассрочка без банка.</p>
   <div class="tabs hh" role="group" aria-label="Дома компании"></div>
   <a class="btn" href="#/apollon">Подойти к «Аполлону»</a>
  </div>
@@ -153,7 +169,7 @@ input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webk
  <div id="s3" hidden>
   <div class="h"><h1 tabindex="-1" id="f1"></h1><i id="f2"></i><span id="f3"></span></div>
   <dl><div><dt>Площадь</dt><dd id="v1"></dd></div><div><dt>Взнос</dt><dd>от 30 %</dd></div><div><dt>Цена, пример</dt><dd id="v2"></dd></div></dl>
-  <div class="acts" id="a3"><button class="o" id="back">К дому</button><button class="o" id="next">Следующая</button><a class="o" id="calc">Оплата</a><button class="btn" id="enter">Войти в квартиру</button><a class="btn" id="calc2">Рассчитать оплату</a></div>
+  <div class="acts" id="a3"><button class="o" id="back" aria-label="К дому"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 3 2.5 9 8 15M3 9h13"/></svg></button><button class="o" id="next">Следующая</button><a class="o" id="calc">Оплата</a><button class="btn" id="enter">Войти в квартиру</button><a class="btn" id="calc2">Рассчитать оплату</a></div>
  </div>
  <div id="s4" hidden>
   <div class="h"><h1 tabindex="-1" id="g1">Гостиная</h1><i id="g2"></i><span>Пример отделки</span></div>
@@ -369,7 +385,7 @@ function best(f){                      // с какой стороны квар�
 function show(f,turn){
   const[r,m,x]=KIND[f[0]],free=FREE.has(f),two=r==2,n=list();$('f1').textContent=f[1]+' этаж';$('f2').textContent=ROOMS[r]+(x&&!phone?', '+x:'');$('f3').textContent=free?'Свободна':'Занята';
   $('v1').textContent=dec(m)+' м²';$('v2').textContent=free?nf(m*70000)+' сом':'занята';
-  $('enter').hidden=!two;$('calc').hidden=!two||!free;$('calc2').hidden=two||!free;
+  $('enter').hidden=!two;if(!$('enter').disabled)$('enter').textContent=phone?'Войти':'Войти в квартиру';$('calc').hidden=!two||!free;$('calc2').hidden=two||!free;
   for(const i of['calc','calc2','calc3'])$(i).href='#/apollon/'+f+'/oplata';$('calc3').hidden=!free;
   $('next').textContent=n.length>1?'Следующая':'Другие';if(turn)goal=best(f);
 }
@@ -390,16 +406,16 @@ let inside=false;
 const lib=()=>window.Tour?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='tour.js';s.onload=ok;s.onerror=()=>{s.remove();no(Error('tour'))};document.head.append(s)});
 const pad=()=>({top:phone?64:0,bottom:$('card').offsetHeight+(phone?10:32)});
 async function enter(){
-  const b=$('enter');if(b.disabled||inside)return;b.disabled=true;b.textContent='Открываем квартиру';
+  const b=$('enter');if(b.disabled||inside)return;b.disabled=true;b.textContent=phone?'Открываем':'Открываем квартиру';
   try{
     await lib();const f=pick;if(!f)throw 0;
     if(!still&&hiFor!==undefined){const K=cam(ang),q=flats[f].filter(q=>seen[q[0]](K)).map(q=>poly(q,0,K)).flat(),n=q.length||1,x=q.length?q.reduce((a,p)=>a+p[0],0)/n:IW/2,y=q.length?q.reduce((a,p)=>a+p[1],0)/n:500,cx=phone?cropC(ang):IW/2;cv.style.transformOrigin=`${W/2+(x-cx)*k}px ${y0+y*k}px`}
     await Tour.open({at:'living',...pad(),room:(r,n)=>{$('g1').textContent=r;const id=n=='hall'?'entry':n=='kitchen'?'pass':n;for(const t of $('tabs').children){const a=t.dataset.n==id;t.setAttribute('aria-pressed',a);if(a)$('tabs').scrollTo({left:t.offsetLeft-$('tabs').offsetLeft-$('tabs').clientWidth/2+t.offsetWidth/2,behavior:still?'auto':'smooth'})}},moved:()=>{$('turn').classList.add('off')},close:()=>go('apollon/'+pick),size:()=>{size();Tour.size(pad())}});
     if(!$('tabs').children.length)$('tabs').innerHTML=Tour.rooms().map(([n,r])=>`<button data-n="${n}" aria-pressed="${n=='living'}">${r}</button>`).join('');
-    if(at!=='s3'||want4!==f){Tour.close();b.disabled=false;b.textContent='Войти в квартиру';return}inside=true;scene('s4');$('g2').textContent=f[1]+' этаж';Tour.size(pad());document.documentElement.style.setProperty('--ch',$('card').offsetHeight+'px');$('tt').textContent='Осмотритесь';$('turn').classList.remove('off');$('t').tabIndex=0;cv.tabIndex=-1;
+    if(at!=='s3'||want4!==f){Tour.close();b.disabled=false;b.textContent=phone?'Войти':'Войти в квартиру';return}inside=true;scene('s4');$('g2').textContent=f[1]+' этаж';Tour.size(pad());document.documentElement.style.setProperty('--ch',$('card').offsetHeight+'px');$('tt').textContent='Осмотритесь';$('turn').classList.remove('off');$('t').tabIndex=0;cv.tabIndex=-1;
     if(!still){cv.style.transform='scale(3.2)';await new Promise(r=>setTimeout(r,420))}document.body.classList.add('in');
-  focus()}catch(e){b.textContent='Не открылось, нажмите ещё раз';b.disabled=false;if(want4)history.replaceState(null,'','#/apollon/'+pick);return}
-  b.disabled=false;b.textContent='Войти в квартиру';
+  focus()}catch(e){b.textContent='Ещё раз';b.disabled=false;if(want4)history.replaceState(null,'','#/apollon/'+pick);return}
+  b.disabled=false;b.textContent=phone?'Войти':'Войти в квартиру';
 }
 function leave(){if(!inside)return;inside=false;document.body.classList.remove('in');cv.style.transform='';$('turn').classList.add('off');$('t').tabIndex=-1;cv.tabIndex=0;Tour.close()}
 $('enter').onclick=()=>go('apollon/'+pick+'/vnutri');$('out').onclick=()=>go('apollon/'+pick);$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)Tour.go(b.dataset.n)};
