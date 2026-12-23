@@ -331,7 +331,9 @@ async function fetchAll(){
   for(;;){const{done,value}=await rd.read();if(done||my!==set)break;if(n+value.length>buf.length){const b=new Uint8Array(buf.length*2);b.set(buf);buf=b}buf.set(value,n);n+=value.length;if(!touched)$('tt').textContent=`Загружаем дом, ${Math.min(99,Math.round(n/all*100))} %`}
   if(my===set){const b=buf.slice(0,n).buffer;port.postMessage({pack:b,set},[b])}
 }
-fetch('house.json').then(r=>r.json()).then(d=>{A=d.angles.sort((a,b)=>a-b);S=d.stops;bytes=d.bytes;flats=d.flats;ang=237;if(!start())throw 0;windows();thread(got);filter();size();fetchAll()}).catch(()=>{$('tt').textContent='Дом не загрузился, обновите страницу'});
+// браузер без 3D: вместо пустого экрана фото дома и звонок
+function photo(){cv.hidden=true;$('turn').hidden=true;const im=new Image();im.onload=()=>{const d=document.createElement('div'),put=()=>{const h=1440,k=phone?innerWidth*1.12/im.width:Math.max(innerWidth/im.width,innerHeight/h),b=Math.round(k*h);d.style.cssText=`position:fixed;left:0;right:0;top:${phone?56:0}px;height:${phone?b:innerHeight}px;background:url(${im.src}) 50% 0/${k*im.width}px auto no-repeat;`+(phone?'-webkit-mask:linear-gradient(#0000,#000 9%,#000 78%,#0000);mask:linear-gradient(#0000,#000 9%,#000 78%,#0000)':'')};cv.before(d);put();addEventListener('resize',put)};im.src=(phone?'phone':'desktop')+'/237.webp';$('show').parentNode.querySelector('.seg').hidden=true;const b=$('show'),a=document.createElement('a');a.className='btn';a.href='tel:+996772023333';a.textContent='Позвонить: +996 772 023 333';a.style.cssText='display:flex;align-items:center;justify-content:center;text-decoration:none';b.replaceWith(a)}
+fetch('house.json').then(r=>r.json()).then(d=>{A=d.angles.sort((a,b)=>a-b);S=d.stops;bytes=d.bytes;flats=d.flats;ang=237;if(!start()){photo();return}windows();thread(got);filter();size();fetchAll()}).catch(()=>{$('tt').textContent='Дом не загрузился, обновите страницу'});
 cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{start();dirty=true});
 document.fonts?.ready.then(size);size();requestAnimationFrame(tick);
 }
