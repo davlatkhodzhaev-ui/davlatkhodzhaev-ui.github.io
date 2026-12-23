@@ -29,7 +29,8 @@ button,select,input{font:inherit;color:inherit;border:0;background:none;cursor:p
 .nav{position:fixed;top:26px;right:34px;display:flex;align-items:center}.nav a,.nav button{display:flex;align-items:center;height:44px;padding:0 14px;color:inherit;text-decoration:none;font-weight:550;white-space:nowrap;border-radius:var(--r2)}.nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}.nav a[aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:3px;text-decoration-color:var(--light)}.nav a.m{display:none}h1.long{font-size:44px!important;line-height:1.05!important}
 @media(max-width:1000px) and (min-width:601px){.nav a:not(.ph){display:none}.nav a.m{display:flex}}
 .shade{position:fixed;inset:0 0 auto;height:150px;background:linear-gradient(#0b0e18f2,#0b0e18a6 45%,#0b0e1800);pointer-events:none}
-#ph{position:fixed;inset:0;overflow:clip;background:#12100e;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}#ph.on{opacity:1;visibility:visible;transition:opacity .45s}#ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--y,30%);opacity:0;transition:opacity .45s}#ph img.a{opacity:1}
+#ph{position:fixed;inset:0;overflow:clip;background:#101218;opacity:0;visibility:hidden;touch-action:pan-y;transition:opacity .35s,visibility 0s .35s}#ph.on{opacity:1;visibility:visible;transition:opacity .35s}
+.strip{position:absolute;left:50%;top:var(--t);display:flex;gap:14px;transition:transform .45s cubic-bezier(.3,.7,.2,1)}.strip button{flex:none;width:var(--w);height:var(--h);border-radius:10px;overflow:clip;background:#1b1e27;opacity:.38;transition:opacity .35s}.strip button:hover{opacity:.62}.strip .a{opacity:1!important;cursor:default}.strip img{display:block;width:100%;height:100%;object-fit:cover}
 .vis{position:fixed;left:32px;bottom:32px;font-size:15px;max-width:216px;line-height:1.3;background:var(--card);border-radius:var(--r2);padding:9px 13px;pointer-events:none}
 .turn{position:fixed;right:56px;top:44%;display:flex;align-items:center;gap:14px;font-weight:550;pointer-events:none;transition:opacity .4s}.turn.off{opacity:0}
 .fl{position:fixed;left:0;top:0;width:64px;height:40px;margin:-20px 0 0 -64px;text-align:right;font:500 24px/40px var(--d);font-variant-numeric:lining-nums;visibility:hidden}.fl.a{font-size:54px}.fl.on{visibility:visible}
@@ -78,7 +79,6 @@ dl{display:flex;justify-content:space-between;gap:16px;margin-bottom:18px}dt{col
  .lg{top:10px;left:10px;right:10px;height:54px;padding:0 14px;gap:11px;background:var(--card);border-radius:14px;font-size:22px}.lg img{height:34px}
  .lg{z-index:1;padding-right:110px}.nav{z-index:2;top:15px;right:16px}.nav a{display:none}.nav a.m{display:flex;padding:0 10px;font-weight:650}.m{display:inline}.shade{display:none}
  #s1 .h{flex-wrap:nowrap}#s1 h1{font-size:clamp(30px,10vw,40px)}#s1 i{font-size:21px;white-space:nowrap}.lead{font-size:16.5px;margin:-2px 0 10px}h1.long{font-size:29px!important}.note{font-size:14px;margin-top:9px}.rg{margin-bottom:8px}.acts.c{gap:7px}.acts.c .o{font-size:16px;padding:0 4px}
- #ph{bottom:auto;height:calc(100% - var(--ch,300px) + 14px)}
  .sheet{left:10px;right:10px;top:72px;bottom:10px;width:auto;transform:none;padding:16px 16px 26px}.sheet h1{font-size:34px}.sheet h2{font-size:24px}.sheet .top{margin-bottom:16px}.gr{grid-template-columns:1fr 1fr;gap:20px 12px}.hs b{font-size:20px}.hs span{font-size:14.5px}.co{grid-template-columns:1fr;gap:22px}
  .row{grid-template-columns:auto 1fr auto;gap:0 12px;padding:9px 0;margin:0}.row.hd{display:none}.row span:nth-child(1){font-weight:650}.row span:nth-child(3){text-align:right}.row span:nth-child(4){grid-column:1/3;grid-row:2;text-align:left;font-weight:450}.row span:nth-child(5){grid-row:2;grid-column:3;font-size:15px;color:var(--mute);font-weight:450}.fil{gap:6px}.fil button{padding:0 13px;font-size:16px}
  .vis{left:auto;right:10px;top:72px;bottom:auto;font-size:13px;max-width:none;padding:5px 10px}.vis u{display:none}
@@ -89,6 +89,8 @@ dl{display:flex;justify-content:space-between;gap:16px;margin-bottom:18px}dt{col
  .btn,.o{height:52px;font-size:18px}.o{padding:0 16px}dl{margin-bottom:14px}dd{font-size:17.5px}dt{font-size:14px}.fl{display:none}
 }
 /* компактная карточка: дом важнее, чем она */
+input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--light);outline-offset:2px}input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--light);outline-offset:2px}
+#ph.on+.shade{display:none}
 .card{width:500px;bottom:24px;padding:14px 18px 16px;border-radius:14px;font-size:15px}
 .h{gap:12px;padding-bottom:9px;margin-bottom:11px}.h h1{font-size:34px}h1.long{font-size:28px!important}.h i{font-size:19px}.h span{font-size:14px}
 .lead{font-size:15px;margin:-1px 0 7px}dl{margin-bottom:12px}dt{font-size:13px}dd{font-size:16px}#h4{gap:40px}
@@ -119,7 +121,7 @@ dl{display:flex;justify-content:space-between;gap:16px;margin-bottom:18px}dt{col
 <canvas id="c" tabindex="0" role="application" aria-label="Дом «Аполлон» вечером. Поверните стрелками влево и вправо, нажмите на окно, чтобы выбрать квартиру."></canvas>
 <canvas id="t" tabindex="-1" role="application" aria-label="Внутри квартиры. Осмотритесь стрелками влево и вправо, стрелка вверх: пройти вперёд."></canvas>
 <div id="marks"></div>
-<div id="ph" aria-hidden="true"><img alt=""><img alt=""></div>
+<div id="ph"></div>
 <div class="shade"></div>
 <a class="lg" href="#/"><img src="logo.svg" alt="">Dost Курулуш</a>
 <nav class="nav" aria-label="Разделы"><a href="#/doma">Все дома</a><a href="#/kvartiry">Квартиры</a><a href="#/stroyka">Стройка</a><a href="#/kompaniya">О компании</a><a class="ph" href="tel:+996772023333">+996 772 023 333</a><a class="m" href="#/menu">Меню</a></nav>
@@ -212,7 +214,7 @@ function size(){
   if(phone){k=W/PW;const top=66,free=H-ch2-8-top,hh=(1115-200)*k;y0=top+Math.max(6,(free-hh)*.42)-200*k}
   else{k=Math.max(W/IW,H/1270)*zoom;y0=Math.min(0,24-198*k);y0=Math.max(y0,H-IH*k)}
   if(was!==undefined&&was!==phone&&A.length&&gl){for(const m of[mid,hi]){for(const t of m.values())gl.deleteTexture(t);m.clear()}hiFor=null;fetchAll()}
-  dirty=true;
+  dirty=true;place();
 }
 const poly=(q,e,K)=>{const w=q[0],P=q.slice(1),h=w=='F'||w=='B'?0:1;const m=P.map(p=>p.slice());const s=P[1][h]>P[0][h]?1:-1;
   m[0][h]-=s*e;m[3][h]-=s*e;m[1][h]+=s*e;m[2][h]+=s*e;m[0][2]-=e;m[1][2]-=e;m[2][2]+=e;m[3][2]+=e;return m.map(p=>pr(p,K))};
@@ -414,20 +416,31 @@ const HOUSES=[
  ['aitmatov','Чынгыз Айтматов ордосу','мкр. Көк-Арт, ул. Жаштык, 23','Построен',{Этажей:5,Квартир:60,Сдан:2019}],
  ['dost-uyu','Дост Үйү','Первый дом компании. Мкр. Көк-Арт, ул. Жамашева, 154','Построен',{Этажей:5,Квартир:60,Сдан:2018}],
  ['gimalay','Гималай','ул. Мамыр Баатыра, 19','',{Этажей:9,Квартир:270},'январь 2021']];
-const BUILD=[['2025','','Начало каркаса'],['2 января','2026','Каркас и кирпичные стены'],['8 января','2026','Бетонируют перекрытие'],['11 июля','2026','Фасад и мансардный этаж'],['11 июля','2026','Дом с улицы'],['8 октября','2026','Двери квартир установлены'],['8 октября','2026','Окна и лоджии стоят'],['8 октября','2026','Крыша DOST PLAZA, здесь будет двор'],['8 октября','2026','Светлый фасад и мансарда']];
+const BUILD=[['2025','','Начало каркаса'],['2 января','2026','Каркас и кирпичные стены'],['8 января','2026','Бетонируют перекрытие'],['11 июля','2026','Фасад и мансардный этаж'],['11 июля','2026','Кирпичные стены, вид спереди'],['8 октября','2026','Двери квартир установлены'],['8 октября','2026','Окна и лоджии стоят'],['8 октября','2026','Крыша DOST PLAZA, здесь будет двор'],['8 октября','2026','Светлый фасад и мансарда']];
 let covered=false,flat3d=true,want4=null,keep=false,first=true,where=null,backTo='#/',future=false;
 const paid={p:30,n:24,on:false};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function go(p,turn=true){keep=!turn;const h='#/'+p;if(location.hash===h)route();else location.hash=h}
 function scene(n){at=n;for(const x of $('card').children)x.hidden=x.id!==n;$('card').hidden=!n;const hint=n==='s1'||n==='s2';if(n!=='s4')$('turn').classList.toggle('off',!hint||touched||!flat3d);if(hint)$('tt').textContent=ready?'Поверните дом':$('tt').textContent;if(n!=='s4')for(const f in flats)glow['s'+f]=.004+Math.random()*.009;dirty=true;size()}
 function focus(){if(first)return;const h=$('sheet').hidden?$('card').querySelector('div:not([hidden]) h1'):$('sheet');h?.focus({preventScroll:true})}
-let side=0;
-function picture(name,y='30%',label='Фото из Instagram компании'){   // фото на весь экран поверх 3D
-  const p=$('ph');if(!name){p.classList.remove('on');covered=false;dirty=true;$('vis').innerHTML='Визуализация'+(phone?', пример':'. Квартиры и цены показаны для примера');$('vis').hidden=false;return}
-  const n=p.children[side^=1],o=p.children[side^1],src=`foto/${name}${phone?'-m':''}.webp`;p.style.setProperty('--y',y);$('vis').innerHTML=phone?'Фото':label;$('vis').hidden=false;
-  const put=()=>{n.classList.add('a');o.classList.remove('a');p.classList.add('on');if(!still)setTimeout(()=>{covered=p.classList.contains('on')},500);else covered=true};
-  if(n.getAttribute('src')===src&&n.complete)put();else{n.onload=n.onerror=put;n.src=src}
+// лента фотографий: снимок виден целиком, соседние рядом
+let band=null;
+const BANDS={dom:{n:HOUSES.length,ar:1,src:i=>'uy-'+HOUSES[i][0],alt:i=>HOUSES[i][1],to:i=>go('dom/'+HOUSES[i][0])},build:{n:BUILD.length,ar:.8,src:i=>'stroy_'+(i>4?14-i:i+1),alt:i=>BUILD[i][2]+', '+BUILD[i][0],to:i=>{future=false;site(i)}}};
+function picture(kind,i,label='Фото из Instagram компании'){
+  const p=$('ph');if(!kind){p.classList.remove('on');covered=false;band=null;dirty=true;$('vis').innerHTML='Визуализация'+(phone?', пример':'. Квартиры и цены показаны для примера');$('vis').hidden=false;return}
+  const b=BANDS[kind],same=band&&band.kind===kind;$('vis').innerHTML=phone?'Фото':label;$('vis').hidden=false;
+  if(!b.el){b.el=document.createElement('div');b.el.className='strip';b.el.innerHTML=Array.from({length:b.n},(_,x)=>`<button data-i="${x}" aria-label="${esc(b.alt(x))}"></button>`).join('')}
+  if(p.firstChild!==b.el)p.replaceChildren(b.el);
+  band={kind,i};[...b.el.children].forEach((e,x)=>{e.classList.toggle('a',x===i);e.tabIndex=x===i?-1:0;if(Math.abs(x-i)<4&&!e.firstChild)e.innerHTML=`<img alt="" src="foto/${b.src(x)}.webp">`});
+  if(!same){b.el.style.transition='none';place();b.el.offsetWidth;b.el.style.transition=''}else place();
+  p.classList.add('on');setTimeout(()=>{covered=p.classList.contains('on')},400);
 }
+function place(){
+  if(!band)return;const b=BANDS[band.kind],top=phone?64:88,free=H-top-$('card').offsetHeight-(phone?8+14:24+18),ar=phone?.8:b.ar,h=Math.round(Math.max(phone?200:260,Math.min(free,phone?W*1.25:760,(W-(phone?0:120))/ar))),w=Math.round(h*ar);
+  const s=b.el.style;s.setProperty('--h',h+'px');s.setProperty('--w',w+'px');s.setProperty('--t',top+Math.max(0,(free-h)/2)+'px');s.transform=`translateX(${-band.i*(w+14)-w/2}px)`;
+}
+{let x0=null,sw=false;const p=$('ph');p.onpointerdown=e=>{x0=e.clientX;sw=false};p.onpointerup=e=>{if(x0===null||!band)return;const d=e.clientX-x0,n=BANDS[band.kind].n;x0=null;if(Math.abs(d)>36){sw=true;const i=band.i-Math.sign(d);if(i>=0&&i<n)BANDS[band.kind].to(i)}};p.onpointercancel=()=>{x0=null};
+p.onclick=e=>{const b=e.target.closest('button');if(!sw&&b&&band&&+b.dataset.i!==band.i)BANDS[band.kind].to(+b.dataset.i)}}
 function tabs(id){for(const t of document.querySelectorAll('.hh')){if(!t.children.length)t.innerHTML=HOUSES.map(h=>`<button data-h="${h[0]}">${h[1]}</button>`).join('');for(const b of t.children){const a=b.dataset.h===id;b.setAttribute('aria-pressed',a);if(t.offsetParent)a?t.scrollTo({left:b.offsetLeft-t.offsetLeft-t.clientWidth/2+b.offsetWidth/2,behavior:still?'auto':'smooth'}):id||(t.scrollLeft=0)}}}
 document.addEventListener('click',e=>{const b=e.target.closest('.hh button');if(b)go('dom/'+b.dataset.h)});
 const flatText=f=>`ЖК «Аполлон», ${f[1]} этаж, ${['','1 комната','2 комнаты','3 комнаты'][KIND[f[0]][0]]}, ${dec(KIND[f[0]][1])} м²`;
@@ -439,7 +452,7 @@ let day='завтра',about='';
 function letter(){const n=$('q2').value.trim().slice(0,60);let t='Здравствуйте!'+(n?` Меня зовут ${n}.`:'')+` Хочу посмотреть: ${about}.`+(day?` Удобно ${day}.`:' Когда можно приехать?');if(pick&&paid.on&&FREE.has(pick)){const{m}=money();t+=` Расчёт на сайте: взнос ${paid.p} %, ${paid.n} ${plural(paid.n,'месяц','месяца','месяцев')}, ${nf(m)} сом в месяц.`}
   $('q4').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(t.replace(/\u00a0/g,' '))}`;$('q5').textContent='Откроется WhatsApp с готовым текстом: '+about+'. Отправляете вы сами.'}
 $('q2').oninput=letter;$('q3').onclick=e=>{const b=e.target.closest('button');if(!b)return;day=b.dataset.d;for(const x of $('q3').children)x.setAttribute('aria-pressed',x===b);letter()};
-function site(i){const b=BUILD[i];$('r3').value=i;$('r3').style.setProperty('--v',i/8*100+'%');$('r3').setAttribute('aria-valuetext',b.join(' '));$('b1').textContent=future?'Как будет':b[0];$('b2').textContent=future?'':b[1];$('b3').textContent=future?'Визуализация, цвета могут отличаться':b[2];$('b4').textContent=future?'Как сейчас':'Как будет';if(future)picture(null);else picture('stroy_'+(i>4?14-i:i+1),'22%','Кадр из видео компании');size()}
+function site(i){const b=BUILD[i];$('r3').value=i;$('r3').style.setProperty('--v',i/8*100+'%');$('r3').setAttribute('aria-valuetext',b.join(' '));$('b1').textContent=future?'Как будет':b[0];$('b2').textContent=future?'':b[1];$('b3').textContent=future?'Визуализация, цвета могут отличаться':b[2];$('b4').textContent=future?'Как сейчас':'Как будет';if(future)picture(null);size();if(!future)picture('build',i,'Кадр из видео компании')}
 $('r3').oninput=e=>{future=false;site(+e.target.value)};$('b4').onclick=()=>{future=!future;site(+$('r3').value)};
 const pic=(n,a)=>`<img src="foto/${n}-s.webp" width="480" height="480" loading="lazy" alt="${esc(a)}">`;
 const facts=h=>Object.entries(h[4]).map(([k,v])=>[k,v]);
@@ -475,10 +488,10 @@ function route(){
     else if(c==='prosmotr'){scene('s6');about=flatText(f);$('q1').textContent=f[1]+' этаж, '+dec(KIND[f[0]][1])+' м²';letter();title='Запись на просмотр'}
     else scene('s3')}
   else if(a==='apollon'){if(flat3d){scene('s2');filter();picture(null)}title='ЖК «Аполлон»'}
-  else if(a==='prosmotr'){pick=null;const h=HOUSES.find(h=>h[0]===b);about=b==='plaza'?'помещение в DOST PLAZA или место в паркинге':b==='dokumenty'?'документы на ЖК «Аполлон»':h?`квартиры в доме «${h[1]}»`:'квартиры в ЖК «Аполлон»';scene('s6');$('q1').textContent=h?h[1]:b==='plaza'?'DOST PLAZA':'';letter();if(h&&b!=='apollon')picture('uy-'+b);else picture(null);title='Запись на просмотр'}
+  else if(a==='prosmotr'){pick=null;const h=HOUSES.find(h=>h[0]===b);about=b==='plaza'?'помещение в DOST PLAZA или место в паркинге':b==='dokumenty'?'документы на ЖК «Аполлон»':h?`квартиры в доме «${h[1]}»`:'квартиры в ЖК «Аполлон»';scene('s6');$('q1').textContent=h?h[1]:b==='plaza'?'DOST PLAZA':'';letter();if(h&&b!=='apollon')picture('dom',HOUSES.indexOf(h));else picture(null);title='Запись на просмотр'}
   else if(a==='stroyka'){future=false;scene('s7');site(+$('r3').value);title='Стройка'}
   else if(a==='dom'&&HOUSES.some(h=>h[0]===b)){const h=HOUSES.find(h=>h[0]===b);$('h1').textContent=h[1];$('h1').classList.toggle('long',h[1].length>13);$('h2').textContent=h[3]||'Фото 2021 года';$('h3').textContent=h[2];$('h4').innerHTML=facts(h).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');$('h4').hidden=!facts(h).length;
-    const me=b==='apollon',on=h[3]==='Строится';$('h5').textContent=me?'Подойти к дому':on?'Узнать о квартирах':'Квартиры в «Аполлоне»';$('h5').href=me||!on?APO:'#/prosmotr/'+b;picture('uy-'+b,{house16:'50%',gollivud4:'45%','dost-uyu':'55%'}[b],h[5]?'Фото, '+h[5]:undefined);scene('sh');tabs(b);title=h[1]}
+    const me=b==='apollon',on=h[3]==='Строится';$('h5').textContent=me?'Подойти к дому':on?'Узнать о квартирах':'Квартиры в «Аполлоне»';$('h5').href=me||!on?APO:'#/prosmotr/'+b;scene('sh');tabs(b);picture('dom',HOUSES.indexOf(h),h[5]?'Фото, '+h[5]:undefined);title=h[1]}
   else{scene('s1');picture(null);tabs('');title=''}
   document.title=(title?title+' | ':'')+'Dost Курулуш'+(title?'':': дома и квартиры в Манасе');focus();first=false;
 }
