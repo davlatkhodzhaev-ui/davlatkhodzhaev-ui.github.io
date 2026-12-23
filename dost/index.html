@@ -88,7 +88,28 @@ dl{display:flex;justify-content:space-between;gap:16px;margin-bottom:18px}dt{col
  .seg{grid-template-columns:repeat(4,1fr);margin-bottom:10px}.seg select{grid-column:1/-1}.seg button,.seg select{height:46px;font-size:16px;padding:0 4px}
  .btn,.o{height:52px;font-size:18px}.o{padding:0 16px}dl{margin-bottom:14px}dd{font-size:17.5px}dt{font-size:14px}.fl{display:none}
 }
-@media(max-width:600px) and (max-height:720px){.card{padding:12px 14px 14px}.h{padding-bottom:8px;margin-bottom:9px;flex-wrap:nowrap}.h h1{font-size:32px}.h i{font-size:18px;white-space:nowrap}.seg{gap:7px;margin-bottom:8px}.seg button,.seg select{height:44px;font-size:15px}.btn,.o{height:46px;font-size:17px}.turn{display:none}.lead{font-size:15px;margin-bottom:7px}.tabs{margin-bottom:8px}.tabs button{height:40px}input[type=range]{height:38px}dl{margin-bottom:9px}}
+/* компактная карточка: дом важнее, чем она */
+.card{width:500px;bottom:24px;padding:14px 18px 16px;border-radius:14px;font-size:15px}
+.h{gap:12px;padding-bottom:9px;margin-bottom:11px}.h h1{font-size:34px}h1.long{font-size:28px!important}.h i{font-size:19px}.h span{font-size:14px}
+.lead{font-size:15px;margin:-1px 0 7px}dl{margin-bottom:12px}dt{font-size:13px}dd{font-size:16px}#h4{gap:40px}
+.btn,.o{height:42px;font-size:15.5px}.o{padding:0 14px}.seg{gap:6px;margin-bottom:9px;grid-template-columns:repeat(4,1fr) 1.2fr}.seg button,.seg select{height:38px;font-size:15px;padding:0 4px}
+.tabs{margin-bottom:8px}.tabs button{height:38px;padding:0 10px}.note{font-size:13px;margin-top:8px}
+.acts,.acts.b{gap:8px}#a3{display:flex}#a3 .btn{flex:1;width:auto;padding:0 10px}
+.rg{margin-bottom:5px}.rg p{margin-bottom:0}input[type=range]{height:34px}input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-8px}input[type=range]::-moz-range-thumb{width:22px;height:22px}
+.in1{font-size:13px;padding:6px 13px 0;margin-bottom:8px}.in1 input{font-size:16px;height:30px}
+.vis{left:24px;bottom:24px;font-size:13px;max-width:190px;padding:7px 11px}
+.sheet .o{height:42px;font-size:15.5px}.sheet .btn{height:46px}
+@media(max-width:600px){
+ .card{width:auto;bottom:8px;left:8px;right:8px;padding:11px 13px 12px}
+ .h{flex-wrap:nowrap;gap:9px;padding-bottom:7px;margin-bottom:8px}.h h1,#s1 h1{font-size:28px}h1.long{font-size:23px!important}.h i,#s1 i{font-size:17px;white-space:nowrap}
+ .lead{font-size:14.5px;margin:0 0 4px}dl{margin-bottom:9px}dt{font-size:12.5px}dd{font-size:15.5px}
+ .btn,.o{height:44px;font-size:16px}#a3{flex-wrap:wrap}#a3 .o{flex:1;height:40px;font-size:15px;padding:0 4px}#a3 .btn{flex:0 0 100%}
+ .seg{grid-template-columns:repeat(4,1fr) 1.15fr;gap:5px;margin-bottom:8px}.seg select{grid-column:auto}.seg button,.seg select{height:42px;font-size:14.5px;padding:0}
+ .tabs{margin-bottom:5px}.tabs button{height:40px}input[type=range]{height:36px}.in1 input{height:32px}.rg{margin-bottom:2px}
+ .lg{height:48px;font-size:20px}.lg img{height:29px}.nav{top:12px}.nav a{height:40px}.vis{top:64px;right:8px;left:auto;bottom:auto;font-size:12px;padding:4px 9px;max-width:none}
+ .sheet{top:64px;left:8px;right:8px;bottom:8px}
+}
+@media(max-width:600px) and (max-height:720px){.turn{display:none}}
 @media(max-width:380px){.acts.b .btn{font-size:16px}.acts.b .o{padding:0 12px}}
 @media(max-height:560px) and (min-width:601px){.card{left:auto;right:16px;bottom:16px;transform:none;width:400px;padding:14px 16px}.h{flex-wrap:wrap;gap:2px 12px;padding-bottom:8px;margin-bottom:10px}.h h1{font-size:34px}.h i{font-size:19px}.h span,.vis,.turn{display:none}.seg{grid-template-columns:repeat(4,1fr)}.seg select{grid-column:1/-1}.seg button,.seg select{height:44px;font-size:15px;padding:0 2px}.btn,.o{height:46px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -123,15 +144,14 @@ dl{display:flex;justify-content:space-between;gap:16px;margin-bottom:18px}dt{col
   <div class="h"><h1 tabindex="-1">Аполлон</h1><i>пр. Манаса, 47а</i><span>9 этажей</span></div>
   <div class="seg" id="seg">
    <button data-r="0" aria-pressed="false">Все</button><button data-r="1" aria-pressed="false">1 комн.</button><button data-r="2" aria-pressed="true">2 комн.</button><button data-r="3" aria-pressed="false">3 комн.</button>
-   <select id="floor" aria-label="Этаж"><option value="0">Любой этаж</option></select>
+   <select id="floor" aria-label="Этаж"><option value="0">Этаж</option></select>
   </div>
   <button class="btn" id="show">Показать квартиры</button>
  </div>
  <div id="s3" hidden>
   <div class="h"><h1 tabindex="-1" id="f1"></h1><i id="f2"></i><span id="f3"></span></div>
   <dl><div><dt>Площадь</dt><dd id="v1"></dd></div><div><dt>Взнос</dt><dd>от 30 %</dd></div><div><dt>Цена, пример</dt><dd id="v2"></dd></div></dl>
-  <div class="acts c" id="a3"><button class="o" id="back">К дому</button><button class="o" id="next">Следующая</button><a class="o" id="calc">Оплата</a></div>
-  <button class="btn" id="enter">Войти в квартиру</button><a class="btn" id="calc2">Рассчитать оплату</a>
+  <div class="acts" id="a3"><button class="o" id="back">К дому</button><button class="o" id="next">Следующая</button><a class="o" id="calc">Оплата</a><button class="btn" id="enter">Войти в квартиру</button><a class="btn" id="calc2">Рассчитать оплату</a></div>
  </div>
  <div id="s4" hidden>
   <div class="h"><h1 tabindex="-1" id="g1">Гостиная</h1><i id="g2"></i><span>Пример отделки</span></div>
@@ -189,7 +209,7 @@ const src=i=>`${phone?'phone':'desktop'}/${A[i]}.webp`;
 function size(){
   W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,3);const was=phone;phone=W<=600;
   const ch=$('card').offsetHeight;if(at==='s1'||at==='s2'||!ch2)ch2=ch;document.documentElement.style.setProperty('--ch',ch+'px');
-  if(phone){k=W/PW;const top=78,free=H-ch2-10-top,hh=(1115-200)*k;y0=top+Math.max(6,(free-hh)*.42)-200*k}
+  if(phone){k=W/PW;const top=66,free=H-ch2-8-top,hh=(1115-200)*k;y0=top+Math.max(6,(free-hh)*.42)-200*k}
   else{k=Math.max(W/IW,H/1270)*zoom;y0=Math.min(0,24-198*k);y0=Math.max(y0,H-IH*k)}
   if(was!==undefined&&was!==phone&&A.length&&gl){for(const m of[mid,hi]){for(const t of m.values())gl.deleteTexture(t);m.clear()}hiFor=null;fetchAll()}
   dirty=true;
@@ -347,7 +367,7 @@ function best(f){                      // с какой стороны квар�
 function show(f,turn){
   const[r,m,x]=KIND[f[0]],free=FREE.has(f),two=r==2,n=list();$('f1').textContent=f[1]+' этаж';$('f2').textContent=ROOMS[r]+(x&&!phone?', '+x:'');$('f3').textContent=free?'Свободна':'Занята';
   $('v1').textContent=dec(m)+' м²';$('v2').textContent=free?nf(m*70000)+' сом':'занята';
-  $('enter').hidden=!two;$('calc').hidden=!two||!free;$('calc2').hidden=two||!free;$('a3').style.gridTemplateColumns=two&&free?'':'1fr 1fr';$('a3').style.marginBottom=!two&&!free?'0':'';
+  $('enter').hidden=!two;$('calc').hidden=!two||!free;$('calc2').hidden=two||!free;
   for(const i of['calc','calc2','calc3'])$(i).href='#/apollon/'+f+'/oplata';$('calc3').hidden=!free;
   $('next').textContent=n.length>1?'Следующая':'Другие';if(turn)goal=best(f);
 }
