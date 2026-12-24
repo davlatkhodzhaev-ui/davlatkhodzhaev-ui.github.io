@@ -41,7 +41,7 @@ window.Tour = (() => {
   const base = n => { const s = spots[n]; return s.lo ? Promise.resolve() : s.wait ||= Promise.all([pics(`flat/${n}_low.webp`), s.shape || fetch(`flat/${n}.json`).then(r => { if (!r.ok) throw Error(n); return r.json(); })]).then(([o, g]) => { s.shape = g.shape || g; s.lo = tex(o[0]); shape(s); dirty = true; }).finally(() => s.wait = null); };
   function view() { const c = Math.cos(pitch), s = Math.sin(pitch), a = Math.sin(yaw), b = Math.cos(yaw); return {f: [a * c, b * c, s], r: [b, -a, 0], u: [-a * s, -b * s, c]}; }
   const fov = () => { const p = W < H; return (p ? 92 : 64) * R; };
-  function lens() { const v = Math.tan(fov() / 2), top = opt.top || 0, bot = opt.bottom || 0; return {x: 1 / (v * W / H), y: 1 / v, o: (bot - top) / H * .85}; }
+  function lens() { const v = Math.tan(fov() / 2) / (opt.z || 1), top = opt.top || 0, bot = opt.bottom || 0; return {x: 1 / (v * W / H), y: 1 / v, o: (bot - top) / H * .85}; }
 
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   function sees(f, t, v) {                // насколько кусок стены в кадре: -1 нет, иначе близость к центру
@@ -147,9 +147,9 @@ window.Tour = (() => {
     async open(o) {
       opt = o; cv ||= document.getElementById('t'); size();
       ready ||= (async () => { const r = await fetch('flat/flat.json'); if (!r.ok) throw Error('flat'); spots = await r.json(); for (const s of Object.values(spots)) s.hi = {}; thread(); if (!start()) throw Error('webgl'); wire(); })().catch(e => { ready = null; throw e; });
-      await ready; const n = o.at || 'living'; await base(n); cur = n; move = null; wait = 0; yaw = spots[n].see[0] * R; pitch = spots[n].see[1] * R; if (!still) { yaw -= .30; turn = {y: spots[n].see[0] * R, p: pitch}; } vy = vp = 0; on = true; last = 0; dirty = true; requestAnimationFrame(tick); opt.room?.(spots[n].room, n); near();
+      await ready; const n = o.at || 'living'; await base(n); cur = n; move = null; wait = 0; yaw = spots[n].see[0] * R; pitch = spots[n].see[1] * R; if (!still && !o.exact) { yaw -= .30; turn = {y: spots[n].see[0] * R, p: pitch}; } vy = vp = 0; on = true; last = 0; dirty = true; requestAnimationFrame(tick); opt.room?.(spots[n].room, n); near();
     },
     close() { on = false; if (gl) for (const s of Object.values(spots)) { for (const f in s.hi) s.hi[f].t?.forEach(t => gl.deleteTexture(t)); s.hi = {}; } queue.forEach(q => q.m.close?.()); queue.length = 0; },
-    go: n => go(n, true), rooms: () => ['living', 'pass', 'bedroom', 'study', 'bath', 'entry'].filter(n => spots[n]).map(n => [n, spots[n].room]), size(o) { Object.assign(opt, o); size(); }, freeze(k) { hold = k; dirty = true; }, state: () => ({cur, move: !!move, yaw: yaw / R, pitch: pitch / R, hi: cur ? Object.values(spots[cur].hi).reduce((a, h) => a + h.t.length, 0) : 0, q: queue.length, busy}), look(y, p) { yaw = y * R; pitch = p * R; turn = null; dirty = true; }
+    go: n => go(n, true), rooms: () => ['living', 'pass', 'bedroom', 'study', 'bath', 'entry'].filter(n => spots[n]).map(n => [n, spots[n].room]), size(o) { Object.assign(opt, o); size(); }, set(o) { Object.assign(opt, o); dirty = true; }, freeze(k) { hold = k; dirty = true; }, state: () => ({cur, move: !!move, yaw: yaw / R, pitch: pitch / R, hi: cur ? Object.values(spots[cur].hi).reduce((a, h) => a + h.t.length, 0) : 0, q: queue.length, busy}), look(y, p) { yaw = y * R; pitch = p * R; turn = null; dirty = true; }
   };
 })();

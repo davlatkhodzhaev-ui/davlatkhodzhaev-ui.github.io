@@ -114,6 +114,11 @@ input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webk
 @media(max-width:600px) and (max-height:720px){.turn{display:none}}
 /* стекло: дом виден сквозь карточку, в светлой комнате оно темнее */
 .turn{border-radius:10px;padding:7px 15px 8px 13px}
+.fly{position:fixed;inset:0;z-index:50;background:#0b0e18;overflow:clip;transition:opacity .6s}.fly.off{opacity:0;pointer-events:none}.fly video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fly button{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));height:48px;padding:0 20px;font-size:17px;background:#12100ea8;border-color:#f4ebdb66;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+.fly p{position:absolute;left:24px;bottom:calc(24px + env(safe-area-inset-bottom));font-size:14px;line-height:1.3;max-width:240px;color:#f4ebdbd9;text-shadow:0 1px 6px #000c}
+.fly:focus{outline:0}.fly button,.fly p{transition:opacity .25s}.fly.done button,.fly.done p{opacity:0}@media(max-width:600px){.fly p{left:18px;max-width:180px;font-size:13px}.fly button{right:18px}}
+.s2b{display:grid;grid-template-columns:auto 1fr;gap:7px}
 .card,.vis,.turn{background:#12100e99;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
 .card{--mute:#ded4c4;--line:#f4ebdb33;--field:#f4ebdb21;--edge:#f4ebdb73;width:404px;padding:12px 16px 14px;font-size:14.5px;box-shadow:0 0 0 1px #f4ebdb1a}
 .h{gap:10px;padding-bottom:7px;margin-bottom:9px}.h h1{font-size:28px}h1.long{font-size:24px!important}.h i{font-size:16.5px;white-space:nowrap}.h span{font-size:13px}
@@ -164,7 +169,7 @@ input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webk
    <button data-r="0" aria-pressed="false">Все</button><button data-r="1" aria-pressed="false">1 комн.</button><button data-r="2" aria-pressed="true">2 комн.</button><button data-r="3" aria-pressed="false">3 комн.</button>
    <select id="floor" aria-label="Этаж"><option value="0">Этаж</option></select>
   </div>
-  <button class="btn" id="show">Показать квартиры</button>
+  <div class="s2b"><button class="o" id="again">Влететь в дом</button><button class="btn" id="show">Показать квартиры</button></div>
  </div>
  <div id="s3" hidden>
   <div class="h"><h1 tabindex="-1" id="f1"></h1><i id="f2"></i><span id="f3"></span></div>
@@ -197,6 +202,7 @@ input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webk
  </div>
 </section>
 <main class="sheet" id="sheet" tabindex="-1" hidden></main>
+<div class="fly off" id="fly" tabindex="-1" hidden><p>Визуализация. Соседние дома и дороги показаны условно</p><button class="o" id="fly1">Пропустить</button></div>
 <script>
 {
 const $=i=>document.getElementById(i), cv=$('c');
@@ -360,7 +366,7 @@ function numbers(){
   for(const b of $('fls').children){const f=+b.dataset.f;b.classList.toggle('on',on);if(on){const p=pr([...c[1],9+3.3*(f-3)+1.75],K);b.style.transform=`translate(${W/2+(p[0]-IW/2)*k-26}px,${y0+p[1]*k}px)`;b.classList.toggle('a',f==pick.slice(1))}}
 }
 function tick(t){
-  requestAnimationFrame(tick);if(inside&&document.body.classList.contains('in')||covered){last=t;return}const raw=t-last||16,dt=Math.min(50,raw);last=t;if(!A.length||!gl||gl.isContextLost())return;
+  requestAnimationFrame(tick);if(inside&&document.body.classList.contains('in')||covered||flying){last=t;return}const raw=t-last||16,dt=Math.min(50,raw);last=t;if(!A.length||!gl||gl.isContextLost())return;
   if(drag){const d=dist(aim,ang);if(Math.abs(d)>.01){ang+=d*(1-Math.exp(-dt/28));dirty=true}}
   else if(goal!==null){const d=dist(goal,ang);if(Math.abs(d)<.03||still){ang=goal;goal=null}else{const top=(calm&&!touched&&at==='s1'?.011:.12)*dt,q=d*(1-Math.exp(-dt/170));ang+=Math.max(-top,Math.min(top,q))}vel=0;dirty=true}
   else if(vel){ang+=vel*dt;vel*=Math.exp(-dt/260);if(Math.abs(vel)<.012){goal=stop(ang+vel*200);vel=0}dirty=true}
@@ -405,15 +411,15 @@ $('next').onclick=step;$('back').onclick=()=>go('apollon');
 let inside=false;
 const lib=()=>window.Tour?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='tour.js';s.onload=ok;s.onerror=()=>{s.remove();no(Error('tour'))};document.head.append(s)});
 const pad=()=>({top:phone?64:0,bottom:$('card').offsetHeight+(phone?10:32)});
-async function enter(){
+async function enter(){const ex=soft;
   const b=$('enter');if(b.disabled||inside)return;b.disabled=true;b.textContent=phone?'Открываем':'Открываем квартиру';
   try{
     await lib();const f=pick;if(!f)throw 0;
     if(!still&&hiFor!==undefined){const K=cam(ang),q=flats[f].filter(q=>seen[q[0]](K)).map(q=>poly(q,0,K)).flat(),n=q.length||1,x=q.length?q.reduce((a,p)=>a+p[0],0)/n:IW/2,y=q.length?q.reduce((a,p)=>a+p[1],0)/n:500,cx=phone?cropC(ang):IW/2;cv.style.transformOrigin=`${W/2+(x-cx)*k}px ${y0+y*k}px`}
-    await Tour.open({at:'living',...pad(),room:(r,n)=>{$('g1').textContent=r;const id=n=='hall'?'entry':n=='kitchen'?'pass':n;for(const t of $('tabs').children){const a=t.dataset.n==id;t.setAttribute('aria-pressed',a);if(a)$('tabs').scrollTo({left:t.offsetLeft-$('tabs').offsetLeft-$('tabs').clientWidth/2+t.offsetWidth/2,behavior:still?'auto':'smooth'})}},moved:()=>{$('turn').classList.add('off')},close:()=>go('apollon/'+pick),size:()=>{size();Tour.size(pad())}});
+    await Tour.open({at:'living',...(ex?{top:0,bottom:0,z:flat16()}:pad()),exact:ex,room:(r,n)=>{$('g1').textContent=r;const id=n=='hall'?'entry':n=='kitchen'?'pass':n;for(const t of $('tabs').children){const a=t.dataset.n==id;t.setAttribute('aria-pressed',a);if(a)$('tabs').scrollTo({left:t.offsetLeft-$('tabs').offsetLeft-$('tabs').clientWidth/2+t.offsetWidth/2,behavior:still?'auto':'smooth'})}},moved:()=>{$('turn').classList.add('off')},close:()=>go('apollon/'+pick),size:()=>{size();Tour.size({...pad(),z:1})}});
     if(!$('tabs').children.length)$('tabs').innerHTML=Tour.rooms().map(([n,r])=>`<button data-n="${n}" aria-pressed="${n=='living'}">${r}</button>`).join('');
-    if(at!=='s3'||want4!==f){Tour.close();b.disabled=false;b.textContent=phone?'Войти':'Войти в квартиру';return}inside=true;scene('s4');$('g2').textContent=f[1]+' этаж';Tour.size(pad());document.documentElement.style.setProperty('--ch',$('card').offsetHeight+'px');$('tt').textContent='Осмотритесь';$('turn').classList.remove('off');$('t').tabIndex=0;cv.tabIndex=-1;
-    if(!still){cv.style.transform='scale(3.2)';await new Promise(r=>setTimeout(r,420))}document.body.classList.add('in');
+    if(at!=='s3'||want4!==f){Tour.close();b.disabled=false;b.textContent=phone?'Войти':'Войти в квартиру';return}inside=true;scene('s4');$('g2').textContent=f[1]+' этаж';if(!ex)Tour.size(pad());document.documentElement.style.setProperty('--ch',$('card').offsetHeight+'px');$('tt').textContent='Осмотритесь';$('turn').classList.remove('off');$('t').tabIndex=0;cv.tabIndex=-1;
+    if(!still&&!ex){cv.style.transform='scale(3.2)';await new Promise(r=>setTimeout(r,420))}document.body.classList.add('in');
   focus()}catch(e){b.textContent='Ещё раз';b.disabled=false;if(want4)history.replaceState(null,'','#/apollon/'+pick);return}
   b.disabled=false;b.textContent=phone?'Войти':'Войти в квартиру';
 }
@@ -498,12 +504,12 @@ function route(){
   const f=a==='apollon'&&flats[b]?b:null,in4=f&&c==='vnutri'&&KIND[f[0]][0]===2&&flat3d;if(!in4)leave();
   if(a!=='prosmotr')pick=f;let title='';
   if(a==='apollon'&&!flat3d){scene('s2');$('seg').hidden=true;const s=$('show');s.disabled=false;s.textContent='Квартиры списком';s.onclick=()=>go('kvartiry');picture(null)}
-  if(f){picture(null);show(f,turn&&!(c&&at!=='s1'));if(!flat3d){$('enter').hidden=true;$('calc2').hidden=!FREE.has(f)}title=f[1]+' этаж, '+dec(KIND[f[0]][1])+' м²';
+  if(f){if(!flying)flew(1);picture(null);show(f,turn&&!(c&&at!=='s1'));if(!flat3d){$('enter').hidden=true;$('calc2').hidden=!FREE.has(f)}title=f[1]+' этаж, '+dec(KIND[f[0]][1])+' м²';
     if(in4){if(!inside){scene('s3');want4=f;enter()}title='Внутри квартиры'}
     else if(c==='oplata'&&FREE.has(f)){scene('s5');pay();$('p5').href='#/apollon/'+f;$('p6').href='#/apollon/'+f+'/prosmotr';title='Расчёт оплаты'}
     else if(c==='prosmotr'){scene('s6');about=flatText(f);$('q1').textContent=f[1]+' этаж, '+dec(KIND[f[0]][1])+' м²';letter();title='Запись на просмотр'}
     else scene('s3')}
-  else if(a==='apollon'){if(flat3d){scene('s2');filter();picture(null)}title='ЖК «Аполлон»'}
+  else if(a==='apollon'){if(flat3d){scene('s2');filter();picture(null);if(!flew()&&!still&&!navigator.connection?.saveData)setTimeout(()=>{if(location.hash===APO)fly()})}title='ЖК «Аполлон»'}
   else if(a==='prosmotr'){pick=null;const h=HOUSES.find(h=>h[0]===b);about=b==='plaza'?'помещение в DOST PLAZA или место в паркинге':b==='dokumenty'?'документы на ЖК «Аполлон»':h?`квартиры в доме «${h[1]}»`:'квартиры в ЖК «Аполлон»';scene('s6');$('q1').textContent=h?h[1]:b==='plaza'?'DOST PLAZA':'';letter();if(h&&b!=='apollon')picture('dom',HOUSES.indexOf(h));else picture(null);title='Запись на просмотр'}
   else if(a==='stroyka'){future=false;scene('s7');site(+$('r3').value);title='Стройка'}
   else if(a==='dom'&&HOUSES.some(h=>h[0]===b)){const h=HOUSES.find(h=>h[0]===b);$('h1').textContent=h[1];$('h1').classList.toggle('long',h[1].length>13);$('h2').textContent=h[3]||'Фото 2021 года';$('h3').textContent=h[2];$('h4').innerHTML=facts(h).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');$('h4').hidden=!facts(h).length;
@@ -511,6 +517,31 @@ function route(){
   else{scene('s1');picture(null);tabs('');title=''}
   document.title=(title?title+' | ':'')+'Dost Курулуш'+(title?'':': дома и квартиры в Манасе');focus();first=false;
 }
+// ---- полёт: с неба, в окно, в гостиную (видео), дальше человек ходит сам
+let flying=null,soft=false,flewV=false;
+const flew=v=>{try{if(v)sessionStorage.setItem('dostFly','1');return flewV||=!!v||!!sessionStorage.getItem('dostFly')}catch{return flewV||=!!v}};
+const flat16=()=>Math.max(1,W/H/(H>W?9/16:16/9));
+function fly(){
+  if(flying||!flat3d)return;flew(1);const tall=H>W,o=$('fly'),v=document.createElement('video'),me={v,own:false,over:false};flying=me;
+  v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.disablePictureInPicture=true;v.poster=`let/${tall?'tel':'komp'}.webp`;v.src=`let/${tall?'tel':'komp'}.mp4`;v.setAttribute('aria-label','Полёт к дому и в квартиру');
+  o.prepend(v);o.classList.remove('off','done');o.hidden=false;document.body.classList.add('fl0');o.focus({preventScroll:true});
+  const late=setTimeout(()=>{if(!me.live)land(false)},7000);let stuck=0;
+  v.onplaying=()=>{clearTimeout(stuck);if(me.live)return;me.live=true;clearTimeout(late);lib().catch(()=>{})};
+  v.onwaiting=()=>{clearTimeout(stuck);if(me.live)stuck=setTimeout(()=>{if(flying===me&&!me.over)land(false)},6000)};
+  v.ontimeupdate=()=>{if(v.currentTime>4.5&&!me.own){me.own=true;soft=true;history.replaceState(null,'','#/apollon/A6/vnutri');route()}};
+  v.onerror=()=>land(false);
+  v.onended=()=>{me.over=true;o.classList.add('done');const t=performance.now(),w=()=>{if(flying!==me)return;if(inside||performance.now()-t>6000)land(true);else setTimeout(w,60)};w()};
+  v.play().catch(()=>land(false));
+}
+function land(end){
+  const me=flying;if(!me)return;flying=null;me.v.onplaying=me.v.onwaiting=me.v.ontimeupdate=me.v.onerror=me.v.onended=null;me.v.pause();soft=false;
+  if(!end&&me.own){history.replaceState(null,'','#/apollon');route()}
+  const o=$('fly');o.classList.add('off','done');document.body.classList.remove('fl0');dirty=true;setTimeout(()=>{me.v.removeAttribute('src');me.v.load();me.v.remove();if(!flying)o.hidden=true},700);
+  if(end&&inside){const a=flat16(),t0=performance.now()+350,f=t=>{if(!inside)return;const x=Math.min(1,Math.max(0,(t-t0)/1100)),e=x*x*(3-2*x),p=pad();Tour.set({top:p.top*e,bottom:p.bottom*e,z:a+(1-a)*e});if(x<1)requestAnimationFrame(f)};requestAnimationFrame(f);focus()}
+}
+$('fly1').onclick=()=>land(false);$('again').onclick=fly;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&flying)land(false)});
+addEventListener('hashchange',()=>{if(flying){flying.own=false;land(false)}});
 addEventListener('hashchange',route);
 const moved=()=>{if(!touched){touched=true;$('turn').classList.add('off')}};
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,l:e.clientX,t:performance.now(),far:0};aim=ang;vel=0;goal=null};
