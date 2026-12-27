@@ -1,0 +1,16 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;Фазенда Абдукадыр;;;
+FN:Фазенда Абдукадыр
+ORG:Фазенда
+TITLE:Абдушукуров Абдукадыр Улугбекович. Гид\, багбан\, блогер
+item1.TEL;TYPE=CELL:+996555808595
+item1.X-ABLabel:Бакча\, жүзүм көчөтү
+item2.TEL;TYPE=CELL:+996708574411
+item2.X-ABLabel:Бөлмө гүлдөрү
+item3.TEL;TYPE=CELL:+996551554606
+item3.X-ABLabel:Люффа
+URL:https://www.instagram.com/fazenda.jld
+ADR;TYPE=WORK:;;Чыңгыз Айтматов 8/12;Манас;;;Кыргызстан
+NOTE:0555 808 595: Бакча\, жүзүм көчөтү\n0708 574 411: Бөлмө гүлдөрү\n0551 554 606: Люффа
+END:VCARD
